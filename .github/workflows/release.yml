@@ -1,0 +1,25 @@
+name: ORBIT Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: python -c "import base64,pathlib; pathlib.Path('src-tauri/icons/icon.png').write_bytes(base64.b64decode(pathlib.Path('src-tauri/icons/icon.png.b64').read_text()))"
+      - run: npm.cmd install
+      - run: npm.cmd run build
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
