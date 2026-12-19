@@ -10,7 +10,7 @@ fn orbit_state() -> orbit_core::OrbitState {
 }
 
 #[tauri::command]
-fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, title: String) -> Result<(), String> {
+async fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, title: String) -> Result<(), String> {
     let parsed: tauri::Url = url.parse().map_err(|e| format!("invalid url: {e}"))?;
     if let Some(existing) = app.get_webview_window(&label) {
         existing.navigate(parsed).map_err(|e| e.to_string())?;
