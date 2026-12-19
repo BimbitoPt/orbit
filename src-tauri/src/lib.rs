@@ -23,6 +23,9 @@ fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, title: 
         .inner_size(760.0, 860.0)
         .min_inner_size(420.0, 520.0)
         .resizable(true)
+        .visible(true)
+        .focused(true)
+        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0")
         .build()
         .map_err(|e| e.to_string())?;
     Ok(())

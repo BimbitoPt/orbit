@@ -175,7 +175,7 @@ ctx.restore();requestAnimationFrame(draw)}
 function setTab(tab){document.body.dataset.tab=tab;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.id=='tab-'+tab));log('Tab: '+tab)}
 function preset(kind,url){$(kind=='stream'?'streamUrl':'msgUrl').value=url;openPanel(kind)}
 async function openPanel(kind){let url=$(kind=='stream'?'streamUrl':'msgUrl').value.trim();if(!/^https?:\/\//.test(url))url='https://'+url;
-if(window.__TAURI__&&window.__TAURI__.core){try{await window.__TAURI__.core.invoke('open_browser_panel',{label:'panel-'+kind,url,title:kind=='stream'?'ORBIT Stream':'ORBIT Messages'});log(kind+' panel opened as native docked webview window.');return}catch(e){log('Native panel failed, using embedded frame: '+e)}}
+if(window.__TAURI__&&window.__TAURI__.core){try{await window.__TAURI__.core.invoke('open_browser_panel',{label:'panel-'+kind,url,title:kind=='stream'?'ORBIT Stream':'ORBIT Messages'});log(kind+' panel opened as native window: '+url);return}catch(e){log('Native panel failed, using embedded frame: '+e)}}
 $(kind=='stream'?'streamFrame':'msgFrame').src=url;log(kind+': Kick/WhatsApp block embeds — in the native ORBIT app Open launches a real window; here use Pop out. '+url)}
 function popPanel(kind){let url=$(kind=='stream'?'streamUrl':'msgUrl').value;window.open(url,'_blank')}
 function dockPos(){$('dockStrip').classList.toggle('top')}
