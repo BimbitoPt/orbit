@@ -20,7 +20,7 @@ button{background:linear-gradient(135deg,#164e63,#312e81);color:white;border:1px
 body[data-tab="game"] .browserGrid{display:none}
 body[data-tab="game"] .layout{grid-template-columns:260px 1fr 300px}
 body[data-tab="browser"] .layout{display:none}
-#dockStrip{display:none;position:fixed;left:14px;right:14px;bottom:12px;height:190px;z-index:50;border-radius:18px;overflow:hidden;background:#050816e6;border:1px solid #38bdf866;backdrop-filter:blur(14px);box-shadow:0 18px 50px #000a}
+#dockStrip{display:none;position:fixed;left:0;right:0;bottom:0;height:190px;border-radius:0;z-index:50;border-radius:18px;overflow:hidden;background:#050816e6;border:1px solid #38bdf866;backdrop-filter:blur(14px);box-shadow:0 18px 50px #000a}
 #dockStrip.top{bottom:auto;top:118px}
 body[data-tab="browser"] #dockStrip{display:block}
 body[data-tab="browser"]{padding-bottom:215px}
@@ -159,7 +159,7 @@ if(window.__TAURI__&&window.__TAURI__.core){try{await window.__TAURI__.core.invo
 $(kind=='stream'?'streamFrame':'msgFrame').src=url;log(kind+' panel loaded: '+url)}
 function popPanel(kind){let url=$(kind=='stream'?'streamUrl':'msgUrl').value;window.open(url,'_blank')}
 function dockPos(){$('dockStrip').classList.toggle('top')}
-setInterval(()=>{let d=$('dockCanvas');if(!d||document.body.dataset.tab!='browser')return;let c=d.getContext('2d');c.clearRect(0,0,1920,190);c.imageSmoothingEnabled=true;c.drawImage(cv,0,330,1280,326,320,0,1280,190);c.fillStyle='rgba(5,8,22,.55)';c.fillRect(0,0,320,190);c.fillRect(1600,0,320,190);$('dockInfo').textContent='Map '+(S.stage+1)+' · Kills '+S.kills+' · Coins '+S.coins+' · Chests '+S.chests},120);
+setInterval(()=>{let d=$('dockCanvas');if(!d||document.body.dataset.tab!='browser')return;let c=d.getContext('2d');let bg=img('assets/backgrounds/'+stages[S.stage][1]+'.png');if(bg.complete)c.drawImage(bg,0,-260,1920,560);c.fillStyle='rgba(2,6,23,.25)';c.fillRect(0,0,1920,190);c.fillStyle='#16264f';c.fillRect(0,162,1920,28);c.fillStyle='#38bdf8';c.fillRect(0,162,1920,3);let bob=Math.sin(Date.now()/180)*3;heroes.forEach((h,i)=>{if(!heroUnlocked(i))return;let im=img('assets/rigs/'+h.img.replace('.png','_sheet.png'));if(im.complete){let cell=im.width/4,ch=im.height/4;c.drawImage(im,cell*(Math.floor(Date.now()/220)%4),ch*2,cell,ch,180+i*170,28+bob,140,140)}});let en2=ROSTER[S.stage][S.kills%ROSTER[S.stage].length];let em=img('assets/rigs/'+en2+'_sheet.png');if(em.complete){let cell=em.width/4,ch=em.height/4;c.save();c.translate(1620,28-bob);c.scale(-1,1);c.drawImage(em,cell*(Math.floor(Date.now()/220)%4),ch*2,cell,ch,-140,0,140,140);c.restore()}c.fillStyle='#000a';c.fillRect(1420,14,300,14);c.fillStyle='#f472b6';c.fillRect(1420,14,300*Math.max(0,S.enemyHp/S.enemyMax),14);c.fillStyle='#fff';c.font='700 20px system-ui';c.fillText(en2.replaceAll('_',' ').toUpperCase(),1420,52);$('dockInfo').textContent='Map '+(S.stage+1)+' · Kills '+S.kills+' · Coins '+S.coins+' · Chests '+S.chests},120);
 if(new URLSearchParams(location.search).get('tab')=='browser'){setTab('browser');$('streamFrame').src='https://kick.com/beatriz'}
 setStage(0);log('ORBIT v1 loaded. Nebula Ranger is fighting. Fire agents, clear decisions, open chests.');sync();draw();
 </script></body></html>
