@@ -20,6 +20,12 @@ button{background:linear-gradient(135deg,#164e63,#312e81);color:white;border:1px
 body[data-tab="game"] .browserGrid{display:none}
 body[data-tab="game"] .layout{grid-template-columns:260px 1fr 300px}
 body[data-tab="browser"] .layout{display:none}
+#dockStrip{display:none;position:fixed;left:14px;right:14px;bottom:12px;height:150px;z-index:50;border-radius:18px;overflow:hidden;background:#050816e6;border:1px solid #38bdf866;backdrop-filter:blur(14px);box-shadow:0 18px 50px #000a}
+#dockStrip.top{bottom:auto;top:118px}
+body[data-tab="browser"] #dockStrip{display:block}
+body[data-tab="browser"]{padding-bottom:175px}
+#dockCanvas{width:100%;height:118px;display:block}
+.dockBar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:13px}
 </style></head><body data-tab="game">
 <header><div class="logo">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v1</small></div>
 <div class="pill">✦ <b id="dust">240</b> Stardust · 🪙 <b id="coins">120</b> Coins · ◆ <b id="shards">0</b> Shards · Lv <b id="level">1</b> · Combo x<b id="combo">1</b> · Chests <b id="chests">2</b></div></header>
@@ -52,13 +58,14 @@ body[data-tab="browser"] .layout{display:none}
 <h2 style="margin-top:18px">Party</h2><div id="party"></div><div class="card"><b>Future heroes</b><div class="muted">Star Sorcerer · Comet Hunter · Eclipse Slayer — models + sheets ready, unlock post Act I.</div></div></aside>
 </div>
 <section class="browserGrid">
-<div class="glass browserPanel"><div class="browserHead"><b>Stream panel</b><input id="streamUrl" value="https://www.twitch.tv"><button onclick="openPanel('stream')">Open</button><button onclick="popPanel('stream')">Pop out</button></div>
-<div class="row" style="padding:0 12px 10px"><button class="preset" onclick="preset('stream','https://www.twitch.tv')">Twitch</button><button class="preset" onclick="preset('stream','https://www.youtube.com')">YouTube</button><button class="preset" onclick="preset('stream','https://kick.com')">Kick</button></div>
+<div class="glass browserPanel"><div class="browserHead"><b>Stream panel</b><input id="streamUrl" value="https://kick.com/beatriz"><button onclick="openPanel('stream')">Open</button><button onclick="popPanel('stream')">Pop out</button></div>
+<div class="row" style="padding:0 12px 10px"><button class="preset" onclick="preset('stream','https://www.twitch.tv')">Twitch</button><button class="preset" onclick="preset('stream','https://www.youtube.com')">YouTube</button><button class="preset" onclick="preset('stream','https://kick.com/beatriz')">Kick · beatriz</button></div>
 <iframe class="browserFrame" id="streamFrame" title="Stream panel" src="about:blank"></iframe></div>
 <div class="glass browserPanel"><div class="browserHead"><b>Messages panel</b><input id="msgUrl" value="https://discord.com/app"><button onclick="openPanel('messages')">Open</button><button onclick="popPanel('messages')">Pop out</button></div>
 <div class="row" style="padding:0 12px 10px"><button class="preset" onclick="preset('messages','https://discord.com/app')">Discord</button><button class="preset" onclick="preset('messages','https://web.whatsapp.com')">WhatsApp Web</button><button class="preset" onclick="preset('messages','https://web.telegram.org')">Telegram</button><button class="preset" onclick="preset('messages','https://www.messenger.com')">Messenger</button></div>
 <iframe class="browserFrame" id="msgFrame" title="Messages panel" src="about:blank"></iframe></div>
 </section>
+<div id="dockStrip"><div class="dockBar"><span><b>ORBIT party</b> · farming while you watch · <span id="dockInfo"></span></span><span><button class="preset" onclick="dockPos()">Move top/bottom</button> <button class="preset" onclick="openChest()">Open chest</button></span></div><canvas id="dockCanvas" width="1280" height="220"></canvas></div>
 <div class="strip glass"><span><b>HUD strip mode</b> · pixel heroes fighting above the taskbar in the Tauri build</span><button onclick="social()" id="socialBtn">Go social</button></div>
 <script src="assets-data-0.js"></script><script src="assets-data-1.js"></script><script src="assets-data-2.js"></script><script src="assets-data-3.js"></script><script src="assets-data-4.js"></script><script src="assets-data-5.js"></script><script src="assets-data-6.js"></script><script src="assets-data-7.js"></script><script>
 const $=id=>document.getElementById(id), cv=$('game'), ctx=cv.getContext('2d');
@@ -151,5 +158,8 @@ async function openPanel(kind){let url=$(kind=='stream'?'streamUrl':'msgUrl').va
 if(window.__TAURI__&&window.__TAURI__.core){try{await window.__TAURI__.core.invoke('open_browser_panel',{label:'panel-'+kind,url,title:kind=='stream'?'ORBIT Stream':'ORBIT Messages'});log(kind+' panel opened as native docked webview window.');return}catch(e){log('Native panel failed, using embedded frame: '+e)}}
 $(kind=='stream'?'streamFrame':'msgFrame').src=url;log(kind+' panel loaded: '+url)}
 function popPanel(kind){let url=$(kind=='stream'?'streamUrl':'msgUrl').value;window.open(url,'_blank')}
+function dockPos(){$('dockStrip').classList.toggle('top')}
+setInterval(()=>{let d=$('dockCanvas');if(!d||document.body.dataset.tab!='browser')return;let c=d.getContext('2d');c.clearRect(0,0,1280,220);c.drawImage(cv,0,400,1280,190,0,0,1280,220);$('dockInfo').textContent='Map '+(S.stage+1)+' · Kills '+S.kills+' · Coins '+S.coins+' · Chests '+S.chests},120);
+if(new URLSearchParams(location.search).get('tab')=='browser'){setTab('browser');$('streamFrame').src='https://kick.com/beatriz'}
 setStage(0);log('ORBIT v1 loaded. Nebula Ranger is fighting. Fire agents, clear decisions, open chests.');sync();draw();
 </script></body></html>
