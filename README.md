@@ -27,6 +27,9 @@ Build installer:
 ```powershell
 npm run build
 ```
+Icons are stored as `src-tauri/icons/icon.png.b64` / `icon.ico.b64`;
+`src-tauri/build.rs` decodes them to `icon.png` / `icon.ico` before
+tauri-build runs (Windows requires the `.ico`). No manual step needed.
 
 ## Status
 Scaffold + frontend verified locally (assets return 200, JS syntax OK).
