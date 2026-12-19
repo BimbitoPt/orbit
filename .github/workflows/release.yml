@@ -1,10 +1,14 @@
 name: ORBIT Release
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: orbit-release
+  cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-latest
