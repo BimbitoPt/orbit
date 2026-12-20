@@ -123,6 +123,14 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.4 — HUD round 2 + Hero sheet (2026-12-20)
+Dev buttons (Rig overlay/Check for updates) moved to Settings; text skill
+chips replaced by icon party strip (face, position/Lv, 3 skill icons,
+locked = grey silhouette + price); duplicate Party HP/Ultimate bars removed
+(canvas party frames own it). Hero window: wider sheet, 132px portrait
+(fixed broken Sorcerer/Hunter/Slayer portrait), 66px equip slots around,
+stat tiles, 5-col rarity inventory. Design only, icon bar untouched.
+
 ### 0.10.3 — HUD overhaul (2026-12-20)
 Reference-first HUD pass (TBH, MMO party frames, Pinterest HUD boards — board in
 `hud103/reference-board.md` in the dev tree): canvas overlay party frames
