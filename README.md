@@ -84,6 +84,13 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.8.8 — Break + icons (2026-12-20)
+- **DRIFT renamed BREAK** (planned break + return card), ghost/wisp icon
+  replaced with a comet; label-only toggle so the icon survives Return.
+- **Command** icon: satellite egg -> orbit-shield (planet + orbit ring).
+- **Settings** icon: crystal gem -> drawn gold gear (panel + window title).
+- Hero icon untouched. Design only, no new mechanics.
+
 ### 0.8.0 — Design (2026-12-20)
 Design-only release. No new mechanics.
 
