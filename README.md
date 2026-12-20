@@ -123,6 +123,10 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.8 — Square item icons + game UI design skill (2026-12-20)
+
+All 28 item icons regenerated as square 256px icons (optically centered object, ~80% live area, safe padding, no baked frame) replacing tall card art + CSS crops. New custom skill `game_ui_design` with HUD/icon vocabulary and critique loop.
+
 ### 0.10.7 — Item icon alignment + items DB live (2026-12-20)
 - Item icons square-cropped on the object (`ITEM_CROP` per-icon object-position,
   audited all 28) in equip slots, inventory and Cube — no more narrow tall
