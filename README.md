@@ -1,6 +1,10 @@
 # ORBIT native app (Tauri 2)
 
+
 Native Windows-first ORBIT — the idle RPG. Farm the campaign in the strip, build your party, earn Watch Points watching partnered creators.
+
+## Logo
+Violet planet, gold orbit ring, cyan star (0.10.9). App/tray icon: `src-tauri/icons/` (base64-materialised); in-app: `dist/assets/orbit-logo.png`.
 
 ## Structure
 - `dist/` — frontend + bundled assets (characters, 10 backgrounds,
