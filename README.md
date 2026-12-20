@@ -27,9 +27,6 @@ Build installer:
 ```powershell
 npm run build
 ```
-Icons are stored as `src-tauri/icons/icon.png.b64` / `icon.ico.b64`;
-`src-tauri/build.rs` decodes them to `icon.png` / `icon.ico` before
-tauri-build runs (Windows requires the `.ico`). No manual step needed.
 
 ## Status
 Scaffold + frontend verified locally (assets return 200, JS syntax OK).
@@ -69,3 +66,20 @@ One-time setup: create GitHub repo `BimbitoPt/orbit`, grant Muse access, push th
 After that: every change Muse pushes + tags `vX.Y.Z` triggers GitHub Actions to build the
 Windows installer and publish a Release. In ORBIT, "Check for updates" reads the latest
 release and links the installer. No project zip redownloads.
+## Changelog
+
+### 0.7.0 — Act I Complete (2026-12-20)
+Big release, not a patch. The Shattered Orbit is whole.
+
+- **What's New modal** in app (auto-shows once, reopen from panel bar / Settings).
+- **Entropy boss**: intro banner, phase-transition banners (Decision Crystals / Enrage), victory screen with rewards, Act II + Prestige unlock.
+- **Full party kits visible**: kit chips for Ranger / Solar Priest (HoT + Sanctuary shield pool) / Void Knight (taunt −45%), locked states with hero-slot prices.
+- **Command core**: next-tap summary over projects (max 3, parking), agents board, decision queue, day anchors, daily quests, weekly shiny, Drift + return card.
+- **Browser + dock strip**: embed-block guidance, dock feet/HP-bar anchoring, Entropy forced in dock on Map 10.
+- **Balance**: hero slots stay long-term goals (5,000 / 25,000 coins; slot 2 ~30–45 min if saving everything, solo Ranger incremental first). Coins/min estimate corrected; stale loot log fixed.
+- **Visual polish**: panel scrollbars/headers, focus rings, item/skill hover.
+- **Tutorial**: 11-hint flow with progress, restart in Settings.
+- **Settings/save/sound**: export now includes Command state, import restores it, double-confirm reset, boss-banner sound.
+- Campaign Act I (10 maps), difficulties, achievements, Cube, runes, passives, formation, pet, Ctrl+K, offline earnings — all in.
+
+Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
