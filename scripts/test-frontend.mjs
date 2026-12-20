@@ -12,4 +12,11 @@ const assets = [];
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);e.isDirectory()?walk(p):assets.push(p)}}
 walk(path.join(root,'dist/assets'));
 if (assets.length < 70) throw new Error('too few assets: '+assets.length);
+
+const upd=[...html.matchAll(/id="updateText"/g)];
+if (upd.length!==1) throw new Error('updateText must exist exactly once, found '+upd.length);
+const updTag=html.slice(upd[0].index-40,upd[0].index+160);
+if (/display\s*:\s*none/.test(updTag)) throw new Error('updateText is display:none (dead Check for updates)');
+const setIdx=html.indexOf('id="winSettings"');
+if (!(setIdx>-1 && upd[0].index>setIdx && upd[0].index<setIdx+6000)) throw new Error('updateText not inside Settings window');
 console.log('frontend OK, assets:',assets.length);

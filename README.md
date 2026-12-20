@@ -3,6 +3,9 @@
 
 Native Windows-first ORBIT — the idle RPG. Farm the campaign in the strip, build your party, earn Watch Points watching partnered creators.
 
+## Changelog
+- 0.12.0 Character rig: breathing/secondary-motion mesh deformation, state machine (idle/walk/run/attack/hurt/dodge/victory), animation events, enemy death fall, dock parity. Settings Check for updates result now visible in Settings.
+
 ## Logo
 Cute violet planet hero, gold orbit ring, star buddy on top (concept C, 0.10.10). App/tray icon: `src-tauri/icons/` (base64-materialised); in-app: `dist/assets/orbit-logo.png`.
 
