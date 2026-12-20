@@ -80,7 +80,10 @@ function drainErrors(label) {
 
 async function loadAndSeed(rich = true) {
   await send('Page.navigate', { url: pageUrl });
-  await sleep(1200);
+  for (let i = 0; i < 60; i++) { // wait until all script blocks parsed
+    try { if (await evl(`typeof S!=='undefined'&&typeof renderRunes==='function'&&typeof renderPortal==='function'`)) break; } catch {}
+    await sleep(500);
+  }
   if (rich) await evl(`(() => {
     Object.assign(S,{coins:999999,shards:9999,dust:999999,chests:20,level:30,xp:0,xpNext:99999,
       maxStage:19,stage:4,kills:500,ult:100,entropyDown:1,combo:5,partyHp:900,
