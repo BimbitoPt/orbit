@@ -6,6 +6,9 @@ Native Windows-first ORBIT — the idle RPG. Farm the campaign in the strip, bui
 ## Logo
 Cute violet planet hero, gold orbit ring, star buddy on top (concept C, 0.10.10). App/tray icon: `src-tauri/icons/` (base64-materialised); in-app: `dist/assets/orbit-logo.png`.
 
+## Click audit
+`node scripts/click-audit.mjs` drives headless Chromium (Playwright cache or `$CHROME`) over CDP, seeds a rich save, clicks every visible clickable in main/Hero/Cube/Runes/Portal/Settings/Watch/What's New/palette plus close/Esc and easter-egg codes, and reports JS errors + no-op clicks. Network/dialogs stubbed; destructive prestige tested, reset skipped.
+
 ## Structure
 - `dist/` — frontend + bundled assets (characters, 10 backgrounds,
   24 skill icons, 32 inventory icons). Assets are local files served by
