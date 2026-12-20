@@ -84,6 +84,12 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.9.2 — Depth, Skins, Hero (2026-12-20)
+- Scene midground layer per act (orbital ring, floating rocky islets, hanging lanterns, ruins, mist, motes) at parallax depth — fills the empty middle without reading as obstacles.
+- Distinct galactic skin art for Star Sorcerer, Comet Hunter, Eclipse Slayer; all 6 heroes now have real skins (no hue-shift), animated with sway/bob bands in canvas, shown in roster + Hero portrait.
+- Hero window reordered TBH-style: portrait + equipment + stats first, passives/inventory next, Meta/Presets/DPS at the bottom. Portrait follows selected hero and skin.
+- Icon bar untouched. Headless frontend verification; native Windows pending.
+
 ### 0.9.1 — Art + Animations loop (2026-12-20)
 - Distinct pose sheets: Star Sorcerer, Comet Hunter, Eclipse Slayer, Shard Archer, Flame Sprite, Gravity Slime, Glitch Bot.
 - Per-map backgrounds: Static Fields, Crown Vault, Mirror Orbit. Real skin sprites for Ranger/Priest/Knight (others hue-shift).
