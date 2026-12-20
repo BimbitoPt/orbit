@@ -123,6 +123,15 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.3 — HUD overhaul (2026-12-20)
+Reference-first HUD pass (TBH, MMO party frames, Pinterest HUD boards — board in
+`hud103/reference-board.md` in the dev tree): canvas overlay party frames
+(portrait/Lv/HP+shield/Ult per formation hero, locked greyed), segmented boss
+bar on Maps 10/15/20, stage tracker top-right, big combo + buff chips
+(haste/shield/ult/gold/XP/synergies), next-goal tracker with progress,
+segmented currency counters, chunkier hotbar, obtained-style toast, dock
+mini-HUD (HP/Ult/combo). Design only, no mechanics/prices, icon bar untouched.
+
 ### 0.10.2 — Supabase project plugged in (2026-12-20)
 - `dist/config.js` now carries Guilherme's live project URL + publishable
   key (public-safe, RLS protects). Project probed live: auth healthy, email
