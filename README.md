@@ -84,6 +84,11 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.8.10 — Icon alignment correction (2026-12-20)
+- Reverted 0.8.9 icon-bar resizing/framing: 0.8.8 button/tile/icon sizes
+  restored, Hero unframed as before. Alignment only: icons top-aligned,
+  labels on one baseline. Update-download fix kept.
+
 ### 0.8.9 — Update download fix (2026-12-20)
 - **Fixed blank "ORBIT Update" window**: Download update opened the installer
   `.exe` inside a WebView2 panel, which cannot render/download it and showed
@@ -92,9 +97,6 @@ Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip 
   `open_external` command (GitHub releases URLs only); panels refuse
   download-file URLs. Update check now says "up to date" instead of offering
   the same version again.
-- **Icon bar alignment**: uniform 86x88 grid tiles, identical 52px icon
-  frames (Hero included), labels on one baseline, glow/dot no longer
-  shift the row.
 
 ### 0.8.8 — Break + icons (2026-12-20)
 - **DRIFT renamed BREAK** (planned break + return card), ghost/wisp icon
