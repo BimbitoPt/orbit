@@ -84,6 +84,11 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.9.5 — Skins for all classes, maps check, physics (2026-12-20)
+- Animated skin sprite sheets (idle/walk/attack/ultimate) for all 6 hero classes in canvas + strip; no hue-shift/static skins.
+- Maps 1–20 audited: Map 19 distinct background, props for Maps 11–20, per-map ground colour, goal text per map/boss, HP bar above heads.
+- Physics: enemy attack telegraph before the hit, dock projectile/HP geometry, queue spacing, approach/scroll sync, DT cap raised for low-fps.
+
 ### 0.9.4 — Hero slots repriced (2026-12-20)
 - Hero slot 2 = 25,000 coins, slot 3 = 150,000 coins (Guilherme-approved after economy sim: ~400 coins/min early, slot 2 ~1h save-all). Existing saves keep unlocked slots/heroes.
 - All price references updated (rune nodes, roster, next-goal, tutorial, What's New); stale 5,000/25,000 rune-button labels fixed.
