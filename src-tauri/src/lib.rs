@@ -12,6 +12,17 @@ fn orbit_state() -> orbit_core::OrbitState {
 #[tauri::command]
 async fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, title: String) -> Result<(), String> {
     let parsed: tauri::Url = url.parse().map_err(|e| format!("invalid url: {e}"))?;
+    // A webview cannot render or download an installer: navigating one to an
+    // .exe shows a blank white window (the old "ORBIT Update" bug). Refuse
+    // download-file URLs here so that can never come back; the frontend
+    // routes downloads through open_external instead.
+    let path = parsed.path().to_ascii_lowercase();
+    if [".exe", ".msi", ".zip", ".dmg", ".pkg"]
+        .iter()
+        .any(|ext| path.ends_with(ext))
+    {
+        return Err("download files cannot open in an ORBIT panel; use open_external".into());
+    }
     if let Some(existing) = app.get_webview_window(&label) {
         existing.navigate(parsed).map_err(|e| e.to_string())?;
         existing.show().map_err(|e| e.to_string())?;
@@ -31,10 +42,60 @@ async fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, t
     Ok(())
 }
 
+/// Open an ORBIT release URL in the system default browser.
+///
+/// Installer downloads must never go through a webview window: WebView2 has
+/// no download UI here, so an .exe URL renders as a blank white window.
+/// Restricted to this repo's GitHub releases so the frontend cannot turn
+/// this into a general "launch anything" command.
+#[tauri::command]
+fn open_external(url: String) -> Result<(), String> {
+    let parsed: tauri::Url = url.parse().map_err(|e| format!("invalid url: {e}"))?;
+    let allowed = parsed.scheme() == "https"
+        && parsed.host_str() == Some("github.com")
+        && parsed.port().is_none()
+        && parsed.username().is_empty()
+        && parsed.password().is_none()
+        && parsed.path().starts_with("/BimbitoPt/orbit/releases");
+    // Reject shell metacharacters outright: on Windows this URL is passed to
+    // `cmd /C start`, and release asset URLs never contain these.
+    let clean = !url
+        .chars()
+        .any(|c| c.is_control() || matches!(c, ' ' | '"' | '\'' | '&' | '|' | '<' | '>' | '^' | '%'));
+    if !allowed || !clean {
+        return Err(format!("refusing to open non-release URL externally: {url}"));
+    }
+
+    #[cfg(target_os = "windows")]
+    let mut command = {
+        use std::os::windows::process::CommandExt;
+        let mut c = std::process::Command::new("cmd");
+        c.args(["/C", "start", "", &url])
+            .creation_flags(0x0800_0000); // CREATE_NO_WINDOW: no console flash
+        c
+    };
+    #[cfg(target_os = "macos")]
+    let mut command = {
+        let mut c = std::process::Command::new("open");
+        c.arg(&url);
+        c
+    };
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let mut command = {
+        let mut c = std::process::Command::new("xdg-open");
+        c.arg(&url);
+        c
+    };
+    command
+        .spawn()
+        .map_err(|e| format!("could not open browser: {e}"))?;
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![orbit_state, open_browser_panel])
+        .invoke_handler(tauri::generate_handler![orbit_state, open_browser_panel, open_external])
         .setup(|app| {
             let show = MenuItem::with_id(app, "show", "Show ORBIT", true, None::<&str>)?;
             let strip = MenuItem::with_id(app, "strip", "Toggle game strip", true, None::<&str>)?;
