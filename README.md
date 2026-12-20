@@ -143,3 +143,9 @@ Design-only release. No new mechanics.
 - **UI/HUD** (refs: visionOS glass, TBH floating panels/quiet HUD, Destiny
   rarity grid, idle mono counters): luminous glass panels, mono currency pill,
   quiet goal line, single-row kit chips, calmer hotbar, consistent typography.
+
+### 0.8.14 — Scene grounding (2026-12-20)
+- Design only, icon bar untouched: enemy nameplate + HP bar anchored above
+  the head (was floating at sprite top, bosses only had names), platform/
+  crate props faded to background depth, contact shadows softened with a
+  cyan rim pool so heroes/enemies sit on the ground line.
