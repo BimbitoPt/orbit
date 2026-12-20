@@ -4,6 +4,8 @@
 Native Windows-first ORBIT — the idle RPG. Farm the campaign in the strip, build your party, earn Watch Points watching partnered creators.
 
 ## Changelog
+- 0.13.5 Strip animation fix: strip heroes/enemy/projectiles animate on a strip-local clock (frame/attackT/enemyT/projectiles advance in the strip render tick, visual only — still no strip combat/save/cloud); duplicate/stale mirror snapshots ignored so poses no longer reset/freeze when main is minimized and snapshots stop. Main draw loop and strip render are exception-proof.
+- 0.13.4 Maps ungated from party level/XP (25 kills on highest map + act boss gates; party level = mastery only); gear equip gates on wearing hero's level (see supabase/migrations/20261220_orbit_equip_hero_level.sql — paste in Supabase SQL editor to update server RPC).
 - 0.13.1 Strip mirror fix: main window simulates and owns save/cloud; taskbar strip is a view-only live mirror (formation/map/coins/chests), chest button executes in main. No more double simulation or stale-save overwrites.
 - 0.13.0 Part-separated characters + AUTO-COMBAT: heroes/costumes/enemies built from anatomical parts on skeletal rigs (docs/character-rigs.md, scripts/build-part-rigs.mjs); party casts skills alone (AUTO toggle default ON, per-skill right-click), cooldowns enforced, ultimate x1.0@50% to x1.8@100%.
 - 0.12.0 Character rig: breathing/secondary-motion mesh deformation, state machine (idle/walk/run/attack/hurt/dodge/victory), animation events, enemy death fall, dock parity. Settings Check for updates result now visible in Settings.

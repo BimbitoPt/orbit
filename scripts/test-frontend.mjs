@@ -24,5 +24,7 @@ for (const needle of ['IS_STRIP','orbit-mirror','orbit-strip-action','if(!IS_STR
   if (!html.includes(needle)) throw new Error('strip mirror missing '+needle);
 if (!/if\(!IS_STRIP\)\{try\{localStorage\.setItem\('orbit-save'/.test(html)) throw new Error('orbit-save write not strip-guarded');
 if (!/function scheduleCloudPush\(\)\{if\(IS_STRIP/.test(html)) throw new Error('cloud push not strip-guarded');
+for (const needle of ['_stripT','_lastMirrorT','_mirrorSeeded'])
+  if (!html.includes(needle)) throw new Error('strip animation clock missing '+needle+' (strip will freeze)');
 if (!html.includes('skinOwned:S.skinOwned')) throw new Error('mirror snapshot missing skinOwned (strip skins dead)');
 console.log('frontend OK, assets:',assets.length);
