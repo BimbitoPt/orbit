@@ -84,6 +84,16 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.8.12 — Rest-of-UI design pass (2026-12-20)
+- Design only, panel icon bar untouched: window interiors get consistent
+  game-frame typography/spacing (gold mono headings, framed stats, section
+  nav as game tabs), static emoji labels removed from windows/Browser/
+  What's New, Browser panels + dock bar get gold game frames, tutorial bar
+  and range sliders match the game UI, HP/Ultimate labels in mono game type.
+- Canvas scene props toned down: translucent silhouette blocks and floating
+  platforms are now faint depth behind the painted background instead of
+  debug-looking geometry; grounded crystal/crate/pillar props kept.
+
 ### 0.8.11 — Command/Break icon alignment (2026-12-20)
 - Command and Break art zoomed inside their existing 52px gold frames so it
   fills the frame like Cube/Portal (their tall-card art had dark side margins
