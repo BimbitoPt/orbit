@@ -123,6 +123,13 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.7 — Item icon alignment + items DB live (2026-12-20)
+- Item icons square-cropped on the object (`ITEM_CROP` per-icon object-position,
+  audited all 28) in equip slots, inventory and Cube — no more narrow tall
+  cards floating in square slots.
+- Items DB verified live: catalog 28 rows, grant/equip/unequip RPCs pass,
+  wrong-slot equip rejected server-side.
+
 ### 0.10.6 — Item icon sizing (2026-12-20)
 - Equip slots, inventory grid, Cube and hotbar: tall item/skill art is now
   contained at ~70-84% of its slot with padding and drop shadow instead of
