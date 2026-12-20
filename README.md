@@ -123,6 +123,14 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.2 — Supabase project plugged in (2026-12-20)
+- `dist/config.js` now carries Guilherme's live project URL + publishable
+  key (public-safe, RLS protects). Project probed live: auth healthy, email
+  sign-up on, email confirmation ON (mailer_autoconfirm=false).
+- Migration NOT run yet: profiles/game_saves/creators/referrals/
+  watch_points_ledger all 404 PGRST205. One paste left: SQL Editor ->
+  supabase/migrations/20261220_orbit_backend_phase1.sql -> Run.
+
 ### 0.10.1 — Backend phase 1: Supabase accounts + cloud save (2026-12-20)
 - Plug-and-play Supabase: `supabase/migrations/20261220_orbit_backend_phase1.sql`
   (profiles, game_saves, creators, referrals, watch_points_ledger + balance
