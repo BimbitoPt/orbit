@@ -47,6 +47,57 @@ anchors/Break/messages) was removed. The stream panel became **Watch**:
 - Native app: Open launches a real Tauri webview window (`panel-stream`) so
   sites that block iframes still load with persistent login.
 
+## Backend — Supabase (phase 1: accounts + cloud save)
+
+ORBIT is plug-and-play with Supabase. Until configured it runs in
+guest/local mode (fully playable, save on device only).
+
+### Guilherme setup checklist (one time, ~5 min)
+1. Go to https://supabase.com -> Sign in -> **New project**.
+   Name: `orbit`, pick a strong database password (store it in your password
+   manager, it is NOT used by the app), region: closest to Portugal
+   (e.g. West EU / Ireland). Create project and wait for provisioning.
+2. Left sidebar -> **SQL Editor** -> **New query**. Open
+   `supabase/migrations/20261220_orbit_backend_phase1.sql` from this repo,
+   paste the WHOLE file, click **Run**. It is safe to re-run.
+   This creates: `profiles`, `game_saves`, `creators`, `referrals`,
+   `watch_points_ledger` (+ balance view), Row Level Security policies,
+   and phase-2 RPC stubs for Watch Points/referrals.
+3. Left sidebar -> **Project Settings** -> **API**. Copy:
+   - **Project URL** (looks like `https://xxxx.supabase.co`)
+   - **anon / public key** (the long JWT labelled `anon` `public`)
+4. Paste both into `dist/config.js`:
+   ```js
+   window.ORBIT_SUPABASE = { url: 'https://xxxx.supabase.co', anonKey: 'eyJ...' };
+   ```
+   The anon key is public by design and safe to ship — RLS protects data.
+   NEVER paste the `service_role` key anywhere in the app/repo.
+5. Optional but recommended for testing: **Authentication -> Providers ->
+   Email** -> turn **Confirm email** OFF while testing, so sign-up logs you
+   straight in. Turn it back ON before public launch (the app handles both:
+   with confirmation on, sign-up tells the player to check email, then sign in).
+6. Launch ORBIT -> Settings -> **Account · Cloud save** -> Create account.
+   Status should read `Signed in as ... · Synced HH:MM`.
+
+### How sync works
+- Guest/local is the default; local save is never deleted by cloud errors.
+- On sign-in: profile row is created, cloud save is pulled. If cloud and
+  device differ materially (coins/kills/level/map/shards), the app asks
+  **Use cloud save / Keep this device** — nothing is overwritten silently.
+  Otherwise the newer save wins.
+- While signed in, saves push debounced (~4s after changes) plus manual
+  **Sync now**. Offline shows `Offline — will retry` and retries on reconnect.
+- Session (access + refresh token) persists locally; refresh is automatic.
+
+### Designed now, live in phase 2
+`watch_points_ledger` is append-only and client-read-only: points are minted
+only by security-definer RPCs (`orbit_award_watch_points`,
+`orbit_redeem_watch_points`, `orbit_redeem_referral_code`) so JS edits cannot
+farm points. The RPCs currently raise "not live yet"; phase 2 adds watch
+session verification, the 120 WP/day cap, redeem pricing and referral credit.
+`creators` is public-readable for the Watch partner list; writes are
+service-role only.
+
 ## Windows commands
 Install prerequisites once (PowerShell):
 ```powershell
@@ -71,6 +122,20 @@ After that: every change Muse pushes + tags `vX.Y.Z` triggers GitHub Actions to 
 Windows installer and publish a Release. In ORBIT, "Check for updates" reads the latest
 release and links the installer. No project zip redownloads.
 ## Changelog
+
+### 0.10.1 — Backend phase 1: Supabase accounts + cloud save (2026-12-20)
+- Plug-and-play Supabase: `supabase/migrations/20261220_orbit_backend_phase1.sql`
+  (profiles, game_saves, creators, referrals, watch_points_ledger + balance
+  view, RLS owner-only, phase-2 RPC stubs) and `dist/config.js` placeholder.
+  No project keys invented; empty config = guest/local mode.
+- Settings -> Account: email/password sign up/sign in/sign out, session
+  persistence + refresh, fetch-only client (no CDN, works offline).
+- Cloud save: pull on login, material-difference conflict chooser, debounced
+  push + Sync now, `Local only / Synced HH:MM / Offline — will retry` status.
+  Local save never lost on cloud errors.
+- Verified with mock-fetch headless harness (guest, sign-in+first push,
+  conflict apply, offline fallback, sign-out). Native Windows + live Supabase
+  project still pending Guilherme setup (see Backend section).
 
 ### 0.10.0 — ORBIT is the game (2026-12-20)
 Big release. Dashboard removed, stream became a game mechanic.
