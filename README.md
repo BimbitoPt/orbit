@@ -84,6 +84,11 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.9.6 — Haste, Gold & XP runes are real (2026-12-20)
+- Haste wired to attack speed: build/rune/Speed-path/affix haste +6% per level, each running agent +18%, total capped x2.50. Attack animation windows scale with period (phase units unchanged). Agent haste converted from hidden per-hit damage to attack speed (same DPS, faster shots). Hero DPS displays include haste.
+- Gold rune: +10% coins per level (kill drops, chest coins, offline coins, coins/min display). XP rune: +10% party + hero XP per level; level-ups chain.
+- No price changes. Headless verification; native Windows pending.
+
 ### 0.9.5 — Skins for all classes, maps check, physics (2026-12-20)
 - Animated skin sprite sheets (idle/walk/attack/ultimate) for all 6 hero classes in canvas + strip; no hue-shift/static skins.
 - Maps 1–20 audited: Map 19 distinct background, props for Maps 11–20, per-map ground colour, goal text per map/boss, HP bar above heads.
