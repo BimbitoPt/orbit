@@ -155,3 +155,9 @@ Design-only release. No new mechanics.
   the head (was floating at sprite top, bosses only had names), platform/
   crate props faded to background depth, contact shadows softened with a
   cyan rim pool so heroes/enemies sit on the ground line.
+
+### 0.8.15 — HUD hotbar/bars/toasts (2026-12-20)
+- Design only, icon bar untouched: hotbar tray shrinks to its unlocked
+  skills (was a 300px empty box around one skill), 60px slots with press
+  feedback, Party HP/Ultimate bars chunkier with segment ticks and glow,
+  mono bar labels, toast slides in with gold accent edge.
