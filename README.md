@@ -84,6 +84,11 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.8.11 — Command/Break icon alignment (2026-12-20)
+- Command and Break art zoomed inside their existing 52px gold frames so it
+  fills the frame like Cube/Portal (their tall-card art had dark side margins
+  and read narrower). Button/tile sizes and Hero unchanged.
+
 ### 0.8.10 — Icon alignment correction (2026-12-20)
 - Reverted 0.8.9 icon-bar resizing/framing: 0.8.8 button/tile/icon sizes
   restored, Hero unframed as before. Alignment only: icons top-aligned,
