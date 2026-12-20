@@ -123,6 +123,12 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.6 — Item icon sizing (2026-12-20)
+- Equip slots, inventory grid, Cube and hotbar: tall item/skill art is now
+  contained at ~70-84% of its slot with padding and drop shadow instead of
+  full-bleed cover-crop. Equip slots show rarity-coloured frames + slot tag;
+  empty slots are dashed with a small label. Design only.
+
 ### 0.10.5 — Items in DB + formation board (2026-12-20)
 - Supabase phase 2 migration `supabase/migrations/20261220_orbit_items_phase2.sql`:
   `item_catalog` (28 items seeded, public read), `player_items` (owner-read RLS,
