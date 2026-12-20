@@ -19,4 +19,9 @@ const updTag=html.slice(upd[0].index-40,upd[0].index+160);
 if (/display\s*:\s*none/.test(updTag)) throw new Error('updateText is display:none (dead Check for updates)');
 const setIdx=html.indexOf('id="winSettings"');
 if (!(setIdx>-1 && upd[0].index>setIdx && upd[0].index<setIdx+6000)) throw new Error('updateText not inside Settings window');
+// strip mirror guards: strip must never write orbit-save / cloud / combat
+for (const needle of ['IS_STRIP','orbit-mirror','orbit-strip-action','if(!IS_STRIP)draw()','function emitMirror','function applyMirror'])
+  if (!html.includes(needle)) throw new Error('strip mirror missing '+needle);
+if (!/if\(!IS_STRIP\)\{try\{localStorage\.setItem\('orbit-save'/.test(html)) throw new Error('orbit-save write not strip-guarded');
+if (!/function scheduleCloudPush\(\)\{if\(IS_STRIP/.test(html)) throw new Error('cloud push not strip-guarded');
 console.log('frontend OK, assets:',assets.length);
