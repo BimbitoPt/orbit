@@ -123,6 +123,20 @@ Windows installer and publish a Release. In ORBIT, "Check for updates" reads the
 release and links the installer. No project zip redownloads.
 ## Changelog
 
+### 0.10.5 — Items in DB + formation board (2026-12-20)
+- Supabase phase 2 migration `supabase/migrations/20261220_orbit_items_phase2.sql`:
+  `item_catalog` (28 items seeded, public read), `player_items` (owner-read RLS,
+  one equipped per hero/slot unique index), RPC-only writes
+  (`orbit_grant_item` / `orbit_equip_item` / `orbit_unequip_item`, security
+  definer, validates ownership + slot + level). **Run it in the SQL editor**
+  (dashboard → SQL → paste file → Run); until then inventory stays local.
+- Client: signed-in inventory/equipment syncs to DB (union merge, no loss),
+  guest/local unchanged. Gear is now 4 real slots per hero
+  (weapon/armor/ring/amulet) and stats apply: ATK/power + crit → DPS,
+  armor DEF → damage reduction, HP → party max, ring SPD → haste.
+- Formation: portrait cards BACK/MID/FRONT + bench row, tap-to-swap or drag.
+  No more text boxes / swap buttons.
+
 ### 0.10.4 — HUD round 2 + Hero sheet (2026-12-20)
 Dev buttons (Rig overlay/Check for updates) moved to Settings; text skill
 chips replaced by icon party strip (face, position/Lv, 3 skill icons,
