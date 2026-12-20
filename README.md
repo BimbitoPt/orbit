@@ -161,3 +161,8 @@ Design-only release. No new mechanics.
   skills (was a 300px empty box around one skill), 60px slots with press
   feedback, Party HP/Ultimate bars chunkier with segment ticks and glow,
   mono bar labels, toast slides in with gold accent edge.
+
+### 0.8.16 — Window interiors (2026-12-20)
+- Design only, icon bar untouched: inset gold-edged cards inside windows,
+  gold scrollbars, heading rules, input focus rings, 52px dashed equip
+  slots, inventory item hover lift + equipped outline.
