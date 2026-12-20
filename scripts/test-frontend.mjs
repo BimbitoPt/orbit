@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = process.cwd();
 const html = fs.readFileSync(path.join(root,'dist/index.html'),'utf8');
-const required = ['GROUND_Y','drawGround','openPanel','streamFrame','msgFrame','assets/skills/','assets/items/','assets/backgrounds/'];
+const required = ['GROUND_Y','drawGround','openPanel','streamFrame','watchBalance','watchGrid','redeemWatch','assets/skills/','assets/items/','assets/backgrounds/'];
 for (const needle of required) if (!html.includes(needle)) throw new Error('missing '+needle);
 const js = html.match(/<script>([\s\S]*)<\/script>/)[1];
 new Function(js.replace(/setStage\(0\);[\s\S]*$/,''));

@@ -1,6 +1,6 @@
 # ORBIT native app (Tauri 2)
 
-Native Windows-first ORBIT shell with the game inside.
+Native Windows-first ORBIT — the idle RPG. Farm the campaign in the strip, build your party, earn Watch Points watching partnered creators.
 
 ## Structure
 - `dist/` — frontend + bundled assets (characters, 10 backgrounds,
@@ -33,15 +33,19 @@ Scaffold + frontend verified locally (assets return 200, JS syntax OK).
 Native compile not run in Muse's Linux VM (no Cargo toolchain there);
 first Windows build is the next gate.
 
-## Browser panels
-Reference-driven: Arc split-view/sidebar workspaces and Discord-style
-stream + chat side panels. ORBIT has two glass browser panels:
-- Stream panel presets: Twitch, YouTube, Kick.
-- Messages panel presets: Discord, WhatsApp Web, Telegram, Messenger.
-In the native app, Open creates/reuses a separate Tauri webview window
-(`panel-stream` / `panel-messages`) so sites that block iframes still load
-with persistent login. In a plain browser preview it falls back to an
-embedded frame; some sites will refuse framing there.
+## Watch panel + Watch Points
+ORBIT is the game (0.10.0): the dashboard (Command/projects/agents/decisions/
+anchors/Break/messages) was removed. The stream panel became **Watch**:
+- Partnered creators list (placeholders clearly labelled until real partners
+  sign; the Kick channel preset is not claimed as a partner).
+- Watch in the Watch tab to earn **1 Watch Point/minute, cap 120 WP/day**,
+  only while the tab is open and visible. Party keeps farming in the dock strip.
+- Redeem WP: chest 30, 5 shards 60, 500 Stardust 20, skin voucher (−20◆) 100.
+- Creator referral code: +30 WP once for the viewer, referral credit for the
+  creator. Prototype tracks points locally — server verification and real
+  partner deals arrive with the public launch.
+- Native app: Open launches a real Tauri webview window (`panel-stream`) so
+  sites that block iframes still load with persistent login.
 
 ## Windows commands
 Install prerequisites once (PowerShell):
@@ -67,6 +71,23 @@ After that: every change Muse pushes + tags `vX.Y.Z` triggers GitHub Actions to 
 Windows installer and publish a Release. In ORBIT, "Check for updates" reads the latest
 release and links the installer. No project zip redownloads.
 ## Changelog
+
+### 0.10.0 — ORBIT is the game (2026-12-20)
+Big release. Dashboard removed, stream became a game mechanic.
+- **Removed**: Command window/button (projects, agents, decisions, anchors,
+  shiny, social dial), Break button + return card, messages panel/presets,
+  agent haste source (rune/path haste stays real, cap x2.50).
+- **Watch tab** (was Browser): partnered creators list (placeholders labelled,
+  Kick preset not claimed as partner), stream panel + dock strip farming.
+- **Watch Points**: 1 WP/min while Watch tab open+visible, cap 120/day,
+  persisted. Redeem: chest 30 WP, 5 shards 60, 500 Stardust 20,
+  skin voucher (−20◆ on next skin) 100.
+- **Creator referrals**: enter a code for +30 WP once; creator gets referral
+  credit. Local prototype — server verification/partner deals at public launch.
+- **Daily quests are game quests** (kills/chests/Watch Points/maps) in Portal.
+- **Save migration**: old saves load, heroes/loot/currencies preserved,
+  dashboard fields pruned; export is game + Watch Points.
+- Headless verification; native Windows pending.
 
 ### 0.7.0 — Act I Complete (2026-12-20)
 Big release, not a patch. The Shattered Orbit is whole.
