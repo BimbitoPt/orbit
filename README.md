@@ -84,6 +84,12 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.8.14 — Art pass (2026-12-20)
+- New Act II Throne of Static + Act III First Drift backgrounds (no more tinted Act I reuse, enemy hue tint removed).
+- Distinct pose sheets for Shadow Clone, Eclipse Cultist, Orbit Leech, Comet Imp.
+- Dedicated skill icons for Sorcerer/Hunter/Slayer kits + Thorn/Greed/Focus/Heal/Sanctuary.
+- Skin filter gentler. Icon bar untouched.
+
 ### 0.8.13 — Game strip fix (2026-12-20)
 - Strip window now actually shows the game: the dock canvas only drew on
   the Browser tab, so the tray strip was a blank bar. It draws in strip
