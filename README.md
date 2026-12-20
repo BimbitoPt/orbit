@@ -84,17 +84,9 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
-### 0.9.3 — Attack animations + painted depth (2026-12-20)
-- Root cause: all combat timing was frame-counted, so 120/144Hz displays ran the game 2-2.4x fast and attack poses flashed past; the game strip never selected attack rows/projectiles at all and stretched sprites vertically. Timing is now delta-normalized to 60Hz units at any refresh rate; attack windows widened (anticipation/strike/recovery), enemy telegraph + strike lunge; strip draws attack rows, lunges, projectiles, anchored HP bar, correct aspect.
-- Painted parallax midground from each map's own background (canvas islets/ruins silhouettes removed); distinct backgrounds for Maps 13 Hollow Throne, 15 Throne of Static, 17 Unthreaded Deep, 20 First Drift arena (Map 19 still shares First Drift).
-- Hero slots unchanged 7,500/40,000 (approved for now). Economy sim: slot 2 ~18.5 min save-all at true 60Hz (was ~9 min at 120Hz frame-counted), slot 3 ~85 min; price proposal pending Guilherme's playtest.
-- Icon bar untouched. Headless frontend verification; native Windows pending.
-
-### 0.9.2 — Depth, Skins, Hero (2026-12-20)
-- Scene midground layer per act (orbital ring, floating rocky islets, hanging lanterns, ruins, mist, motes) at parallax depth — fills the empty middle without reading as obstacles.
-- Distinct galactic skin art for Star Sorcerer, Comet Hunter, Eclipse Slayer; all 6 heroes now have real skins (no hue-shift), animated with sway/bob bands in canvas, shown in roster + Hero portrait.
-- Hero window reordered TBH-style: portrait + equipment + stats first, passives/inventory next, Meta/Presets/DPS at the bottom. Portrait follows selected hero and skin.
-- Icon bar untouched. Headless frontend verification; native Windows pending.
+### 0.9.4 — Hero slots repriced (2026-12-20)
+- Hero slot 2 = 25,000 coins, slot 3 = 150,000 coins (Guilherme-approved after economy sim: ~400 coins/min early, slot 2 ~1h save-all). Existing saves keep unlocked slots/heroes.
+- All price references updated (rune nodes, roster, next-goal, tutorial, What's New); stale 5,000/25,000 rune-button labels fixed.
 
 ### 0.9.1 — Art + Animations loop (2026-12-20)
 - Distinct pose sheets: Star Sorcerer, Comet Hunter, Eclipse Slayer, Shard Archer, Flame Sprite, Gravity Slime, Glitch Bot.
