@@ -4,6 +4,7 @@
 Native Windows-first ORBIT — the idle RPG. Farm the campaign in the strip, build your party, earn Watch Points watching partnered creators.
 
 ## Changelog
+- 0.13.0 Part-separated characters + AUTO-COMBAT: heroes/costumes/enemies built from anatomical parts on skeletal rigs (docs/character-rigs.md, scripts/build-part-rigs.mjs); party casts skills alone (AUTO toggle default ON, per-skill right-click), cooldowns enforced, ultimate x1.0@50% to x1.8@100%.
 - 0.12.0 Character rig: breathing/secondary-motion mesh deformation, state machine (idle/walk/run/attack/hurt/dodge/victory), animation events, enemy death fall, dock parity. Settings Check for updates result now visible in Settings.
 
 ## Logo
@@ -132,6 +133,7 @@ After that: every change Muse pushes + tags `vX.Y.Z` triggers GitHub Actions to 
 Windows installer and publish a Release. In ORBIT, "Check for updates" reads the latest
 release and links the installer. No project zip redownloads.
 ## Changelog
+- 0.13.0 Part-separated characters + AUTO-COMBAT: heroes/costumes/enemies built from anatomical parts on skeletal rigs (docs/character-rigs.md, scripts/build-part-rigs.mjs); party casts skills alone (AUTO toggle default ON, per-skill right-click), cooldowns enforced, ultimate x1.0@50% to x1.8@100%.
 
 ### 0.10.8 — Square item icons + game UI design skill (2026-12-20)
 
