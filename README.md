@@ -83,3 +83,17 @@ Big release, not a patch. The Shattered Orbit is whole.
 - Campaign Act I (10 maps), difficulties, achievements, Cube, runes, passives, formation, pet, Ctrl+K, offline earnings — all in.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
+
+### 0.8.0 — Design (2026-12-20)
+Design-only release. No new mechanics.
+
+- **Enemy/hero models fixed**: drawFrame now honours flip (enemies face the party),
+  crop-zoom normalises derived sheets that rendered tiny in their cells
+  (Sorcerer/Hunter/Slayer + 12 enemies), dark enemies (Shadow Clone, Eclipse
+  Cultist, Orbit Leech, Comet Imp, Shard Archer) brightened with rim glow,
+  Act II/III tint index fixed past Map 15, queue enemies visible, HP bar
+  anchored to the cropped sprite width, dock strip aspect-correct + mirror boss.
+- **Skins**: per-hero galactic hues, gentler saturation, roster glow ring.
+- **UI/HUD** (refs: visionOS glass, TBH floating panels/quiet HUD, Destiny
+  rarity grid, idle mono counters): luminous glass panels, mono currency pill,
+  quiet goal line, single-row kit chips, calmer hotbar, consistent typography.
