@@ -84,6 +84,10 @@ Big release, not a patch. The Shattered Orbit is whole.
 
 Known gaps: native Windows verification of Kick/WhatsApp panels + taskbar strip still pending; panels overlap when all open (floating windows by design); hero-slot pricing is Guilherme's to tune.
 
+### 0.9.0 — Art + Balance (2026-12-20)
+- Balancing: hero slots 7,500/40,000 coins (sim slot2 ~31min save / ~49min spend, slot3 ~2.5h), coin curve 1.28→1.22/stage, shard drop 28%→12%/kill + chest shards cut, shard heroes 80/140/220, passives +~50%, awakening 30◆/star step, skin 40◆, ult charge /60, combo +1/3 kills with 35% decay chance, chest drop 25%→15%.
+- Real-time headless playtest 2min fresh save: 23 kills, coins 120→468, chests 2→7 (pre-fix), combo pinned x1 (fixed), ult 35→77.
+
 ### 0.8.14 — Art pass (2026-12-20)
 - New Act II Throne of Static + Act III First Drift backgrounds (no more tinted Act I reuse, enemy hue tint removed).
 - Distinct pose sheets for Shadow Clone, Eclipse Cultist, Orbit Leech, Comet Imp.
