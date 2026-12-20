@@ -92,11 +92,31 @@ fn open_external(url: String) -> Result<(), String> {
     Ok(())
 }
 
+/// Default strip spot: bottom-center of the primary monitor work area,
+/// i.e. sitting just above the Windows taskbar like Task Bar Hero.
+/// The frontend restores the user's dragged position afterwards
+/// (localStorage `orbit-strip-pos`), so this only sets the first-run spot.
+fn place_strip_above_taskbar(app: &tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("strip") {
+        if let Ok(Some(monitor)) = w.primary_monitor() {
+            let area = monitor.work_area();
+            let scale = monitor.scale_factor();
+            let strip_w = (1100.0 * scale) as i32;
+            let strip_h = (190.0 * scale) as i32;
+            let x = area.position.x + ((area.size.width as i32 - strip_w) / 2).max(0);
+            let y = area.position.y + (area.size.height as i32 - strip_h).max(0);
+            let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
+        }
+        let _ = w.set_always_on_top(true);
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![orbit_state, open_browser_panel, open_external])
         .setup(|app| {
+            place_strip_above_taskbar(app.handle());
             let show = MenuItem::with_id(app, "show", "Show ORBIT", true, None::<&str>)?;
             let strip = MenuItem::with_id(app, "strip", "Toggle game strip", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
