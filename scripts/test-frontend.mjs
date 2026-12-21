@@ -114,7 +114,7 @@ for (const needle of ['0.18.1','class="wnX"','closeWhatsNew()','e.target===el'])
   }
 }
 // 0.19.0 guards: strip animations — uniform scale, mirrored feedback, synced walk
-for (const needle of ['0.19.0','seen190','logicalW=cw/s','Math.min(window.devicePixelRatio||1,2)','animSt:(typeof animSt','ultFx:S.ultFx','dying:(typeof dying','stripBurst190','stripGlow190','colMs=[130,120,105,110,95,100]','_partCache.size>640','logicalW-300','isBoss?168:135'])
+for (const needle of ['0.19.0','seen190','logicalW=cw/s','Math.min(window.devicePixelRatio||1,1.5)','animSt:(typeof animSt','ultFx:S.ultFx','dying:(typeof dying','stripBurst190','stripGlow190','colMs=[130,120,105,110,95,100]','_partCache.size>640','logicalW-300','isBoss?168:135'])
   if (!html.includes(needle)) throw new Error('0.19.0 strip missing '+needle);
 if (html.includes('setTransform(_cw/1920')) throw new Error('non-uniform strip stretch back (1920 squeeze)');
 {const strip190=html.slice(html.indexOf('0.19.0 STRIP ANIMATIONS'),html.indexOf('WATCH POINTS'));if(strip190.includes('hurtT>3?3')||strip190.includes('shadowBlur=10')||strip190.includes('ctx.filter')||strip190.includes('c.filter'))throw new Error('strip corpse-flicker/shadowBlur/filter back')}
@@ -139,4 +139,15 @@ for (const needle of ['0.22.0','seen220','function gateKills','function effForge
   if (!html.includes(needle)) throw new Error('0.22.0 balance missing '+needle);
 for (const stale of ['[1,1.8,3.2,5.5]','[1,1.5,2.2,3.2]','120,000','S.presets[n].runes=JSON','Math.max(0,S.dust-u.dust)','heroStars(i)*.12','Math.min(2.5,1+(S.build.haste'])
   if (html.includes(stale)) throw new Error('0.22.0 stale balance back: '+stale);
+// 0.23.0 guards: performance — baked scenery, fps cap, no blur/filter/shadow hot paths, light sync
+for (const needle of ['0.23.0','seen230','function drawScenery230','_scene230','_nextDraw230','setTxt230','_partTint230','glowSprite230','_syncStats230','perfDebug','particleDensity','_gpuRenderer230','Math.min(window.devicePixelRatio||1,1.5)','watchdog poll only','single transport','docs/perf-research-2026-12-21.md'])
+  if (!html.includes(needle)) throw new Error('0.23.0 perf missing '+needle);
+if (html.includes('backdrop-filter:')) throw new Error('backdrop-filter back (blur over animated canvas)');
+if (html.includes('ctx.filter=')) throw new Error('per-frame ctx.filter back (use baked tint)');
+if (/shadowBlur=(1[0-9]|[2-9][0-9])/.test(html)) throw new Error('shadowBlur hot path back (use glow sprite)');
+if (!/function saveGame\(force\)\{if\(IS_STRIP\)return;/.test(html)) throw new Error('strip save guard lost in 0.23');
+// 0.24.0 guards: prestige ascension ladder + sinks
+for (const needle of ['0.24.0','seen240','PRESTIGE_LADDER','function prestigeGate','prestigeFresh','function ascHp','function buyAttune','ATTUNE_COST','function awakenCoinCost','deepforge','function buyLoadoutSlot','chalTarget'])
+  if (!html.includes(needle)) throw new Error('0.24.0 ascension missing '+needle);
+if (html.includes('1+Math.min(.5,(S.prestige||0)*.10)')) throw new Error('old prestige +10% cap back');
 console.log('frontend OK, assets:',assets.length);

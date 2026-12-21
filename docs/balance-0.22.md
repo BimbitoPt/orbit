@@ -53,16 +53,16 @@ the Drift), hero XP 70·lv^1.45, coin avg 4×1.16^stage, slot 3 repriced
 | Entropy | — | — | 1.1h | 3.9h |
 | Throne | — | — | 2.1h | 7.1h |
 | First Drift | 9m | 37m | 4.7h | 14.4h |
-| 2M coins | 59m | 7.4h | endgame sink territory (attunement 0.23) | — |
+| 2M coins | 59m | 7.4h | endgame sink territory (attunement 0.24) | — |
 
 Casual strip-running at 2–3h/day: Entropy day 1–2, Throne ~day 3,
-Drift ~1 week; the 0.23 prestige ladder + ascension stretches the cap
+Drift ~1 week; the 0.24 prestige ladder + ascension stretches the cap
 to weeks. Rich save (2M, P5, capped stack): Drift Normal TTK ~21s,
 Torment ~94s with enrage and incoming ≈ heal throughput (borderline
 Knight/Priest clear, glass/no-Priest wipes). Back-farm Torment Map 10
 pays ~1.3k coins/h vs ~190k/h frontier trash.
 
-## 0.23.0 prestige ascension + sinks
+## 0.24.0 prestige ascension + sinks (0.23.0 was performance)
 
 See changelog in dist/index.html. Ladder P1 Entropy Normal → P2 Throne
 Normal → P3 Drift Normal → P4 Throne Nightmare → P5 Drift Nightmare →
