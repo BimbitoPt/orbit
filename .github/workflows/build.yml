@@ -1,0 +1,41 @@
+name: ORBIT build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  # release.yml already does the full Windows Tauri build on every main
+  # push, so this workflow's Windows job only runs for PRs, manual
+  # dispatch and non-main branches. The ubuntu check job always runs.
+  windows:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: python -c "import base64,pathlib; pathlib.Path('src-tauri/icons/icon.png').write_bytes(base64.b64decode(pathlib.Path('src-tauri/icons/icon.png.b64').read_text()))"
+      - run: npm.cmd install
+      - run: npm.cmd run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbit-windows
+          path: |
+            src-tauri/target/release/bundle/**
+            src-tauri/target/release/orbit.exe
+          if-no-files-found: warn
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: node scripts/test-frontend.mjs
+      - run: cargo test --manifest-path crates/orbit-core/Cargo.toml
