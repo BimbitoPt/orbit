@@ -197,3 +197,17 @@ console.log('boss pity: +2% dmg/wipe cap +20% — a wall boss falls within ~5-10
 console.log('\n=== 0.18.0 STRIP COMPANION ===');
 console.log('presets: Ambient 100%/30fps · Focus 55%/15fps quiet · Ghost 70% click-through · Hidden 0fps farming');
 console.log('perf (headless): strip frame ~2.2ms avg, syncFast ~1.1ms avg; economy unchanged from 0.17.');
+
+console.log('\n=== 0.22.0 BALANCE REBUILD (full stack; timeline in scripts/timeline-sim.mjs) ===');
+// Old sim lied: 910 DPS Map20 party modeled, real uncapped stack 8k-35k.
+// Capped rich stack (lv60, gear155, forge eff150, build8, stars5, talent,
+// synergy-highest, set cap18, haste1.5, sharp12, crit45 x2.33, skills x1.22):
+const richHero=(base)=>{const core=base*(1+39*.07+20*.02)+(155+150)*.45;
+ return core*(1+8*.12)*(1+5*.08)*1.22*1.18*1.18*1.5*1.12*(1+.45*1.33)};
+const richParty=(richHero(16)+richHero(12)+richHero(24))*1.22*1.5; // prestige cap x1.5 (0.22)
+console.log('rich party DPS ~',Math.round(richParty),
+ 'Drift Normal TTK',Math.round(211020*1.22/richParty)+'s',
+ 'Torment TTK',Math.round(211020*4.5*1.22/richParty)+'s (enrage +3%/5s after 60s)');
+console.log('tiers HP 1/1.5/2.5/4.5 dmg 1/1.25/1.55/1.75 coin 1/1.8/3/4 XP 1/1.4/2/2.6 (was HP5.5/dmg3.2/coin6 Torment on x1 bosses)');
+console.log('gate kills 200/300/450 per map (was 25; 475 total to Drift -> 4800 gate kills)');
+console.log('coin avg 4*1.16^stage + frontier falloff 0.85/map + tier-bonus decay (was 10*1.14^stage, back-farm 16-39x efficiency)');

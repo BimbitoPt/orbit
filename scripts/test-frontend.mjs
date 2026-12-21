@@ -44,7 +44,7 @@ for (const needle of ['function partyWipe','function enemyDmg','ITEM_CLASS','fun
 if (html.includes('Math.max(80,S.partyHp-d)')) throw new Error('party HP floor back (cannot die)');
 if (/stage==19\?heroes\[S\.formation/.test(html)) throw new Error('final boss mirrors hero again');
 // 0.14.1 guards: ult cooldown, no self-refund, emergency threshold, strip cd mirror
-for (const needle of ['ULT_CD_MS=30000','function ultCdLeft','function gainUltFromDamage','_noUltGain','ultCdUntil:S.ultCdUntil','dockUltText','0.14.1'])
+for (const needle of ['ULT_CD_MS=45000','function ultCdLeft','function gainUltFromDamage','_noUltGain','ultCdUntil:S.ultCdUntil','dockUltText','0.14.1'])
   if (!html.includes(needle)) throw new Error('0.14.1 ult cd missing '+needle);
 if (html.includes('S.ult+amount/60')) throw new Error('ult self-refund charge back (amount/60)');
 if (/S\.ult>=50&&\(phase==2/.test(html)) throw new Error('auto ult emergency threshold back to 50%');
@@ -59,12 +59,12 @@ if (html.includes('(S.prestige||0)*.25')) throw new Error('prestige +25% uncappe
 if (html.includes('Math.max(.25,(S.crit')) throw new Error('crit floor display lie back');
 if (html.includes('autochest')) throw new Error('dead auto-chest SOON node back');
 if (!/function goWeeklyBoss\(\)\{let st=weeklyBossStage\(\);if\(st>S\.maxStage\)/.test(html)) throw new Error('weekly boss unlock gate missing');
-if (!/function damage\([^)]*\)\{amount\*=prestigeMult\(\)/.test(html)) throw new Error('damage prestigeMult missing');
+if (!/function damage\([^)]*\)\{[^}]*amount\*=prestigeMult\(\)/.test(html)) throw new Error('damage prestigeMult missing');
 
 // 0.16.0 guards: loot depth — instances, affixes, pity, crafting, strip loot mirror
 for (const needle of ['0.16.0','S.inst','function migrateLoot','function rollAffixes','LEG_POWERS','function rollRarity160','function smartBase','Legendary pity','function forgeRoll','function rerollAffixInst','function temperInst','function cubeUpgrade','function compareInst','function autoEquipPreview','seen160','lootToast'])
   if (!html.includes(needle)) throw new Error('0.16.0 missing '+needle);
-if (!/function setMult\(\)\{return 1\+activeSets\(\)\.reduce\(\(a,x\)=>a\+\(x\[1\]>=3\?\.12:\.07\)/.test(html)) throw new Error('set budget 2pc+7/3pc+12 missing');
+if (!/function setMult\(\)\{return 1\+Math\.min\(\.18,activeSets\(\)\.reduce/.test(html)) throw new Error('set budget cap +18% missing (0.22)');
 if (html.includes("['Entropy Set',['entropy_cloak','black_hole_core','galaxy_orb'],.25]")) throw new Error('old set bonus back');
 // 0.17.0 guards: retention/endgame — tiers, bench, dailies, dungeon, prestige tree, challenges, pets
 for (const needle of ['0.17.0','function tierHp','Torment','function benchHeroes','function dailyRollover','function startDungeon','function achProg170','function completionPct','function prestigeGain','function buyPTree','function startChallenge','function drawShownPetMain','seen170','petShown:S.petShown','function respecRunes'])
@@ -134,4 +134,9 @@ if (html.includes("mission: 25 kills here ('+Math.min(25,S.mapKills||0)+'/25) un
 for (const needle of ['0.21.0','seen210','cubeTab210','cubeAutoFill210','cubeFuseAll210','salvagePlan210','cubeUndo210','protectedReason210','keeperUids210','sendToCube210','cubePane-fuse','cubePane-salvage','never bulk-salvaged','always +1 rarity'])
   if (!html.includes(needle)) throw new Error('0.21.0 cube missing '+needle);
 if (!/inst\.eq!=null||inst\.lock/.test(html)) throw new Error('cube equipped/locked protection missing');
+// 0.22.0 guards: balance rebuild — loops closed, caps, frontier economy, tiers
+for (const needle of ['0.22.0','seen220','function gateKills','function effForge','function gainForge','function synthCoinCost','function frontierFall','function tierBonusMult','function bossRefarmShards','function enrageMult','chestStamp','ULT_CD_MS=45000','211020','61435','16425','Math.min(45,critChance','delete S.presets[n].runes','Undo needs','synth coin cost scales'])
+  if (!html.includes(needle)) throw new Error('0.22.0 balance missing '+needle);
+for (const stale of ['[1,1.8,3.2,5.5]','[1,1.5,2.2,3.2]','120,000','S.presets[n].runes=JSON','Math.max(0,S.dust-u.dust)','heroStars(i)*.12','Math.min(2.5,1+(S.build.haste'])
+  if (html.includes(stale)) throw new Error('0.22.0 stale balance back: '+stale);
 console.log('frontend OK, assets:',assets.length);
