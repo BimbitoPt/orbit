@@ -142,3 +142,49 @@ console.log('slot3 120000: ~5.0h base, ~4.6h at +8% Lucky — kept');
 // Pity/smart-loot numbers (verified in playtest-160 sampling):
 console.log('rarity rates Normal C45/U27/R17/E8/L3; pity soft from 15 (+4%/drop), hard 25;');
 console.log('smart loot class drops: 85% fielded / 9% other-owned / 5% unowned observed (70/20/10 + 50% wishlist), 25% universal');
+
+console.log('\n=== 0.17.0 RETENTION + ENDGAME ===');
+// Tiers: HP/dmg/coin/XP mults. Normal anchors unchanged (all x1).
+const TIERS=[['Normal',1,1,1,1],['Hard',1.8,1.5,2,1.5],['Nightmare',3.2,2.2,4,2.2],['Torment',5.5,3.2,6,3]];
+// Geared party (0.14 intended levels) vs act bosses per tier: TTK scales with HP mult,
+// incoming DPS scales with dmg mult. Party regen from party() model.
+console.log('geared party vs act bosses per tier (TTK s / verdict):');
+for(const [s,lv,gp,hp,def,sf] of [[9,20,90,600,60,1.45],[14,32,140,900,110,1.55],[19,48,220,1400,175,1.75]]){
+  const p=party(lv,gp,hp,def,sf);
+  const row=TIERS.map(([n,hm,dm])=>{
+    const ttk=TUNE.enemyHP(s)*hm/p.dps*1.35;
+    const net=TUNE.enemyDmg(s)*dm/1.333*p.mitig-p.regen;
+    const surv=net<=0?Infinity:p.hp/net;
+    return `${n} ${ttk.toFixed(0)}s/${ttk<surv?'CLEAR':'WIPE'}`}).join(' · ');
+  console.log(`Map${s+1} Lv${lv}:`,row);
+}
+console.log('read: Hard boss = stretch goal at intended level; Nightmare/Torment need overgear/prestige/bench — intended ladder, Normal unchanged.');
+// Farm income/hour per tier at a fixed stage: coin mult vs TTK mult (HP mult).
+// Base: Map14 party trash TTK 8.3s Normal (0.14 table), avg coin 10*1.14^13.
+console.log('\nfarm income/hour by tier (same stage, TTK ∝ HP mult, coins ∝ coin mult):');
+for(const [label,s,ttkN] of [['Map6 solo',5,7.6],['Map14 party',13,8.3],['Map18 party',17,10]]){
+  const base=TUNE.coinBase*Math.pow(TUNE.coinGrowth,s);
+  console.log(label,TIERS.map(([n,hm,dm,cm])=>`${n} ${Math.round(base*cm*3600/(ttkN*hm))}/h`).join(' · '));
+}
+console.log('slot3 120,000: Hard +11%/h, Nightmare +25%/h, Torment +9%/h vs Normal at same stage —');
+console.log('but tiers unlock late (Hard Map5, Nightmare Entropy, Torment First Drift) and dmg mult');
+console.log('forces lower farm maps / wipe downtime, so slot3 pacing (~5h) is not trivialized.');
+// XP/hour similarly: xp mult / hp mult.
+console.log('XP/hour vs Normal:',TIERS.map(([n,hm,dm,cm,xm])=>`${n} x${(xm/hm).toFixed(2)}`).join(' · '));
+// Bench passives: max 3 bench heroes (6 unlocked, 3 fielded). Knight bench -2.5% taken,
+// Priest +9/3s + shield trickle, Ranger +2pp crit (~+1% party DPS), Sorcerer +4% skill dmg
+// (skills ~40% of output -> ~+1.6%), Hunter 6% chain +40% (~+2.4% basic), Slayer +7% low-HP.
+// Combined best-case bench package ~ +4-5% DPS / -2.5% taken: meaningful, not a 4th hero.
+console.log('\nbench package ceiling: ~+4-5% DPS + survivability trickle (25%); 35% with Bench Coach node.');
+// Prestige: gain = 4 + 2/3/5 bosses + floor((maxStage+1)/5) + floor(tierClears/3).
+const ppGain=(ent,thr,drift,maxStage,tierClears)=>4+(ent?2:0)+(thr?3:0)+(drift?5:0)+Math.floor((maxStage+1)/5)+Math.floor(tierClears/3);
+console.log('\nprestige PP gain: first prestige (Entropy, Map11 unlocked):',ppGain(1,0,0,10,1),
+  '· Act II clear:',ppGain(1,1,0,15,2),'· full clear + 6 tier clears:',ppGain(1,1,1,19,6),
+  '· absolute max (12 tier clears):',ppGain(1,1,1,19,12));
+console.log('tree costs 2-4 PP (total 23): first prestige 8 PP buys 2 nodes (e.g. Deep Rest 3 + Head Start 3, 2 left).');
+console.log('return speed: start Map = highest-5 (+2 tree) — Act I prestige restarts Map 6, not Map 1.');
+// Dailies/dungeon/pets pacing
+console.log('\ndailies: 3 chosen x10pts; activity chests 10/20/30 partial-pays; missed -> Rested token 70% (700c+140d), cap 3.');
+console.log('dungeon: 5 waves/48h, rewards scale +40%/wave, completion +800d/+15sh/+2chests — dust/shard source, not coin fountain.');
+console.log('pets: gremlin/wisp 2,000 signature kills, golem 1,500; at ~400-700 kills/h focused farming ≈ 3-5h each; +10% coins/XP/chest always-on.');
+console.log('boss pity: +2% dmg/wipe cap +20% — a wall boss falls within ~5-10 attempts of learning, then pity clears.');

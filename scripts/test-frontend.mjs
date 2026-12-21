@@ -56,4 +56,9 @@ for (const needle of ['0.16.0','S.inst','function migrateLoot','function rollAff
   if (!html.includes(needle)) throw new Error('0.16.0 missing '+needle);
 if (!/function setMult\(\)\{return 1\+activeSets\(\)\.reduce\(\(a,x\)=>a\+\(x\[1\]>=3\?\.12:\.07\)/.test(html)) throw new Error('set budget 2pc+7/3pc+12 missing');
 if (html.includes("['Entropy Set',['entropy_cloak','black_hole_core','galaxy_orb'],.25]")) throw new Error('old set bonus back');
+// 0.17.0 guards: retention/endgame — tiers, bench, dailies, dungeon, prestige tree, challenges, pets
+for (const needle of ['0.17.0','function tierHp','Torment','function benchHeroes','function dailyRollover','function startDungeon','function achProg170','function completionPct','function prestigeGain','function buyPTree','function startChallenge','function drawShownPetMain','seen170','petShown:S.petShown','function respecRunes'])
+  if (!html.includes(needle)) throw new Error('0.17.0 missing '+needle);
+if (html.includes('[1,1.8,3.2]')) throw new Error('old 3-tier HP array back (Torment NaN)');
+if (html.includes("'Reach Map 5'")) throw new Error('free Reach Map 5 daily back');
 console.log('frontend OK, assets:',assets.length);

@@ -545,7 +545,7 @@ body.stripMode .dockMoveBtn{display:none}
 .cubeTray .nm{display:block;font-size:9px;line-height:1.1;color:#e2e8f0}
 </style>
 
-<header><div class="logo"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:38px;width:38px;vertical-align:-9px;margin-right:8px;image-rendering:pixelated">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v0.16.0</small></div>
+<header><div class="logo"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:38px;width:38px;vertical-align:-9px;margin-right:8px;image-rendering:pixelated">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v0.17.0</small></div>
 <div class="pill">
 <span class="cur"><img class="curIcon" data-asset="assets/items/gold_ingot.png" alt="Coins"><b id="coins">120</b><small>Coins</small></span>
 <span class="cur"><img class="curIcon" data-asset="assets/items/stardust_pouch.png" alt="Stardust"><b id="dust">240</b><small>Stardust</small></span>
@@ -557,13 +557,12 @@ body.stripMode .dockMoveBtn{display:none}
 <nav class="tabs"><button id="tab-game" class="active" onclick="setTab('game')"><img data-asset="assets/skills/scatter_shot.png" alt="">Game</button><button id="tab-watch" onclick="setTab('watch')"><img data-asset="assets/skills/void_eye.png" alt="">Watch</button></nav>
 <div id="palette"><input id="palInput" placeholder="Search game actions… (Esc closes)"><div id="palList"></div></div><div id="toast" style="position:fixed;top:70px;right:18px;z-index:99;background:#1e1b4bee;border:1px solid #fbbf24;border-radius:14px;padding:12px 16px;font-weight:800;display:none"></div><div style="height:4px;background:#ffffff14;margin:0 14px;border-radius:99px;overflow:hidden"><div id="xpTop" style="height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);width:0%"></div></div><div id="panelBar"><button class="pbtn" data-win="winHero" onclick="toggleWin('winHero')"><span class="dot"></span><img class="heroIco" data-asset="assets/nebula_ranger.png" alt=""><small>Hero</small></button><button class="pbtn" data-win="winCube" onclick="toggleWin('winCube')"><span class="dot"></span><img class="ico" data-asset="assets/skills/decision_crystal.png" alt=""><small>Cube</small></button><button class="pbtn" data-win="winRunes" onclick="toggleWin('winRunes')"><span class="dot"></span><img class="ico" data-asset="assets/items/rune_stone.png" alt=""><small>Runes</small></button><button class="pbtn" data-win="winPortal" onclick="toggleWin('winPortal')"><span class="dot"></span><img class="ico" data-asset="assets/items/black_hole_core.png" alt=""><small>Portal</small></button><button class="pbtn" data-win="winSettings" onclick="toggleWin('winSettings')"><span class="dot"></span><span class="gearIco" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="gearGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><path fill="url(#gearGold)" stroke="#000" stroke-width="3" d="M42 6h16l3 12 10-7 12 12-7 10 12 3v16l-12 3 7 10-12 12-10-7-3 12H42l-3-12-10 7-12-12 7-10-12-3V36l12-3-7-10 12-12 10 7z"/><circle cx="50" cy="50" r="15" fill="#120c26" stroke="#000" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="#38bdf8" stroke="#000" stroke-width="2"/></svg></span><small>Settings</small></button><button class="pbtn" onclick="showWhatsNew()" title="release notes"><span class="dot"></span><img class="ico" data-asset="assets/items/golden_crown.png" alt=""><small>What's New</small></button></div><div id="tutorialBar" style="margin:4px 14px;padding:7px 12px;border-radius:10px;border:1px solid #38bdf844;background:#0b1226cc;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center"><span><span id="tutorialText"></span> <span class="muted" id="tutorialProg"></span></span><span class="row"><button onclick="tutorialNext()">Skip</button><button onclick="tutorialDismiss()">Dismiss all</button></span></div><div id="goalCard"></div>
 <div id="welcomeBack" role="dialog" aria-label="Welcome back"><div class="wnCard" style="max-width:480px"><div class="muted" style="letter-spacing:.2em">ORBIT · OFFLINE</div><h1 style="font-size:28px">Welcome back</h1><div id="welcomeBody" style="margin:12px 0;line-height:1.7"></div><div class="row" style="justify-content:flex-end"><button onclick="closeWelcome()" style="font-size:16px;padding:11px 24px">Collect →</button></div></div></div>
-<div id="whatsNew" role="dialog" aria-label="ORBIT 0.16.0 release notes"><div class="wnCard"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:96px;width:96px;image-rendering:pixelated"><div class="muted" style="letter-spacing:.2em">ORBIT · BIG RELEASE</div><h1>0.16.0 — Loot depth</h1><p class="muted">Every drop is now its own item: rarity means affixes, and the Cube can fix a bad roll.</p><div class="wnGrid"><div class="wnItem"><b>◆ Affixes</b><div class="muted">Rarity = affixes: Common 0 · Uncommon 1 · Rare/Epic/Legendary prefix+suffix (tiers I–III). Sharp, Deadly, Bossbane, Mending, Lucky… all real in combat. Your existing gear kept its slot/class/level and gained affixes.</div></div>
-<div class="wnItem"><b>🎲 Cube crafting</b><div class="muted">One currency — Stardust. Salvage duplicates, reroll a prefix/suffix (keep-or-take, never bricked), temper tiers up (limited charges, never fails), fuse 3 same slot+class → +1 rarity, swap duplicate set pieces.</div></div>
-<div class="wnItem"><b>🎯 Smart loot + pity</b><div class="muted">Drops bias to your fielded classes (70/20/10) with a wishlist class picker. Legendary pity counter in the Cube: soft ramp from 15, guaranteed at 25 elite/boss/chest drops. Targeted forge: roll 3, keep 1.</div></div>
-<div class="wnItem"><b>▲ Compare & triage</b><div class="muted">Tap loot to compare vs equipped (stat/Power/DPS/EHP deltas), ▲ upgrade badges, filters, sort, locks, and auto-equip presets (DPS/Tank/Balanced) with a preview before anything changes.</div></div>
-<div class="wnItem"><b>★ Sets & legendaries</b><div class="muted">Sets rebalanced: 2-piece +7%, 3-piece +12%, 2+2 mixing works. 8 Legendary named powers (Starfall Chain, First-Hit Aegis, Comet Payload…) — sidegrades with tradeoffs, procs float on screen.</div></div>
-<div class="wnItem"><b>🛰 Strip</b><div class="muted">Loot toasts and proc floaters now mirror into the taskbar strip. It still never writes your save or runs combat.</div></div></div></div>
-<div class="row between"><span class="muted">0.16.0: LOOT DEPTH — per-instance items (S.inst) with 1 prefix + 1 suffix max on the 32 bases; rarity = affix count/tier ceiling (Common 0, Uncommon 1×I, Rare I–II, Epic II/boss III, Legendary II–III + named power on 8 bases); all 12 affixes implemented in combat/economy (crit cap 60%, swift diminishing, conditionals excluded from Power/DPS estimate); migration deterministic, equipped gear grandfathered with tier I–II affixes, starter bow unchanged on fresh saves; salvage/reroll keep-or-take/temper charges/set-swap/targeted forge all in Stardust; smart loot 70/20/10 + wishlist, Legendary pity soft 15 / hard 25 (persists through prestige); compare deltas, ▲ badges, filters/sort/lock, auto-equip preview; sets 2pc +7% / 3pc +12% fielded-only; old global gear-affix reroll retired (its bonus stays in your build stats), Starforge renamed. DB: one SQL paste (20261221_orbit_items_affix.sql) adds affix columns + class/level equip checks; local loot works unpasted. 0.15.0: TRUST + FIRST SESSION — offline rebalance + welcome-back modal, weekly-boss/difficulty/endless gates, prestige +10% capped +50% (existing prestige count kept, bonus recomputed), cube consumes copies not types (previously consumed types return to the loot pool) + duplicate salvage, coach marks + starter goals, real combo/formation/talent/crit/coins-per-min stats, confirm-to-spend, pet visible, perf split. 0.14.1: ULTIMATE COOLDOWN — ult no longer refunds its own charge; full charge takes ~45-60s of fighting (~30s in boss fights), firing starts a hard 30s cooldown (button + strip show the countdown), auto-combat only emergency-fires at 75%+. 0.14.0: HARDER GAME — party can WIPE now (retreat a map, HP 50%, unlock progress reset); enemy HP/damage curves steepened, hero level scaling +7%/Lv with steeper XP, gear power counts more. Hero slots repriced to 12,000/120,000 coins on the new economy (~1h / ~5h goals; owned slots kept). REAL LOOT: inventory shows only items you own (starter Nebula Bow equipped), kills/chests/bosses drop class gear with NEW badges. CLASS GEAR: weapons/armor are class-locked (rings/amulets universal), 4 new items (Comet Crossbow, Eclipse Blade, Shadow Mantle, Starweave Robe). THE FIRST DRIFT is its own cosmic boss now, not a mirror of your hero. Existing saves keep heroes, slots and equipped gear. 0.13.5: STRIP ANIMATES AGAIN — heroes/enemy/projectiles run on a strip-local clock, so the taskbar strip keeps fighting even when the main window is minimized. 0.13.4: MAPS UNGATED — party level no longer blocks maps (mastery only); 25 kills on your highest map unlocks the next, act bosses gate Acts II/III. Gear now checks the wearing hero’s level (item req Lv1–8), not party level. 0.13.3: SHEET REPAIR — enemy neighbor fragments removed (bat/leech/gremlin/imp/merge + all 20 checked), archer black triangle gone, cultist/clone scale-normalized, drone wing/serpent panel cleaned, skin portrait fills its box, strip mirrors skins live. 0.13.2: SHEET AUDIT FIX — part rig no longer duplicates weapons/heads/feet (near-partition parts + feathered masks + gentler rotations), dark rectangle stacking gone, enemy corpses no longer vanish mid-fall. 0.13.1: CHARACTER RIG — heroes breathe, sway with hair/cloak lag, lean into attacks, recoil when hit, dodge, victory-hop; footstep dust + weapon-arc trails; enemy death fall; Settings Check for updates fixed (result was hidden). 0.13.1: monkey costume now holds the normal Hunter crossbow — no weapon skin. 0.11.2: COSTUME ANIMATION FIX — heroes draw back-to-front, ability effects no longer cover the front hero, walk cycle smoothed. 0.11.1: CLICK AUDIT + EASTER EGGS — every button click-tested; 🐶🐵 costume skins hide somewhere in Watch. 0.11.0: SKILL TREE — Hero → Skills is a real node tree (paths, passives, hero passives, mastery); Runes are icon nodes; Cube synthesis slots; Portal map cleaned; Meta/Presets/DPS text cards removed; ✕ close buttons fixed on every window; crits now deal x1.5, Buff/Void paths and Cube/Temper power really apply. 0.10.11: no more holographic queue enemies. 0.10.10: new logo — cute planet hero, gold ring, star buddy on top. 0.10.9: ORBIT has a logo — violet planet, gold orbit ring, cyan star; new app/tray icon. 0.10.9: item icons regenerated as proper square icons — centered object, safe padding, readable at slot size in equip slots, inventory and Cube. 0.10.6: item icons sized properly in equip slots, inventory, Cube and hotbar. 0.10.5: items live in the DB (catalog + inventory + equip RPCs), gear stats really apply per slot, formation is portrait cards — tap or drag.</span><button onclick="closeWhatsNew()" style="font-size:16px;padding:11px 24px">Play →</button></div></div></div><div id="bossBanner"><div class="muted" style="letter-spacing:.25em;color:#fca5a5" id="bossKicker">☠ FINAL BOSS</div><div style="font-size:34px;font-weight:900" id="bossTitle">ENTROPY</div><div class="muted" id="bossSub">Lord of Lost Threads · Phase 1 — gremlin waves</div></div>
+<div id="whatsNew" role="dialog" aria-label="ORBIT 0.17.0 release notes"><div class="wnCard"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:96px;width:96px;image-rendering:pixelated"><div class="muted" style="letter-spacing:.2em">ORBIT · BIG RELEASE</div><h1>0.17.0 — Retention + endgame</h1><p class="muted">Tiers to climb, bench heroes that matter, dailies that forgive, and a prestige tree worth resetting for.</p><div class="wnGrid"><div class="wnItem"><b>🌀 Difficulty tiers + Torment</b><div class="muted">Normal/Hard/Nightmare are real tiers now (HP/dmg/coins/XP, loot personality: Hard jewelry bias, Nightmare set/legendary weight) with first-clear rewards per act boss per tier — retroactive for bosses already down. Beat the First Drift to unlock Torment: affix tier III up, exclusive title + voucher.</div></div>
+<div class="wnItem"><b>🪑 Bench value</b><div class="muted">Unfielded unlocked heroes grant 25% passives (Knight −2.5% damage taken, Priest regen/shield trickle, Ranger +2pp crit, Sorcerer +4% skill damage, Hunter chain chance, Slayer low-HP damage). Loadouts ×3 (party+gear+runes) and free rune respec — experimentation forgiven.</div></div>
+<div class="wnItem"><b>📅 Dailies that forgive</b><div class="muted">Pick 3 of 5 dailies, activity chests at 10/20/30 (partial pays), missed dailies bank as Rested tokens (redeem 70%, no streak loss). Weekly boss rotates Entropy/Throne/First Drift with 3 banked attempts. 48h Drift Dungeon: 5 modifier waves, pick your path rewards.</div></div>
+<div class="wnItem"><b>♻ Prestige preview + tree</b><div class="muted">See your Prestige Points gain before you reset, return starts at highest map −5, and spend PP on a permanent tree (offline, bench, pity, wishlist…). Achievements tier 2 + completion log % with milestones. Challenge runs: Solo, No Priest, Glass, Speed Act I.</div></div>
+<div class="wnItem"><b>🐾 Companions + anti-wall</b><div class="muted">Slay gremlins/wisps/golems to unlock 3 pets (+10% coins/XP/chests), one orbits your party in main + strip. Stuck detector suggests a farm map (never auto-moves), boss pity +2%/wipe, Rested +50% after 3+ days away, return-tomorrow card in Portal.</div></div></div></div></div></div>
+<div class="row between" style="display:none" aria-hidden="true"><span class="muted">0.17.0: RETENTION + ENDGAME — difficulty tiers (Normal/Hard/Nightmare/Torment after First Drift) with HP/dmg/coin/XP scaling, loot personality (Hard jewelry bias, Nightmare set/legendary weight x2, Torment affix tier III up) and per-tier act-boss first-clear rewards (retroactive); bench passives at 25% for unfielded unlocked heroes (all six real), loadouts x3 (party+gear instances+runes), free rune respec, synergy summary; dailies pick-3-of-5 with activity chests 10/20/30, Rested-token banking (70% redeem, no streak loss), weekly boss rotation incl. First Drift with 3 banked attempts + weekly track, 48h Drift Dungeon 5 modifier waves; achievements tier 2 (41 total) claimable with progress, completion log % + milestones (100% title/voucher/+5% offline), codex discovery; prestige gain preview in Prestige Points (distinct from Stardust), return start highest-5, permanent tree (offline/wishlist/bench/pity/start/auto-equip+/chest) with free respec, +10%/prestige cap +50% kept; challenge runs Solo/No-Priest/Glass/Speed Act I (3 completions each); stuck card, Rested +50% 30min after 3+ days, return-tomorrow card, boss pity +2%/wipe cap +20%; 3 kill-count companions (+10% coins/XP/chests) orbiting main+strip, satellite preserved. Saves additive; strip view-only. 0.16.0: LOOT DEPTH — per-instance items (S.inst) with 1 prefix + 1 suffix max on the 32 bases; rarity = affix count/tier ceiling (Common 0, Uncommon 1×I, Rare I–II, Epic II/boss III, Legendary II–III + named power on 8 bases); all 12 affixes implemented in combat/economy (crit cap 60%, swift diminishing, conditionals excluded from Power/DPS estimate); migration deterministic, equipped gear grandfathered with tier I–II affixes, starter bow unchanged on fresh saves; salvage/reroll keep-or-take/temper charges/set-swap/targeted forge all in Stardust; smart loot 70/20/10 + wishlist, Legendary pity soft 15 / hard 25 (persists through prestige); compare deltas, ▲ badges, filters/sort/lock, auto-equip preview; sets 2pc +7% / 3pc +12% fielded-only; old global gear-affix reroll retired (its bonus stays in your build stats), Starforge renamed. DB: one SQL paste (20261221_orbit_items_affix.sql) adds affix columns + class/level equip checks; local loot works unpasted. 0.15.0: TRUST + FIRST SESSION — offline rebalance + welcome-back modal, weekly-boss/difficulty/endless gates, prestige +10% capped +50% (existing prestige count kept, bonus recomputed), cube consumes copies not types (previously consumed types return to the loot pool) + duplicate salvage, coach marks + starter goals, real combo/formation/talent/crit/coins-per-min stats, confirm-to-spend, pet visible, perf split. 0.14.1: ULTIMATE COOLDOWN — ult no longer refunds its own charge; full charge takes ~45-60s of fighting (~30s in boss fights), firing starts a hard 30s cooldown (button + strip show the countdown), auto-combat only emergency-fires at 75%+. 0.14.0: HARDER GAME — party can WIPE now (retreat a map, HP 50%, unlock progress reset); enemy HP/damage curves steepened, hero level scaling +7%/Lv with steeper XP, gear power counts more. Hero slots repriced to 12,000/120,000 coins on the new economy (~1h / ~5h goals; owned slots kept). REAL LOOT: inventory shows only items you own (starter Nebula Bow equipped), kills/chests/bosses drop class gear with NEW badges. CLASS GEAR: weapons/armor are class-locked (rings/amulets universal), 4 new items (Comet Crossbow, Eclipse Blade, Shadow Mantle, Starweave Robe). THE FIRST DRIFT is its own cosmic boss now, not a mirror of your hero. Existing saves keep heroes, slots and equipped gear. 0.13.5: STRIP ANIMATES AGAIN — heroes/enemy/projectiles run on a strip-local clock, so the taskbar strip keeps fighting even when the main window is minimized. 0.13.4: MAPS UNGATED — party level no longer blocks maps (mastery only); 25 kills on your highest map unlocks the next, act bosses gate Acts II/III. Gear now checks the wearing hero’s level (item req Lv1–8), not party level. 0.13.3: SHEET REPAIR — enemy neighbor fragments removed (bat/leech/gremlin/imp/merge + all 20 checked), archer black triangle gone, cultist/clone scale-normalized, drone wing/serpent panel cleaned, skin portrait fills its box, strip mirrors skins live. 0.13.2: SHEET AUDIT FIX — part rig no longer duplicates weapons/heads/feet (near-partition parts + feathered masks + gentler rotations), dark rectangle stacking gone, enemy corpses no longer vanish mid-fall. 0.13.1: CHARACTER RIG — heroes breathe, sway with hair/cloak lag, lean into attacks, recoil when hit, dodge, victory-hop; footstep dust + weapon-arc trails; enemy death fall; Settings Check for updates fixed (result was hidden). 0.13.1: monkey costume now holds the normal Hunter crossbow — no weapon skin. 0.11.2: COSTUME ANIMATION FIX — heroes draw back-to-front, ability effects no longer cover the front hero, walk cycle smoothed. 0.11.1: CLICK AUDIT + EASTER EGGS — every button click-tested; 🐶🐵 costume skins hide somewhere in Watch. 0.11.0: SKILL TREE — Hero → Skills is a real node tree (paths, passives, hero passives, mastery); Runes are icon nodes; Cube synthesis slots; Portal map cleaned; Meta/Presets/DPS text cards removed; ✕ close buttons fixed on every window; crits now deal x1.5, Buff/Void paths and Cube/Temper power really apply. 0.10.11: no more holographic queue enemies. 0.10.10: new logo — cute planet hero, gold ring, star buddy on top. 0.10.9: ORBIT has a logo — violet planet, gold orbit ring, cyan star; new app/tray icon. 0.10.9: item icons regenerated as proper square icons — centered object, safe padding, readable at slot size in equip slots, inventory and Cube. 0.10.6: item icons sized properly in equip slots, inventory, Cube and hotbar. 0.10.5: items live in the DB (catalog + inventory + equip RPCs), gear stats really apply per slot, formation is portrait cards — tap or drag.</span><button onclick="closeWhatsNew()" style="font-size:16px;padding:11px 24px">Play →</button></div></div></div><div id="bossBanner"><div class="muted" style="letter-spacing:.25em;color:#fca5a5" id="bossKicker">☠ FINAL BOSS</div><div style="font-size:34px;font-weight:900" id="bossTitle">ENTROPY</div><div class="muted" id="bossSub">Lord of Lost Threads · Phase 1 — gremlin waves</div></div>
 <div id="victory"><div class="wnCard" style="text-align:center"><div style="font-size:52px"></div><h1>ACT I COMPLETE</h1><p class="muted">Entropy, Lord of Lost Threads, is defeated. Every lost thread, found.</p><div class="wnGrid" style="text-align:left"><div class="wnItem"><b>Rewards</b><div class="muted">+3 chests · +10 shards · +500 Stardust</div></div><div class="wnItem"><b>Unlocked</b><div class="muted"> Act II — The Hollow Crown (Portal) · ♻ Prestige · Nightmare farming</div></div></div><div class="row" style="justify-content:center"><button onclick="closeVictory();toggleWin('winPortal')" style="padding:11px 22px">Open Portal → Act II</button><button onclick="closeVictory()" style="padding:11px 22px">Keep farming</button></div></div></div><div class="win heroWin" id="winHero" style="left:18px"><button class="x" aria-label="Close" title="Close (Esc)" onclick="closeWin('winHero')">✕</button><h2>HERO</h2><div class="secNav" id="heroNav"><button data-tab="gear" onclick="heroTab('gear')">Gear</button><button data-tab="skills" onclick="heroTab('skills')">Skills</button><button data-tab="formation" onclick="heroTab('formation')">Formation</button></div><div id="heroTop"></div>
 <div class="equip" id="heroEquip"><div><div class="slot" id="slotWeapon" title="Weapon">Weapon</div><div class="slot" id="slotRing" style="margin-top:6px" title="Ring">Ring</div></div><div style="text-align:center"><div id="heroPortrait" role="img" aria-label="Hero portrait"></div><br><b><span id="heroName">Nebula Ranger</span> Lv <span id="heroLv">1</span></b><div class="stats"><span> ATK <b id="stAtk">24</b></span><span> DEF <b id="stDef">8</b></span><span> HP <b id="stHp">1000</b></span><span> CRIT <b id="stCrit">10%</b></span><span> SPD <b id="stSpd">1.0</b></span><span> POWER <b id="stPow">42</b></span></div><div class="muted" id="heroText2"></div></div><div><div class="slot" id="slotArmor" title="Armor">Armor</div><div class="slot" id="slotAmulet" style="margin-top:6px" title="Amulet">Amulet</div></div></div><div id="heroFormation" style="display:none;margin-top:10px"><div class="formHead">FORMATION <span>tap a hero, tap a slot — or drag. Front takes hits, back is safe.</span></div><div id="formBoard"></div><div class="formBenchLabel">BENCH · tap to select, tap a slot to field</div><div id="formBench"></div><div id="rosterGrid" style="margin-top:10px"></div></div><div id="heroSkills" style="display:none"></div><div class="invHead" id="invHead">INVENTORY <span>tap loot to compare · ▲ upgrade · pips = affix tiers</span></div><div class="invTools"></div><div class="inv" id="inventory2"></div><div class="itemDetail card"></div></div>
 <div class="win" id="winCube" style="left:370px"><button class="x" aria-label="Close" title="Close (Esc)" onclick="closeWin('winCube')">✕</button><h2>CUBE</h2><div class="secNav"><button onclick="secGo('winCube','cubeGrid')"> Synthesis</button><button onclick="secGo('winCube','reroll')"> Forge · Reroll</button><button onclick="secGo('winCube','dropRates')"> Drop rates</button></div><p class="winSub">Fuse 3 items into permanent gear power, or pick one item to reroll/temper its affixes. One crafting currency: Stardust ✦.</p>
@@ -580,7 +579,7 @@ body.stripMode .dockMoveBtn{display:none}
 <div class="muted" id="portalText2"></div>
 <div id="portalMap"></div>
 <div class="mapLegend"><span><i style="background:#4ade80"></i>cleared</span><span><i style="background:#f0abfc"></i>current</span><span><i style="background:#555"></i>locked</span><span><i style="background:#f59e0b"></i>boss ☠</span></div>
-<div class="diffRow"><button onclick="setDiff(0)">Normal</button><button onclick="setDiff(1)">Hard ×2 loot</button><button onclick="setDiff(2)">Nightmare ×4</button></div>
+<div class="diffRow"><button onclick="setDiff(0)">Normal</button><button onclick="setDiff(1)">Hard ×2</button><button onclick="setDiff(2)">Nightmare ×4</button><button onclick="setDiff(3)">Torment ×6</button></div>
 <div class="muted" id="diffText" style="margin-top:6px"></div>
 <div id="portalTop"></div>
 <div class="treeHead">DAILY QUESTS</div><div id="questText"></div>
@@ -610,7 +609,7 @@ body.stripMode .dockMoveBtn{display:none}
 <div class="row" style="margin-top:6px"><button onclick="resolveConflict(true)">Use cloud save</button><button onclick="resolveConflict(false)">Keep this device</button></div>
 </div>
 </div>
-<div class="card" style="margin-top:8px"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:64px;width:64px;image-rendering:pixelated;vertical-align:middle;margin-right:10px"><b>Game</b><div class="row" style="margin-top:6px"><button onclick="checkUpdate()">Check for updates</button><button id="rigBtn" style="display:none" onclick="S.rig=!S.rig;log('Skeletal rig overlay '+(S.rig?'on':'off'))">Rig overlay</button></div><div id="updateText" class="muted" style="margin-top:6px">ORBIT v0.16.0</div></div><div class="card"><b>Strip opacity</b><div class="row"><input type="range" min="40" max="100" id="setOpacity" oninput="setSetting('opacity',+this.value)"><span class="muted" id="setOpacityText"></span></div></div>
+<div class="card" style="margin-top:8px"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:64px;width:64px;image-rendering:pixelated;vertical-align:middle;margin-right:10px"><b>Game</b><div class="row" style="margin-top:6px"><button onclick="checkUpdate()">Check for updates</button><button id="rigBtn" style="display:none" onclick="S.rig=!S.rig;log('Skeletal rig overlay '+(S.rig?'on':'off'))">Rig overlay</button></div><div id="updateText" class="muted" style="margin-top:6px">ORBIT v0.17.0</div></div><div class="card"><b>Strip opacity</b><div class="row"><input type="range" min="40" max="100" id="setOpacity" oninput="setSetting('opacity',+this.value)"><span class="muted" id="setOpacityText"></span></div></div>
 <div class="card" style="margin-top:8px"><b>Damage numbers</b><div class="row"><button id="setDmgBtn" onclick="setSetting('dmgNums',!(S.settings&&S.settings.dmgNums))"></button></div></div>
 <div class="card" style="margin-top:8px"><b>Sound</b><div class="muted">UI blips for level-ups, chests and boss banners.</div><div class="row"><button id="setSoundBtn" onclick="setSetting('sound',!(S.settings&&S.settings.sound))"></button></div></div>
 <div class="card" style="margin-top:8px"><b>Save export / import</b><textarea id="saveBox" rows="3" style="width:100%;background:#020617;color:#eef2ff;border:1px solid #38bdf855;border-radius:9px;margin-top:6px" placeholder="Export creates a save code here. Paste a code and Import to restore."></textarea><div class="row" style="margin-top:6px"><button onclick="exportSave()">Export save</button><button onclick="importSave()">Import save</button><button onclick="resetSave()">Reset save…</button></div><div class="muted">Export includes your game save + Watch Points.</div></div><div class="card" style="margin-top:8px"><b>Tutorial</b><div class="row"><button onclick="S.tutorial=0;S.coach={};S.coachDone=0;renderTutorial();log('Coach marks restarted');sync()">Restart tutorial</button><button onclick="showWhatsNew()">What's New 0.16.0</button></div></div><div class="muted" style="margin-top:8px">Settings save with your game.</div></div><main class="glass" id="gamePanel"><div class="row between"><h2>Game strip</h2><div class="row"><button onclick="openChest()">Open chest</button><button onclick="S.autoChest=!S.autoChest;this.textContent=S.autoChest?'Auto-open ON':'Auto-open chests';log('Auto-open chests '+(S.autoChest?'on (Rune)':'off'))">Auto-open chests</button><label style="font-size:12px">Strip opacity <input type="range" min="40" max="100" value="100" oninput="document.getElementById('dockStrip').style.opacity=this.value/100"></label><button onclick="toggleAuto()" id="autoBtn" title="Auto-combat: party casts skills alone">🤖 AUTO ON</button><button onclick="ultimate()" id="ultBtn">Ultimate 0%</button></div></div>
@@ -654,6 +653,47 @@ body.stripMode .dockMoveBtn{display:none}
 <script src="assets-data-14.js"></script><script src="assets-data-15.js"></script><script src="assets-data-16.js"></script><script src="assets-data-17.js"></script><script src="assets-data-18.js"></script><script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id),IS_STRIP=new URLSearchParams(location.search).get('strip')=='1', cv=$('game'), ctx=cv.getContext('2d');
+/* 0.17.0 helpers needed by main-script init/combat (full systems in second script) */
+function tierHp(d){return [1,1.8,3.2,5.5][d||0]}
+function tierDmg(d){return [1,1.5,2.2,3.2][d||0]}
+function tierCoin(d){return [1,2,4,6][d||0]}
+function tierXp(d){return [1,1.5,2.2,3][d||0]}
+function tierName(d){return ['Normal','Hard','Nightmare','Torment'][d||0]}
+function pitySoft(){return (S.ptree&&S.ptree.pity)?10:15}
+function pityHard(){return (S.ptree&&S.ptree.pity)?20:25}
+function offlineBonus170(){return ((S.ptree&&S.ptree.offline)?.10:0)+((S.compMilestones&&S.compMilestones[100])?.05:0)}
+function petBonus(k){let p=S.pets||{};if(k=='coins')return p.gremlin?.10:0;if(k=='xp')return p.wisp?.10:0;if(k=='chest')return p.golem?.10:0;return 0}
+function chestChance170(){return .15*((S.ptree&&S.ptree.chest)?1.2:1)*(1+petBonus('chest'))}
+function restedMult(){return (S.restedUntil&&Date.now()<S.restedUntil)?1.5:1}
+function benchFactor(){return .25+((S.ptree&&S.ptree.bench)?.10:0)}
+function benchHeroes(){ensureHeroes();return [0,1,2,3,4,5].filter(i=>heroUnlocked(i)&&!S.formation.includes(i))}
+function benchHas(i){return benchHeroes().includes(i)}
+function shownPet(){if(S.petShown&&(S.pets||{})[S.petShown])return S.petShown;if(S.pet)return 'satellite';
+ let p=S.pets||{};return p.gremlin?'gremlin':p.wisp?'wisp':p.golem?'golem':null}
+function drawPetShape(c,kind,x,y,s){c.save();c.translate(x,y);c.scale(s,s);
+ if(kind=='gremlin'){c.shadowColor='#4ade80';c.shadowBlur=12;c.fillStyle='#166534';c.beginPath();c.ellipse(0,2,15,13,0,0,7);c.fill();
+  c.fillStyle='#22c55e';c.beginPath();c.moveTo(-13,-6);c.lineTo(-24,-18);c.lineTo(-6,-13);c.fill();c.beginPath();c.moveTo(13,-6);c.lineTo(24,-18);c.lineTo(6,-13);c.fill();
+  c.fillStyle='#bbf7d0';c.beginPath();c.arc(-5,-2,3.4,0,7);c.arc(5,-2,3.4,0,7);c.fill();c.fillStyle='#052e16';c.beginPath();c.arc(-5,-2,1.6,0,7);c.arc(5,-2,1.6,0,7);c.fill();
+  c.strokeStyle='#bbf7d0';c.lineWidth=2;c.beginPath();c.arc(0,4,6,.3,2.8);c.stroke()}
+ else if(kind=='wisp'){c.shadowColor='#67e8f9';c.shadowBlur=16;let g=c.createRadialGradient(0,-4,2,0,0,17);g.addColorStop(0,'#ecfeff');g.addColorStop(.55,'#22d3ee');g.addColorStop(1,'rgba(8,145,178,0)');
+  c.fillStyle=g;c.beginPath();c.moveTo(0,-19);c.quadraticCurveTo(13,-4,9,8);c.quadraticCurveTo(5,17,0,13);c.quadraticCurveTo(-5,17,-9,8);c.quadraticCurveTo(-13,-4,0,-19);c.fill();
+  c.fillStyle='#083344';c.beginPath();c.arc(-4,-2,2,0,7);c.arc(4,-2,2,0,7);c.fill()}
+ else if(kind=='golem'){c.shadowColor='#f59e0b';c.shadowBlur=10;c.fillStyle='#57534e';c.beginPath();c.moveTo(-14,12);c.lineTo(-16,-6);c.lineTo(-7,-15);c.lineTo(8,-14);c.lineTo(16,-4);c.lineTo(13,12);c.closePath();c.fill();
+  c.strokeStyle='#292524';c.lineWidth=2;c.beginPath();c.moveTo(-14,-2);c.lineTo(0,3);c.lineTo(14,-3);c.stroke();
+  c.fillStyle='#fbbf24';c.beginPath();c.arc(-5,-7,2.6,0,7);c.arc(6,-7,2.6,0,7);c.fill();c.fillStyle='#a8a29e';c.fillRect(-18,2,6,10);c.fillRect(12,2,6,10)}
+ else{c.shadowColor='#38bdf8';c.shadowBlur=14;c.fillStyle='#1e3a8a';c.fillRect(-44,-6,26,12);c.fillRect(18,-6,26,12);
+  c.fillStyle='#38bdf8';c.fillRect(-42,-3,22,3);c.fillRect(20,-3,22,3);
+  let g=c.createRadialGradient(-4,-4,2,0,0,15);g.addColorStop(0,'#e0f2fe');g.addColorStop(1,'#0369a1');c.fillStyle=g;c.beginPath();c.arc(0,0,17,0,7);c.fill();
+  c.fillStyle='#fde047';c.beginPath();c.arc(5,-3,4.4,0,7);c.fill()}
+ c.restore()}
+function drawShownPetMain(){let kind=shownPet();if(!kind)return;
+ let cx=(inParty(2)?heroes[2].x:462)+95,cy=GROUND_Y-238;
+ let px=cx+Math.cos(frame/26)*78,py=cy+Math.sin(frame/26)*26+Math.sin(frame/9)*4;
+ ctx.save();ctx.strokeStyle='#38bdf888';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cx,cy,78,26,0,0,7);ctx.stroke();ctx.restore();
+ drawPetShape(ctx,kind,px,py,1)}
+function drawShownPetStrip(c){let kind=shownPet();if(!kind)return;
+ let cx=inParty(2)?180+(2-S.formation.indexOf(2))*170+58:520;
+ drawPetShape(c,kind,cx+Math.cos(frame/26)*40,34+Math.sin(frame/26)*12,.62)}
 const stages=[
 ['Docking Ring','01_docking_ring','drift_gremlin',90],['Asteroid Belt','02_asteroid_belt','drift_gremlin',119],
 ['Nebula Fields','03_nebula_fields','void_wisp',157],['Derelict Station','04_derelict_station','void_wisp',207],
@@ -747,11 +787,11 @@ function instAffixFrac(inst){let f=0;[inst.pre,inst.suf].forEach(a=>{if(!a)retur
   return Math.min(.25,f)} /* conditional affixes excluded from Power estimate */
 function instPower(inst){return Math.round(basePow(inst.base)*(1+instAffixFrac(inst)))}
 function syncLootCounts(){S.loot={};S.newLoot={};instList().forEach(x=>{S.loot[x.base]=(S.loot[x.base]||0)+1;if(x.isNew)S.newLoot[x.base]=1})}
-function tierFor(rar,source,rng){rng=rng||Math.random;
+function tierFor(rar,source,rng){rng=rng||Math.random;let df=(typeof S!=='undefined'&&S.difficulty)||0;
   if(rar=='Uncommon')return 1;
-  if(rar=='Rare')return rng()<((source=='boss'||source=='chest'||source=='elite')?.55:.25)?2:1;
-  if(rar=='Epic')return (source=='boss'&&rng()<.15)?3:2;
-  if(rar=='Legendary')return rng()<((source=='boss'||source=='chest')?.5:.3)?3:2;
+  if(rar=='Rare')return rng()<((source=='boss'||source=='chest'||source=='elite')?.55:.25)+df*.12?2:1;
+  if(rar=='Epic')return ((source=='boss'||df>=3)&&rng()<.15+df*.15)?3:2;
+  if(rar=='Legendary')return rng()<((source=='boss'||source=='chest')?.5:.3)+df*.12?3:2;
   return 1}
 function rollAffixKey(kind,base,exclude,rng){rng=rng||Math.random;let cls=itemClass(base);
   let pool=Object.keys(AFFIX).filter(k=>AFFIX[k].kind==kind&&k!=exclude);
@@ -834,18 +874,19 @@ function migrateLoot(){ensureHeroes();
     if((S.newLoot||{})[base])inst.isNew=1}});
   S.pity=S.pity||0;syncLootCounts()}
 /* ---- drops: smart loot + pity + wishlist ---- */
-const DROP_RATES160={0:[45,27,17,8,3],1:[38,27,20,11,4],2:[30,25,24,14,7]};
+const DROP_RATES160={0:[45,27,17,8,3],1:[38,27,20,11,4],2:[30,25,24,14,7],3:[24,24,26,17,9]};
 function rollRarity160(source){let rates=DROP_RATES160[S.difficulty||0].slice();
   let pitySource=(source=='elite'||source=='boss'||source=='chest');
   if(source=='boss')rates[4]*=3;
-  if(pitySource&&(S.pity||0)>=24)return'Legendary'; /* hard guarantee at 25 */
-  if(pitySource&&(S.pity||0)>=15)rates[4]+=(S.pity-14)*4; /* soft ramp from 15 */
+  if(pitySource&&(S.pity||0)>=pityHard()-1)return'Legendary'; /* hard guarantee, 25 base / 20 with Merciful Pity */
+  if(pitySource&&(S.pity||0)>=pitySoft())rates[4]+=(S.pity-pitySoft()+1)*4; /* soft ramp, 15 base / 10 with Merciful Pity */
   let tot=rates.reduce((a,b)=>a+b,0),r=Math.random()*tot,idx=0;
   for(let i=0;i<5;i++){r-=rates[i];if(r<=0){idx=i;break}}
   if(source=='elite')idx=Math.max(idx,1);
   if(source=='boss')idx=Math.max(idx,2);
   return RARITIES[idx]}
-function wishlistHero(){if(S.wishlist!=null&&heroUnlocked(S.wishlist))return S.wishlist;
+function wishlistHero(){if(S.ptree&&S.ptree.wishlist&&S.wishlist2!=null&&heroUnlocked(S.wishlist2)&&Math.random()<.5)return S.wishlist2;
+  if(S.wishlist!=null&&heroUnlocked(S.wishlist))return S.wishlist;
   let f=S.formation.filter(i=>heroUnlocked(i));if(!f.length)return 2;
   return f.reduce((a,i)=>heroDps(i)<heroDps(a)?i:a,f[0])}
 function smartBase(rar,source,opts){opts=opts||{};
@@ -855,7 +896,7 @@ function smartBase(rar,source,opts){opts=opts||{};
   let cls=null,slot=opts.slot||null;
   if(opts.cls!=null)cls=opts.cls;
   else if(slot=='ring'||slot=='amulet')cls=null;
-  else if(!slot&&Math.random()<.25){slot=Math.random()<.5?'ring':'amulet'}
+  else if(!slot&&Math.random()<((S.difficulty||0)==1?.45:.25)){slot=Math.random()<.5?'ring':'amulet'} /* Hard: jewelry bias */
   else{ /* class-locked: 70% fielded / 20% other owned / 10% unowned; wishlist 50% */
     if(Math.random()<.5)cls=wishlistHero();
     else{let r=Math.random();
@@ -869,7 +910,7 @@ function smartBase(rar,source,opts){opts=opts||{};
   if(!pool.length)pool=items.filter(it=>it[2]>0);
   /* base power tracks stage + rolled rarity so early drops stay sane */
   let target=12+S.stage*2.2+RARITIES.indexOf(rar)*9+(source=='boss'?10:0);
-  let w=pool.map(it=>1/(1+Math.abs(it[2]-target)/14));
+  let w=pool.map(it=>(1/(1+Math.abs(it[2]-target)/14))*(((S.difficulty||0)>=2&&(itemMeta(it[0]).set||LEG_POWERS[it[0]]))?2:1)); /* Nightmare+: set/legendary weight x2 */
   let tot=w.reduce((a,b)=>a+b,0),r=Math.random()*tot;
   for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i][0]}
   return pool[pool.length-1][0]}
@@ -1305,7 +1346,7 @@ function renderDropRates(){let w=$('winCube');if(!w)return;let d=$('dropRates');
   if(!d){d=document.createElement('div');d.id='dropRates';d.className='secBox';
     let r=$('reroll');(r||$('cubeTop')).after(d)}
   let rates=DROP_RATES160[S.difficulty||0];
-  d.innerHTML='<b>Loot rarity drop rates</b> <span class="muted">('+['Normal','Hard','Nightmare'][S.difficulty||0]+
+  d.innerHTML='<b>Loot rarity drop rates</b> <span class="muted">('+['Normal','Hard','Nightmare','Torment'][S.difficulty||0]+
     ' · per-instance roll · Legendary pity '+(S.pity||0)+'/25)</span>'+
     RARITIES.map((r,i)=>'<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span style="width:94px;font-size:13px;color:'+
       RAR_COLOR[r]+'"><b>'+r+'</b></span><div style="flex:1;height:9px;background:#ffffff14;border-radius:99px;overflow:hidden">'+
@@ -1491,8 +1532,8 @@ pm.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline po
 pts.forEach((q,i)=>{let b=document.createElement('button');b.className='pnode'+(i==9?' boss':'')+(i>S.maxStage?' locked':i<S.maxStage?' cleared':'')+(i==S.stage?' current':'');
 b.style.left=q[0]+'%';b.style.top=q[1]+'%';b.innerHTML=((i==9||i==14||i==19)?'☠':i+1)+'<small>'+(i<S.maxStage?'✓':i==S.maxStage?Math.min(25,S.mapKills||0)+'/25':'🔒')+'</small>';
 b.title=(i+1)+'. '+stages[i][0]+' · '+(i>S.maxStage?'locked — 25 kills on Map '+i+' unlocks it':i==S.maxStage?'mission: 25 kills here ('+Math.min(25,S.mapKills||0)+'/25) unlocks Map '+(i+2):'cleared');b.onclick=()=>setStage(i);pm.appendChild(b)})}
-function diffMult(){return [1,2,4][S.difficulty||0]}function setDiff(d){if(!diffUnlocked(d)){let m=d==1?'🔒 Hard unlocks after clearing Map 5':'🔒 Nightmare unlocks after defeating Entropy (Map 10)';log(m+'.');toast(m);return}S.difficulty=d;S.enemyMax=Math.round(stages[S.stage][3]*[1,1.8,3.2][d]);S.enemyHp=S.enemyMax;log('Difficulty: '+['Normal','Hard','Nightmare'][d]+' — enemy HP ×'+[1,1.8,3.2][d]+', loot ×'+diffMult());sync()}/* 0.13.4: maps NOT gated by party level/XP (mastery only). Unlock = 25 kills on highest map (S.mapKills) + act boss gates. */function mapKillProgress(){return S.stage<S.maxStage?25:Math.min(25,S.mapKills||0)}function setStage(i,force){if(!force&&i>=10&&!S.entropyDown){log('🌌 Act II locked: defeat Entropy on Map 10 first.');return}if(!force&&i>=15&&!S.throneDown){log('🌠 Act III locked: silence the Throne of Static (Map 15) first.');return}if(!force&&i>S.maxStage){log('Map '+(i+1)+' locked: get 25 kills on Map '+(S.maxStage+1)+' ('+(S.mapKills||0)+'/25) to unlock it.');return}S.stage=i;S.enemyMax=Math.round(stages[i][3]*[1,1.8,3.2][S.difficulty||0]);S.enemyHp=S.enemyMax;window._knightGuard=1;if(typeof grantWarded=='function')grantWarded();log('Stage '+(i+1)+': '+stages[i][0]);if(i==9&&!S.entropyDown)bossBanner('☠ FINAL BOSS','ENTROPY','Lord of Lost Threads · Phase 1 — gremlin waves');if(i==14)bossBanner('📺 ACT II BOSS','THRONE OF STATIC','Phase 1 — signal waves · Phase 2 Static Shield · Phase 3 Overclock');if(i==19)bossBanner('🌠 ACT III BOSS','THE FIRST DRIFT','The drift god itself · Phase 2 Rift Shield (crits pierce) · Phase 3 Drift Enrage');sync()}
-const ACH=[['first','First Blood',()=>S.kills>=1],['k100','Centurion · 100 kills',()=>S.kills>=100],['k1000','Thousand Suns · 1000 kills',()=>S.kills>=1000],['lv10','Lv 10',()=>S.level>=10],['slot2','Party of Two',()=>S.runes.slot2],['rich','5,000 coins held',()=>S.coins>=5000],['pet','Satellite Friend',()=>S.pet],['map5','Map 5 reached',()=>S.maxStage>=4],['cube5','Cube Lv 5',()=>S.cubeLv>=5]];function checkAch(){S.ach=S.ach||{};ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=1;S.chests++;toast('🏆 '+a[1]+' unlocked! +1 chest');log('Achievement unlocked: '+a[1])}});let el=$('achText');if(el){let ic={first:'gremlin_club',k100:'scatter_shot',k1000:'starfall_volley',lv10:'arrow_rain',slot2:'heal',rich:'comet_shard',pet:'wisp_orb',map5:'crystal_shock',cube5:'entropy_hole'};el.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px">'+ACH.map(a=>'<div title="'+a[1]+(S.ach[a[0]]?' — unlocked':' — locked')+'" style="text-align:center;padding:6px;border-radius:10px;border:1px solid '+(S.ach[a[0]]?'#fbbf24':'#ffffff22')+';background:#0f172a;opacity:'+(S.ach[a[0]]?1:.45)+'">'+'<img src="'+assetSrc('assets/skills/'+(ic[a[0]]||'comet_shard')+'.png')+'" style="width:34px;height:34px;object-fit:cover;border-radius:8px;'+(S.ach[a[0]]?'':'filter:grayscale(1)')+'"><div style="font-size:9px;line-height:1.2">'+(S.ach[a[0]]?'🏆 ':'🔒 ')+a[1]+'</div></div>').join('')+'</div>'}}function questDay(){let d=new Date().toISOString().slice(0,10);S.quests=S.quests||{day:'',kills:0,chests:0,claimed:{}};if(S.quests.day!=d)S.quests={day:d,kills:0,chests:0,claimed:{}};return S.quests}function claimQuest(k){let q=questDay();if(q.claimed[k])return;q.claimed[k]=1;S.chests+=2;S.dust+=100;log('Daily quest claimed: +2 chests, +100 Stardust');sync()}function renderQuests(){let q=questDay(),el=$('questText');if(!el)return;let rows=[['kills','Slay 25 enemies',q.kills,25],['chests','Open 3 chests',q.chests,3],['watch','Earn 30 Watch Points',watchDay().today,30],['maps','Reach Map 5',S.maxStage+1,5]];let qic={kills:'scatter_shot',chests:'comet_shard',watch:'void_eye',maps:'crystal_shock'};el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+rows.map(r=>'<div style="padding:7px;border-radius:10px;border:1px solid '+(q.claimed[r[0]]?'#4ade80':r[2]>=r[3]?'#fbbf24':'#ffffff22')+';background:#0f172a"><img src="'+assetSrc('assets/skills/'+qic[r[0]]+'.png')+'" style="width:26px;height:26px;object-fit:cover;border-radius:6px;vertical-align:middle"> <span style="font-size:11px">'+r[1]+'</span><div style="font-size:11px;margin-top:3px">'+Math.min(r[2],r[3])+'/'+r[3]+(q.claimed[r[0]]?' ✅ claimed':r[2]>=r[3]?' <button onclick="claimQuest(\''+r[0]+'\')">Claim +2</button>':'')+'</div></div>').join('')+'</div>'}function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.floor(n)}
+function diffMult(){return tierCoin(S.difficulty||0)}function setDiff(d){if(!diffUnlocked(d)){let m=d==1?'🔒 Hard unlocks after clearing Map 5':'🔒 Nightmare unlocks after defeating Entropy (Map 10)';log(m+'.');toast(m);return}S.difficulty=d;S.enemyMax=Math.round(stages[S.stage][3]*tierHp(d));S.enemyHp=S.enemyMax;log('Difficulty: '+['Normal','Hard','Nightmare','Torment'][d]+' — enemy HP ×'+tierHp(d)+', loot ×'+diffMult());sync()}/* 0.13.4: maps NOT gated by party level/XP (mastery only). Unlock = 25 kills on highest map (S.mapKills) + act boss gates. */function mapKillProgress(){return S.stage<S.maxStage?25:Math.min(25,S.mapKills||0)}function setStage(i,force){if(!force&&i>=10&&!S.entropyDown){log('🌌 Act II locked: defeat Entropy on Map 10 first.');return}if(!force&&i>=15&&!S.throneDown){log('🌠 Act III locked: silence the Throne of Static (Map 15) first.');return}if(!force&&i>S.maxStage){log('Map '+(i+1)+' locked: get 25 kills on Map '+(S.maxStage+1)+' ('+(S.mapKills||0)+'/25) to unlock it.');return}S.stage=i;S.enemyMax=Math.round(stages[i][3]*tierHp(S.difficulty||0));S.enemyHp=S.enemyMax;window._knightGuard=1;if(typeof grantWarded=='function')grantWarded();log('Stage '+(i+1)+': '+stages[i][0]);if(i==9&&!S.entropyDown)bossBanner('☠ FINAL BOSS','ENTROPY','Lord of Lost Threads · Phase 1 — gremlin waves');if(i==14)bossBanner('📺 ACT II BOSS','THRONE OF STATIC','Phase 1 — signal waves · Phase 2 Static Shield · Phase 3 Overclock');if(i==19)bossBanner('🌠 ACT III BOSS','THE FIRST DRIFT','The drift god itself · Phase 2 Rift Shield (crits pierce) · Phase 3 Drift Enrage');sync()}
+const ACH=[['first','First Blood',()=>S.kills>=1],['k100','Centurion · 100 kills',()=>S.kills>=100],['k1000','Thousand Suns · 1000 kills',()=>S.kills>=1000],['lv10','Lv 10',()=>S.level>=10],['slot2','Party of Two',()=>S.runes.slot2],['rich','5,000 coins held',()=>S.coins>=5000],['pet','Satellite Friend',()=>S.pet],['map5','Map 5 reached',()=>S.maxStage>=4],['cube5','Cube Lv 5',()=>S.cubeLv>=5]];function checkAch(){S.ach=S.ach||{};ACH.forEach(a=>{if(!S.ach[a[0]]&&a[2]()){S.ach[a[0]]=1;S.chests++;toast('🏆 '+a[1]+' unlocked! +1 chest');log('Achievement unlocked: '+a[1])}});let el=$('achText');if(el){let ic={first:'gremlin_club',k100:'scatter_shot',k1000:'starfall_volley',lv10:'arrow_rain',slot2:'heal',rich:'comet_shard',pet:'wisp_orb',map5:'crystal_shock',cube5:'entropy_hole'};el.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px">'+ACH.map(a=>'<div title="'+a[1]+(S.ach[a[0]]?' — unlocked':' — locked')+'" style="text-align:center;padding:6px;border-radius:10px;border:1px solid '+(S.ach[a[0]]?'#fbbf24':'#ffffff22')+';background:#0f172a;opacity:'+(S.ach[a[0]]?1:.45)+'">'+'<img src="'+assetSrc('assets/skills/'+(ic[a[0]]||'comet_shard')+'.png')+'" style="width:34px;height:34px;object-fit:cover;border-radius:8px;'+(S.ach[a[0]]?'':'filter:grayscale(1)')+'"><div style="font-size:9px;line-height:1.2">'+(S.ach[a[0]]?'🏆 ':'🔒 ')+a[1]+'</div></div>').join('')+'</div>'}}function questDay(){let d=new Date().toISOString().slice(0,10);S.quests=S.quests||{day:'',kills:0,chests:0,claimed:{}};if(S.quests.day!=d)S.quests={day:d,kills:0,chests:0,claimed:{}};return S.quests}function claimQuest(k){let q=questDay();if(q.claimed[k])return;q.claimed[k]=1;S.chests+=2;S.dust+=100;log('Daily quest claimed: +2 chests, +100 Stardust');sync()}function renderQuests(){let q=questDay(),el=$('questText');if(!el)return;let rows=[['kills','Slay 25 enemies',q.kills,25],['chests','Open 3 chests',q.chests,3]] /* 0.17: dailies replaced by pick-3-of-5 in Portal */;let qic={kills:'scatter_shot',chests:'comet_shard',watch:'void_eye',maps:'crystal_shock'};el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+rows.map(r=>'<div style="padding:7px;border-radius:10px;border:1px solid '+(q.claimed[r[0]]?'#4ade80':r[2]>=r[3]?'#fbbf24':'#ffffff22')+';background:#0f172a"><img src="'+assetSrc('assets/skills/'+qic[r[0]]+'.png')+'" style="width:26px;height:26px;object-fit:cover;border-radius:6px;vertical-align:middle"> <span style="font-size:11px">'+r[1]+'</span><div style="font-size:11px;margin-top:3px">'+Math.min(r[2],r[3])+'/'+r[3]+(q.claimed[r[0]]?' ✅ claimed':r[2]>=r[3]?' <button onclick="claimQuest(\''+r[0]+'\')">Claim +2</button>':'')+'</div></div>').join('')+'</div>'}function fmt(n){return n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.floor(n)}
 
 
 /* ===== 0.15.0 trust helpers: every displayed number is measured or derived ===== */
@@ -1509,7 +1550,7 @@ function diffUnlocked(d){if(d<=0)return true;if(d==1)return S.maxStage>=5||!!S.e
 function fmtAway(sec){let h=sec/3600;if(h<1)return Math.round(sec/60)+' min';if(h<48)return h.toFixed(1)+' h';return (h/24).toFixed(1)+' days'}
 function offlineGains(awaySec){let h=Math.min(awaySec/3600,168); /* diminishing after 12h, stops at 7d */
  let effH=h<=12?h:12+(Math.min(h,48)-12)*.25+Math.max(0,h-48)*.05;
- let rate=(280+S.stage*90)*goldMult()*prestigeMult();
+ let rate=(280+S.stage*90)*goldMult()*prestigeMult()*(1+offlineBonus170());
  let coins=Math.min(25000,Math.round(rate*effH));
  return {coins:coins,dust:Math.round(coins*.6),chests:Math.min(2,Math.floor(effH/4)),xp:Math.round(effH*(120+S.stage*40)),effH:effH}}
 function grantOffline(awaySec){if(IS_STRIP||awaySec<=300)return null;let g=offlineGains(awaySec);
@@ -1536,7 +1577,7 @@ function renderHud(){try{
   $('partyBarText').textContent='PARTY '+Math.round(S.partyHp)+' / '+S.partyMax+((S.shield||0)>0?' · 🛡 '+Math.round(S.shield):'')}
  let boss={9:'☠ ENTROPY',14:'📺 THRONE OF STATIC',19:'🌠 THE FIRST DRIFT'}[S.stage],bb=$('bossBar');
  if(bb){bb.style.display=boss?'block':'none';if(boss){$('bossBarName').textContent=boss;$('bossBarFill').style.width=Math.max(0,S.enemyHp/S.enemyMax*100)+'%';$('bossBarHp').textContent=Math.ceil(S.enemyHp)+' / '+S.enemyMax+' HP'}}
- let hm=$('hudMap');if(hm){hm.textContent='MAP '+(S.stage+1)+' · '+stages[S.stage][0].toUpperCase();$('hudStageSub').textContent=['Normal','Hard','Nightmare'][S.difficulty||0]+' · Kills '+S.kills+' · Enemy '+Math.ceil(S.enemyHp)+'/'+S.enemyMax;$('hudKillFill').style.width=Math.min(100,mapKillProgress()/25*100)+'%'}
+ let hm=$('hudMap');if(hm){hm.textContent='MAP '+(S.stage+1)+' · '+stages[S.stage][0].toUpperCase();$('hudStageSub').textContent=['Normal','Hard','Nightmare','Torment'][S.difficulty||0]+' · Kills '+S.kills+' · Enemy '+Math.ceil(S.enemyHp)+'/'+S.enemyMax;$('hudKillFill').style.width=Math.min(100,mapKillProgress()/25*100)+'%'}
  let hc=$('hudCombo');if(hc){hc.textContent='x'+S.combo;let cl=hc.parentElement.querySelector('.cl');if(cl)cl.textContent='COMBO +'+Math.round((comboCoinMult()-1)*100)+'% COINS'}
  let br=$('buffRow');if(br){let b=[];if(hasteMult()>1.01)b.push('<span class="buff">⚡ Haste x'+hasteMult().toFixed(2)+'</span>');if((S.shield||0)>0)b.push('<span class="buff">🛡 Shield '+Math.round(S.shield)+'</span>');if(ultCdLeft()>0)b.push('<span class="buff">★ ULT CD '+Math.ceil(ultCdLeft()/1000)+'s</span>');else if(S.ult>=100)b.push('<span class="buff gold">★ ULT READY</span>');if(goldMult()>1)b.push('<span class="buff gold">🪙 Gold x'+goldMult().toFixed(1)+'</span>');if(xpMult()>1)b.push('<span class="buff">✨ XP x'+xpMult().toFixed(1)+'</span>');try{activeSynergies().forEach(function(x){b.push('<span class="buff pink">'+x[1]+'</span>')})}catch(e){}
   let bs=b.join('');if(br._sig!=bs){br._sig=bs;br.innerHTML=bs}}
@@ -1581,13 +1622,13 @@ function sync(force){recalcGear();
  let h2=$('heroText2');if(h2){h2.innerHTML=heroes.map((h,i)=>'<b>'+h.name+'</b> '+(heroUnlocked(i)?'Lv '+heroLv(i)+' DPS '+heroDps(i)+(inParty(i)?' · fielded':' · bench'):'locked')).join('<br>');
   $('cubeText2').textContent='Cube Lv '+S.cubeLv+' · Gear +'+S.equipPower+' · Temper Lv '+(S.temper||0)+' · next temper '+fmt(temperCost())+'🪙';
   $('runeText2').textContent='Next: Damage '+fmt(runeCost('dmg'))+'🪙 · Gold '+fmt(runeCost('gold'))+'🪙 · XP '+fmt(runeCost('xp'))+'🪙'+(S.runes.slot2?'':' — or save 12,000🪙 for Hero slot 2 ('+slotEta(12000)+')');
-  $('portalText2').textContent=(S.stage>=10?'Act II':'Act I')+' · '+['Normal','Hard','Nightmare'][S.difficulty||0]+' · Map '+(S.stage+1)+'/20 '+CAMPAIGN_MAPS[S.stage].name;
-  let dt=$('diffText');if(dt)dt.textContent='Difficulty: '+['Normal','Hard ×2 loot','Nightmare ×4 loot'][S.difficulty||0]+' · 25 kills per map'+(diffUnlocked(1)?'':' · 🔒 Hard after Map 5')+(diffUnlocked(2)?'':' · 🔒 Nightmare after Entropy (Map 10)');
+  $('portalText2').textContent=(S.stage>=10?'Act II':'Act I')+' · '+['Normal','Hard','Nightmare','Torment'][S.difficulty||0]+' · Map '+(S.stage+1)+'/20 '+CAMPAIGN_MAPS[S.stage].name;
+  let dt=$('diffText');if(dt)dt.textContent='Difficulty: '+['Normal','Hard ×2 coins · jewelry bias','Nightmare ×4 · set/legendary weight','Torment ×6 · tier III affixes'][S.difficulty||0]+' · 25 kills per map'+(diffUnlocked(1)?'':' · 🔒 Hard after Map 5')+(diffUnlocked(2)?'':' · 🔒 Nightmare after Entropy (Map 10)');
   renderPortal()}
  checkAch();renderAct2();applySettings();renderTutorial();renderGoalCard();renderWatch();renderQuests();renderKits();
  saveGame(!!force)}
 function burst(x,y,color,n=24){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*9,vy:(Math.random()-.7)*8,life:42,ml:42,color,r:2+Math.random()*4});if(particles.length>350)particles.splice(0,particles.length-350)}
-function showWhatsNew(){$('whatsNew').classList.add('open')}function closeWhatsNew(){$('whatsNew').classList.remove('open');S.seen070=1;S.seen080=1;S.seen100=1;S.seen150=1;S.seen160=1;delete S._showWhats160;sync(true)}let _bossPhaseSeen=0;function bossBanner(k,t,sub){$('bossKicker').textContent=k;$('bossTitle').textContent=t;$('bossSub').textContent=sub;$('bossBanner').classList.add('open');clearTimeout(window._bbT);window._bbT=setTimeout(()=>$('bossBanner').classList.remove('open'),3400);beep(196)}function closeVictory(){$('victory').classList.remove('open')}function checkBossPhase(){let bp=bossPhase();if(bp&&bp!=_bossPhaseSeen){if(_bossPhaseSeen)bossBanner(S.stage==14?'📺 THRONE OF STATIC':'☠ ENTROPY','PHASE '+bp,S.stage==14?(bp==2?'Static Shield raised — crits & ultimates pierce the noise':'OVERCLOCK — the Throne hits harder, finish it'):(bp==2?'Entropy Crystals raised — crits & ultimates break the shield':'ENRAGE — Entropy hits harder, finish it'));_bossPhaseSeen=bp}if(!bp)_bossPhaseSeen=0}function bossPhase(){if(S.stage!=9&&S.stage!=14&&S.stage!=19)return 0;let f=S.enemyHp/S.enemyMax;return f>.7?1:f>.4?2:3}function renderAct2(){let el=$('act2Text');if(!el)return;el.innerHTML=[10,11,12,13,14].map(i=>'<button style="margin:2px" onclick="setStage('+i+')">'+(i<=S.maxStage?'🌀':'🔒')+' '+(i+1)+' '+stages[i][0]+'</button>').join('')+'<div style="margin-top:4px">'+(S.entropyDown?'🌌 Act II playable — 25 kills per map, Throne of Static at Map 15.':'Defeat Entropy (Map 10) to unlock Act II.')+'</div>';let a3=$('act3Text');if(a3)a3.textContent=S.throneDown?'🌠 Act II complete — the Drift is stirring. Act III playable — Maps 16–20 open, THE FIRST DRIFT waits at Map 20.':'🔒 Teaser — silence the Throne of Static (Map 15) to glimpse what drifts beyond.';let pt=$('prestigeText');if(pt)pt.textContent='Prestige '+(S.prestige||0)+' · permanent +'+Math.min(50,(S.prestige||0)*10)+'% damage & coins (cap +50%)'}
+function showWhatsNew(){$('whatsNew').classList.add('open')}function closeWhatsNew(){$('whatsNew').classList.remove('open');S.seen070=1;S.seen080=1;S.seen100=1;S.seen150=1;S.seen160=1;S.seen170=1;delete S._showWhats160;sync(true)}let _bossPhaseSeen=0;function bossBanner(k,t,sub){$('bossKicker').textContent=k;$('bossTitle').textContent=t;$('bossSub').textContent=sub;$('bossBanner').classList.add('open');clearTimeout(window._bbT);window._bbT=setTimeout(()=>$('bossBanner').classList.remove('open'),3400);beep(196)}function closeVictory(){$('victory').classList.remove('open')}function checkBossPhase(){let bp=bossPhase();if(bp&&bp!=_bossPhaseSeen){if(_bossPhaseSeen)bossBanner(S.stage==14?'📺 THRONE OF STATIC':'☠ ENTROPY','PHASE '+bp,S.stage==14?(bp==2?'Static Shield raised — crits & ultimates pierce the noise':'OVERCLOCK — the Throne hits harder, finish it'):(bp==2?'Entropy Crystals raised — crits & ultimates break the shield':'ENRAGE — Entropy hits harder, finish it'));_bossPhaseSeen=bp}if(!bp)_bossPhaseSeen=0}function bossPhase(){if(S.stage!=9&&S.stage!=14&&S.stage!=19)return 0;let f=S.enemyHp/S.enemyMax;return f>.7?1:f>.4?2:3}function renderAct2(){let el=$('act2Text');if(!el)return;el.innerHTML=[10,11,12,13,14].map(i=>'<button style="margin:2px" onclick="setStage('+i+')">'+(i<=S.maxStage?'🌀':'🔒')+' '+(i+1)+' '+stages[i][0]+'</button>').join('')+'<div style="margin-top:4px">'+(S.entropyDown?'🌌 Act II playable — 25 kills per map, Throne of Static at Map 15.':'Defeat Entropy (Map 10) to unlock Act II.')+'</div>';let a3=$('act3Text');if(a3)a3.textContent=S.throneDown?'🌠 Act II complete — the Drift is stirring. Act III playable — Maps 16–20 open, THE FIRST DRIFT waits at Map 20.':'🔒 Teaser — silence the Throne of Static (Map 15) to glimpse what drifts beyond.';let pt=$('prestigeText');if(pt)pt.textContent='Prestige '+(S.prestige||0)+' · permanent +'+Math.min(50,(S.prestige||0)*10)+'% damage & coins (cap +50%)'}
 function prestige(){if(!S.entropyDown){log('Prestige locked: defeat Entropy on Map 10 first.');toast('♻ Prestige needs Entropy defeated');return}let next=Math.min(50,((S.prestige||0)+1)*10);if(!confirmSpend('Prestige '+(S.prestige+1)+'?\n\nRESET: campaign maps, party level/XP, coins (back to 120), Entropy/Throne/Drift clears, map-kill progress, Endless.\nKEPT: heroes, hero slots, hero levels, gear & loot (affixes included), Legendary pity, skins, runes, paths, passives, talents, shards, Stardust, chests, Watch Points.\nREWARD: permanent +'+next+'% damage & coins (prestige bonus caps at +50%).'))return;S.prestige=(S.prestige||0)+1;S.stage=0;S.maxStage=0;S.mapKills=0;S.level=1;S.xp=0;S.xpNext=60;S.coins=120;S.entropyDown=0;S.throneDown=0;S.driftDown=0;S.endless=0;S.endlessDepth=0;S.partyHp=S.partyMax;S.shield=0;S.enemyMax=stages[0][3];S.enemyHp=S.enemyMax;log('♻ PRESTIGE '+S.prestige+'! Permanent +'+Math.min(50,S.prestige*10)+'% damage & coins. Heroes, slots, gear, skins and runes kept.');toast('♻ Prestige '+S.prestige+' — stronger restart');sync(true)}
 function setSetting(k,v){S.settings=S.settings||{sound:0,dmgNums:1,opacity:100};S.settings[k]=v;applySettings();log('Setting '+k+': '+v);if(k=='sound'&&v)beep(880);sync()}
 function applySettings(){S.settings=S.settings||{sound:0,dmgNums:1,opacity:100};let d=$('dockStrip');if(d)d.style.opacity=(S.settings.opacity||100)/100;let o=$('setOpacity');if(o){o.value=S.settings.opacity||100;$('setOpacityText').textContent=(S.settings.opacity||100)+'%';$('setDmgBtn').textContent=S.settings.dmgNums?'Damage numbers ON':'Damage numbers OFF';$('setSoundBtn').textContent=S.settings.sound?'Sound ON':'Sound OFF'}}
@@ -1627,7 +1668,7 @@ function renderGoalCard(){let el=$('goalCard');if(!el)return;
   +(all?'<button onclick="claimGoalCard()">Claim starter chest 🎁×2</button>':'<span class="muted">→ starter chest ×2</span>')+'</div>'}
 function claimGoalCard(){if(S.goalCardDone)return;S.goalCardDone=1;S.chests+=2;log('🎯 Starter goals complete: +2 chests!');toast('🎁 Starter chest ×2');sync(true)}
 /* 0.14.0 difficulty: enemy damage curve + real wipe/fail state (sim: scripts/balance-sim.mjs) */
-function enemyDmg(){let s=S.stage,boss=(s==9||s==14||s==19);let d=10*Math.pow(1.30,Math.min(s,9))*Math.pow(1.10,Math.max(0,s-9))*(s==9?2:s==14?1.8:s==19?1.5:1);if(boss&&typeof bossPhase=='function'&&bossPhase()==3)d*=1.5;return Math.round(d*[1,1.5,2.2][S.difficulty||0])}
+function enemyDmg(){let s=S.stage,boss=(s==9||s==14||s==19);let d=10*Math.pow(1.30,Math.min(s,9))*Math.pow(1.10,Math.max(0,s-9))*(s==9?2:s==14?1.8:s==19?1.5:1);if(boss&&typeof bossPhase=='function'&&bossPhase()==3)d*=1.5;return Math.round(d*tierDmg(S.difficulty||0))}
 let _wiping=false;
 function partyWipe(){if(IS_STRIP||_wiping)return;_wiping=true;try{S.wipes=(S.wipes||0)+1;let from=S.stage,to=Math.max(0,S.stage-1);S.mapKills=0;S.shield=0;S.combo=1;burst(430,330,'#fb7185',90);S.shake=22;log('💀 PARTY WIPED on Map '+(from+1)+' — retreating to Map '+(to+1)+'. Farm gear/levels, then push again.');toast('💀 PARTY WIPED — retreat to Map '+(to+1));beep(196);setStage(to,true);S.partyHp=Math.round(S.partyMax*.5);sync()}catch(e){}setTimeout(()=>{_wiping=false},800)}
 function partyHit(d){try{let _w=[60,25,15],_pool=S.formation.map((x,p)=>[x,_w[p]]).filter(a=>heroUnlocked(a[0])),_tot=_pool.reduce((a,b)=>a+b[1],0),_r=Math.random()*_tot,_f=_pool.length?_pool[0][0]:2;for(let a of _pool){_r-=a[1];if(_r<=0){_f=a[0];break}}S.formation.forEach(x=>{if(!heroUnlocked(x))return;if(x==_f)animSt[x].hurt=18;else if(animSt[x].dodge<=0)animSt[x].dodge=20})}catch(e){}if(inParty(0)){let red=.75;if(S.taunt&&Date.now()<S.taunt){red=S.formation[0]==0?.45:.55;if((S.talents||{})[0]==0)red-=.05};d*=red;floaters.push({x:heroes[0].x+60,y:245,text:'⚔ TAUNT -'+Math.round((1-red)*100)+'%',life:40,color:'#22d3ee'})}if(inParty(0)&&hasHeroPass(0))d*=.9;let _def=partyDef();d*=1-Math.min(.5,_def/(_def+200));if(typeof partyLeg=='function'&&partyLeg('orbit_shield')&&window._knightGuard&&d>0){window._knightGuard=0;floaters.push({x:430,y:215,text:'🛡 NEGATED',life:55,color:'#22d3ee'});return 0}S.shield=S.shield||0;let absorbed=Math.min(S.shield,d);S.shield-=absorbed;d-=absorbed;if(absorbed>0)floaters.push({x:430,y:245,text:'🛡 -'+Math.round(absorbed)+' shield',life:45,color:'#7dd3fc'});if(d>0)S.partyHp=Math.max(0,S.partyHp-d);if(S.partyHp<=0)partyWipe();return d}/* 0.14.1 ultimate cooldown: ult damage must not refund its own charge (was amount/60,
@@ -1650,7 +1691,7 @@ let dt=$('dockUltText');if(dt)dt.textContent=cd>0?'ULT '+Math.ceil(cd/1000)+'s':
 }catch(e){}}
 setInterval(()=>{if(!IS_STRIP&&!document.hidden&&S.enemyHp>0&&S.enemyX<=900&&(S.ult||0)<100)S.ult=Math.min(100,S.ult+(ultBoss()?2.6:1.4)/4*(1+((typeof partyAffix=='function')?partyAffix().fierce:0)/100)*((typeof partyLeg=='function'&&partyLeg('sun_staff'))?.85:1));renderUlt()},250); /* strip: countdown UI only, no charge/combat */
 function damage(amount,x=940,y=300,crit=false,hero=null){amount*=prestigeMult();if(typeof partyAffix=='function'){let _ca=(hero!=null&&typeof heroAffix=='function')?heroAffix(hero):partyAffix();let _boss=(S.stage==9||S.stage==14||S.stage==19),_elite=_boss||(S.kills%10==9);if(_elite)amount*=1+_ca.bossbane/100;if(S.enemyMax>0&&S.enemyHp/S.enemyMax<.3)amount*=1+_ca.exec/100;if(partyLeg('ring'))amount*=_boss?1.12:.94}if(inParty(0))amount*=1+(S.paths.void||0)*.05;let _bp=bossPhase();if(_bp==2&&!crit){amount*=.35;floaters.push({x:900,y:210,text:'🛡 CRYSTAL SHIELD',life:40,color:'#c4b5fd'})}if(_bp==3)amount*=1.15;if(crit)amount*=1.5;if(crit&&S.passives.critdmg)amount*=1.8;if(crit&&inParty(2)&&hasHeroPass(2))amount*=1.25;if(inParty(5)&&hasHeroPass(5)&&S.partyHp<S.partyMax*.5)amount*=1.3;if(inParty(5)&&(S.talents||{})[5]==0&&S.partyHp<S.partyMax*.5)amount*=1.10;if(S.passives.lifesteal)S.partyHp=Math.min(S.partyMax,S.partyHp+amount*.05);S.enemyHp-=amount;hurtT=6;if(!S.settings||S.settings.dmgNums)floaters.push({jx:(Math.random()-.5)*1.6,x:x+(Math.random()-.5)*170,y:y-35-Math.random()*90,text:(crit?'CRIT ':'')+Math.round(amount),life:55,color:crit?'#fde047':'#fff'});burst(x,y,crit?'#fde047':'#7dd3fc',crit?34:16);gainUltFromDamage(amount);if(crit&&hero==2&&typeof legEquipped=='function'&&legEquipped(2,'starfall_bow')&&S.enemyHp>0){let _ch=amount*.4;S.enemyHp-=_ch;floaters.push({x:960,y:240,text:'⛓ CHAIN '+Math.round(_ch),life:50,color:'#38bdf8'})}if(S.enemyHp<=0)kill();syncFast()}
-function kill(){hurtT=0;try{let _de=S.stage==19?'first_drift_boss':(S.stage==9||S.stage==14)?'entropy_boss':(ROSTER[S.stage]||['drift_gremlin'])[S.kills%(ROSTER[S.stage]||['drift_gremlin']).length];dying.push({sheet:_de+'_sheet.png',x:S.enemyX,t:0,h:( _de=='entropy_boss'||S.stage==19)?330:255})}catch(e){}S.kills++;if(S.stage==9||S.stage==14||S.stage==19||S.kills%10==0)animSt.forEach(a=>a.victory=55);if(typeof weeklyBossStage=='function'&&S.stage==weeklyBossStage()){if(S.weeklyKillWeek!=weekKey())log('Weekly boss slain this week — claim the reward in Portal!');S.weeklyKillWeek=weekKey()}trackComp();if(S.endless){S.endlessDepth=(S.endlessDepth||0)+1;let _d=S.endlessDepth;if(_d%10==0){S.chests++;log('♾ Endless depth '+_d+' — boss down, bonus chest!')}S.stage=((_d+1)%10==0)?14:15+(_d%4);S.enemyMax=Math.round(stages[S.stage][3]*[1,1.8,3.2][S.difficulty||0]*Math.pow(1.06,_d));S.endlessBest=Math.max(S.endlessBest||0,_d)}questDay().kills++;checkAch();S.combo=Math.min(9,S.combo+ (S.kills%3==0?1:0));S.xp+=Math.round((18+S.stage*6)*xpMult()*(1+((typeof partyAffix=='function')?partyAffix().wise:0)/100));ensureHeroes();heroes.forEach((h,i)=>{if(!inParty(i))return;S.heroXp[i]=(S.heroXp[i]||0)+Math.round((10+S.stage*3)*xpMult()*(1+((typeof partyAffix=='function')?partyAffix().wise:0)/100));let need=heroXpNeed(i);while(S.heroXp[i]>=need){S.heroXp[i]-=need;S.heroLv[i]=heroLv(i)+1;need=heroXpNeed(i);log('⭐ '+h.name+' Lv '+S.heroLv[i]+'! DPS now '+heroDps(i));toast('⭐ '+h.name+' Lv '+S.heroLv[i])}});while(S.xp>=S.xpNext){S.xp-=S.xpNext;S.level++;S.xpNext=Math.round(S.xpNext*1.55);S.mastery++;log('LEVEL UP '+S.level+'! +1 mastery point.');beep(990)}S.enemyX=1060;let coinDrop=Math.round((6+Math.random()*8)*Math.pow(1.14,S.stage)*((S.passives&&S.passives.greed)?1.5:1)*(S.affix=='greed'?1.1:1));coinDrop=Math.round(coinDrop*diffMult()*prestigeMult()*goldMult()*comboCoinMult()*(1+((typeof partyAffix=='function')?partyAffix().lucky:0)/100));gainCoins(coinDrop);if(Math.random()<.12){S.shards++;log('Loot: +'+coinDrop+' coins, +1 comet shard.')}else log('Loot: +'+coinDrop+' coins.');floaters.push({x:880+Math.random()*160,y:220+Math.random()*70,text:'+'+coinDrop+' 🪙',life:60,color:'#fde047'});if(Math.random()<.15&&S.chests<20)S.chests++;if(S.autoChest&&S.chests>=5)openChest();S.dust+=18+S.stage*6;log('Enemy down. +'+(18+S.stage*6)+' Stardust.');burst(940,330,'#fbbf24',55);
+function kill(){hurtT=0;try{let _de=S.stage==19?'first_drift_boss':(S.stage==9||S.stage==14)?'entropy_boss':(ROSTER[S.stage]||['drift_gremlin'])[S.kills%(ROSTER[S.stage]||['drift_gremlin']).length];dying.push({sheet:_de+'_sheet.png',x:S.enemyX,t:0,h:( _de=='entropy_boss'||S.stage==19)?330:255})}catch(e){}S.kills++;if(S.stage==9||S.stage==14||S.stage==19||S.kills%10==0)animSt.forEach(a=>a.victory=55);if(typeof weeklyBossStage=='function'&&S.stage==weeklyBossStage()){if(S.weeklyKillWeek!=weekKey())log('Weekly boss slain this week — claim the reward in Portal!');S.weeklyKillWeek=weekKey()}trackComp();if(S.endless){S.endlessDepth=(S.endlessDepth||0)+1;let _d=S.endlessDepth;if(_d%10==0){S.chests++;log('♾ Endless depth '+_d+' — boss down, bonus chest!')}S.stage=((_d+1)%10==0)?14:15+(_d%4);S.enemyMax=Math.round(stages[S.stage][3]*tierHp(S.difficulty||0)*Math.pow(1.06,_d));S.endlessBest=Math.max(S.endlessBest||0,_d)}questDay().kills++;checkAch();S.combo=Math.min(9,S.combo+ (S.kills%3==0?1:0));S.xp+=Math.round((18+S.stage*6)*xpMult()*tierXp(S.difficulty||0)*restedMult()*(1+petBonus('xp'))*(1+((typeof partyAffix=='function')?partyAffix().wise:0)/100));ensureHeroes();heroes.forEach((h,i)=>{if(!inParty(i))return;S.heroXp[i]=(S.heroXp[i]||0)+Math.round((10+S.stage*3)*xpMult()*tierXp(S.difficulty||0)*restedMult()*(1+petBonus('xp'))*(1+((typeof partyAffix=='function')?partyAffix().wise:0)/100));let need=heroXpNeed(i);while(S.heroXp[i]>=need){S.heroXp[i]-=need;S.heroLv[i]=heroLv(i)+1;need=heroXpNeed(i);log('⭐ '+h.name+' Lv '+S.heroLv[i]+'! DPS now '+heroDps(i));toast('⭐ '+h.name+' Lv '+S.heroLv[i])}});while(S.xp>=S.xpNext){S.xp-=S.xpNext;S.level++;S.xpNext=Math.round(S.xpNext*1.55);S.mastery++;log('LEVEL UP '+S.level+'! +1 mastery point.');beep(990)}S.enemyX=1060;let coinDrop=Math.round((6+Math.random()*8)*Math.pow(1.14,S.stage)*((S.passives&&S.passives.greed)?1.5:1)*(S.affix=='greed'?1.1:1));coinDrop=Math.round(coinDrop*diffMult()*prestigeMult()*goldMult()*comboCoinMult()*restedMult()*(1+petBonus('coins'))*(1+((typeof partyAffix=='function')?partyAffix().lucky:0)/100));gainCoins(coinDrop);if(Math.random()<.12){S.shards++;log('Loot: +'+coinDrop+' coins, +1 comet shard.')}else log('Loot: +'+coinDrop+' coins.');floaters.push({x:880+Math.random()*160,y:220+Math.random()*70,text:'+'+coinDrop+' 🪙',life:60,color:'#fde047'});if(Math.random()<chestChance170()&&S.chests<20)S.chests++;if(S.autoChest&&S.chests>=5)openChest();S.dust+=18+S.stage*6;log('Enemy down. +'+(18+S.stage*6)+' Stardust.');burst(940,330,'#fbbf24',55);
 if(S.stage==9&&!S.entropyDown){S.entropyDown=1;S.maxStage=Math.max(S.maxStage,10);S.mapKills=0;S.chests+=3;S.shards+=10;S.dust+=500;log('☠ ENTROPY DEFEATED! +3 chests, +10 shards, +500 Stardust. Nightmare + Prestige unlocked.');$('victory').classList.add('open');beep(784)}else if(S.stage==14&&!S.throneDown){S.throneDown=1;S.chests+=5;S.shards+=20;S.dust+=1200;log('📺 THRONE OF STATIC SILENCED! +5 chests, +20 shards, +1200 Stardust. Act II complete — Endless + Weekly Boss unlocked in Portal.');toast('🏆 ACT II COMPLETE');beep(880)}else if(S.stage==19&&!S.driftDown){S.driftDown=1;S.chests+=8;S.shards+=35;S.dust+=2500;log('🌠 THE FIRST DRIFT ANCHORED! +8 chests, +35 shards, +2500 Stardust. Act III complete — the drift god falls.');toast('🏆 ACT III COMPLETE');beep(1046)}else if(S.stage==19){S.shards+=8;log('The First Drift reforms… +8 shards.')}else if(S.stage==14){S.shards+=4;log('Static reforms… +4 shards.')}else if(S.stage==9){S.shards+=2;log('Entropy reforms… +2 shards. Prestige in Portal to reset stronger.')}if(typeof partyAffix=='function'&&partyAffix().mend>0){let _mh=Math.round(S.partyMax*partyAffix().mend/100);if(_mh>0&&S.partyHp<S.partyMax){S.partyHp=Math.min(S.partyMax,S.partyHp+_mh);floaters.push({x:430,y:250,text:'✚ Mending +'+_mh,life:45,color:'#4ade80'})}}if(typeof partyLeg=='function'){if(partyLeg('eclipse_blade')){gainUlt(6);floaters.push({x:700,y:200,text:'🌑 +6 ult',life:45,color:'#e879f9'})}if(partyLeg('black_hole_core'))gainUlt(2)}try{let _bossKill=(S.stage==9||S.stage==14||S.stage==19);if(_bossKill)rollLootDrop('boss');else if(S.kills%10==0){if(Math.random()<.35)rollLootDrop('elite')}else if(Math.random()<Math.min(.12,.06+S.stage*.002))rollLootDrop('kill')}catch(e){} let _advanced=false;if(!S.endless&&S.stage==S.maxStage&&S.maxStage<19){S.mapKills=(S.mapKills||0)+1;if(S.mapKills>=25){S.mapKills=0;S.maxStage++;_advanced=true;log('🗺 Map '+(S.maxStage+1)+' unlocked (25 kills on Map '+S.maxStage+').');if(S.partyHp>S.partyMax*.5)setStage(S.maxStage);else log('HP low — farming current map instead of advancing.')}}if(!_advanced||S.stage!=S.maxStage)S.enemyHp=S.enemyMax;sync()}
 function upgradeBuild(k){let cost=Math.round(60*Math.pow(1.75,S.build[k]));if(S.mastery>0){S.mastery--}else if(S.dust>=cost){S.dust-=cost}else{log('Need mastery point or '+cost+' Stardust.');return}S.build[k]++;log('Build upgraded: '+k+' Lv '+S.build[k]);sync()}
 function skillUnlocked(i){if(i==0)return true;if(i==1)return S.paths.speed>=1;if(i==2)return S.paths.pierce>=1;if(i==3)return S.paths.crit>=2;if(i==4)return S.paths.speed>=2;if(i==5)return S.paths.crit>=3||S.paths.pierce>=3||S.paths.speed>=3;if(i==18)return S.paths.crit>=1;if(i==19)return S.paths.pierce>=2;if(i==20)return S.paths.speed>=3;if(i==21)return !!(S.passives&&S.passives.thorns);if(i==22)return !!(S.passives&&S.passives.greed);if(i==23)return !!(S.passives&&S.passives.focus);if(i>=24&&i<33){let h=3+Math.floor((i-24)/3),t=(i-24)%3;return inParty(h)&&(t==0||(t==1&&hasHeroPass(h))||(t==2&&hasHeroPass(h)&&heroLv(h)>=5))}if(i>=6&&i<12)return inParty(1)&&(i==6||S.paths.heal>=i-6||S.paths.buff>=i-6);if(i>=12&&i<18)return inParty(0)&&(i==12||S.paths.tank>=i-12||S.paths.void>=i-12);return false}
@@ -1758,7 +1799,7 @@ setInterval(autoTick,250);
 const DROP_RATES=[['Common','#94a3b8',45,38,30],['Uncommon','#4ade80',27,27,25],['Rare','#38bdf8',17,20,24],['Epic','#a78bfa',8,11,14],['Legendary','#f59e0b',3,4,7]]; /* 0.16 per-instance rarity */
 function rollRarity(){let d=S.difficulty||0,r=Math.random()*100,acc=0;for(let x of DROP_RATES){acc+=x[2+d];if(r<acc)return x}return DROP_RATES[0]}
 function rarityOf(it){return it[2]>=50?'Legendary':it[2]>=30?'Epic':it[2]>=18?'Rare':'Common'}function openChestOld(){if(IS_STRIP){stripAction('chest');return}if(S.chests<1){log('No chests yet.');return}S.chests--;questDay().chests++;let gain=30+Math.floor(Math.random()*50),cg=Math.round((20+Math.floor(Math.random()*40))*goldMult());let rar=rollRarity();let bonus={Common:0,Rare:1,Epic:3,Legendary:8}[rar[0]];S.dust+=gain;gainCoins(cg);S.shards+=bonus;if(Math.random()<.35)S.shards+=1;S.loot=S.loot||{};let pool=lootPool(rar[0],false);if(!pool.length)pool=lootPool(null,false);let drop=pool[Math.floor(Math.random()*pool.length)];let isNew=!S.loot[drop[0]];S.loot[drop[0]]=(S.loot[drop[0]]||0)+1;if(isNew){S.newLoot=S.newLoot||{};S.newLoot[drop[0]]=1}S.lastDrop=drop[0];if(typeof dbGrant==='function')dbGrant(drop[0],'chest');log('Chest loot ['+rar[0]+']: '+(isNew?'🆕 ':'')+drop[1]+' +'+drop[2]+' → inventory (×'+S.loot[drop[0]]+'), +'+gain+' Stardust, +'+cg+' coins'+(bonus?', +'+bonus+'◆':'')+'. Tap it in Hero to equip.');toast((isNew?'🆕 ':'')+rar[0]+' drop: '+drop[1]+' +'+drop[2]);document.querySelectorAll('[data-item="'+drop[0]+'"]').forEach(e=>{e.style.outline='3px solid '+rar[1];e.title=drop[1]+' · '+rar[0]+' · owned ×'+S.loot[drop[0]]+' — click to equip'});burst(640,300,rar[1],60);beep(740);sync()}
-function renderDropRatesOld(){let w=document.getElementById('winCube');if(!w)return;let d=document.getElementById('dropRates');if(!d){d=document.createElement('div');d.id='dropRates';d.className='secBox';let r=document.getElementById('reroll');(r||document.getElementById('cubeTop')).after(d)}let diff=['Normal','Hard','Nightmare'][S.difficulty||0];d.innerHTML='<b>Loot rarity drop rates</b> <span class="muted">('+diff+' · chest roll)</span>'+DROP_RATES.map(x=>'<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span style="width:94px;font-size:13px;color:'+x[1]+'"><b>'+x[0]+'</b></span><div style="flex:1;height:9px;background:#ffffff14;border-radius:99px;overflow:hidden"><div style="height:100%;width:'+x[2+(S.difficulty||0)]+'%;background:'+x[1]+'"></div></div><b>'+x[2+(S.difficulty||0)]+'%</b></div>').join('')+'<div class="muted" style="margin-top:5px">Chest bonus shards: Rare +1◆ · Epic +3◆ · Legendary +8◆, plus 35% chance of +1◆. Harder difficulty = better rates. Item rarity tiers: Common &lt;18 power · Rare 18+ · Epic 30+ · Legendary 50+.</div>'}
+function renderDropRatesOld(){let w=document.getElementById('winCube');if(!w)return;let d=document.getElementById('dropRates');if(!d){d=document.createElement('div');d.id='dropRates';d.className='secBox';let r=document.getElementById('reroll');(r||document.getElementById('cubeTop')).after(d)}let diff=['Normal','Hard','Nightmare','Torment'][S.difficulty||0];d.innerHTML='<b>Loot rarity drop rates</b> <span class="muted">('+diff+' · chest roll)</span>'+DROP_RATES.map(x=>'<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span style="width:94px;font-size:13px;color:'+x[1]+'"><b>'+x[0]+'</b></span><div style="flex:1;height:9px;background:#ffffff14;border-radius:99px;overflow:hidden"><div style="height:100%;width:'+x[2+(S.difficulty||0)]+'%;background:'+x[1]+'"></div></div><b>'+x[2+(S.difficulty||0)]+'%</b></div>').join('')+'<div class="muted" style="margin-top:5px">Chest bonus shards: Rare +1◆ · Epic +3◆ · Legendary +8◆, plus 35% chance of +1◆. Harder difficulty = better rates. Item rarity tiers: Common &lt;18 power · Rare 18+ · Epic 30+ · Legendary 50+.</div>'}
 setInterval(()=>{let w=$('winCube');if(w&&w.classList.contains('open')&&!document.hidden)renderDropRates()},2500);
 function drawSprite(im,x,y,h,squash=1,flash=false){if(!im.complete)return;let w=im.width*h/im.height;ctx.save();ctx.translate(x+w/2,y+h);ctx.scale(2-squash,squash);ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();}
 const GROUND_Y=568;
@@ -1994,7 +2035,7 @@ function drawLevel(){ // built level: parallax stars, silhouettes, props, platfo
  // tile ground blocks
  let gg=ctx.createLinearGradient(0,GROUND_Y,0,656);gg.addColorStop(0,CAMPAIGN_MAPS[S.stage].ground);gg.addColorStop(.16,'#16224d');gg.addColorStop(1,'#070d24');ctx.fillStyle=gg;ctx.fillRect(0,GROUND_Y,1280,656-GROUND_Y);ctx.fillStyle='rgba(103,232,249,.8)';ctx.fillRect(0,GROUND_Y,1280,3);ctx.fillStyle='rgba(103,232,249,.14)';ctx.fillRect(0,GROUND_Y+3,1280,9);for(let i=-1;i<18;i++){let x=i*80-(S.scroll*1.6%80);ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(x,GROUND_Y+12,2,76);ctx.fillStyle='rgba(165,243,252,.16)';ctx.fillRect(x+12,GROUND_Y+30,26,4);ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(x+66,GROUND_Y+26,2.6,0,7);ctx.fill();if(i%4==0){ctx.fillStyle='rgba(251,191,36,.2)';ctx.save();ctx.translate(x+40,GROUND_Y+58);ctx.rotate(-.5);ctx.fillRect(-16,-3,32,6);ctx.restore()}}
 }
-const ORBIT_VERSION='0.16.0';async function openExternal(url){if(window.__TAURI__&&window.__TAURI__.core){await window.__TAURI__.core.invoke('open_external',{url})}else window.open(url,'_blank')}async function checkUpdate(){let el=document.getElementById('updateText');el.textContent='Checking GitHub releases\u2026';log('Checking for updates\u2026');try{let r=await fetch('https://api.github.com/repos/BimbitoPt/orbit/releases/latest');if(!r.ok)throw 0;let j=await r.json();let latest=String(j.tag_name||'').replace(/^v/i,'');let cmp=latest.split('.').map(Number),cur=ORBIT_VERSION.split('.').map(Number),newer=false;for(let i=0;i<3;i++){if((cmp[i]||0)>(cur[i]||0)){newer=true;break}if((cmp[i]||0)<(cur[i]||0))break}if(!newer){el.textContent='ORBIT v'+ORBIT_VERSION+' \u2014 up to date \u2713';log('Update check: up to date ('+j.tag_name+')');return}let asset=(j.assets||[]).find(a=>/setup\.exe$/i.test(a.name))||(j.assets||[]).find(a=>/\.exe$/i.test(a.name));let dl=asset?asset.browser_download_url:j.html_url;el.innerHTML='Latest: '+j.tag_name+' ';let btn=document.createElement('button');btn.textContent='Download update';btn.onclick=async()=>{btn.disabled=true;btn.textContent='Opening in your browser\u2026';try{await openExternal(dl);btn.textContent='Download started in browser \u2713';log('Update '+j.tag_name+' download opened in your default browser. Run the installer when it finishes.')}catch(e){btn.disabled=false;btn.textContent='Download update';log('Update download failed: '+e)}};el.appendChild(btn);log('Update check: '+j.tag_name+' available')}catch(e){el.textContent='No published release found yet. ';let b2=document.createElement('button');b2.textContent='Open releases';b2.onclick=async()=>{try{await openExternal('https://github.com/BimbitoPt/orbit/releases')}catch(err){log('Open releases failed: '+err)}};el.appendChild(b2);log('Update check: no published release yet.')}}
+const ORBIT_VERSION='0.17.0';async function openExternal(url){if(window.__TAURI__&&window.__TAURI__.core){await window.__TAURI__.core.invoke('open_external',{url})}else window.open(url,'_blank')}async function checkUpdate(){let el=document.getElementById('updateText');el.textContent='Checking GitHub releases\u2026';log('Checking for updates\u2026');try{let r=await fetch('https://api.github.com/repos/BimbitoPt/orbit/releases/latest');if(!r.ok)throw 0;let j=await r.json();let latest=String(j.tag_name||'').replace(/^v/i,'');let cmp=latest.split('.').map(Number),cur=ORBIT_VERSION.split('.').map(Number),newer=false;for(let i=0;i<3;i++){if((cmp[i]||0)>(cur[i]||0)){newer=true;break}if((cmp[i]||0)<(cur[i]||0))break}if(!newer){el.textContent='ORBIT v'+ORBIT_VERSION+' \u2014 up to date \u2713';log('Update check: up to date ('+j.tag_name+')');return}let asset=(j.assets||[]).find(a=>/setup\.exe$/i.test(a.name))||(j.assets||[]).find(a=>/\.exe$/i.test(a.name));let dl=asset?asset.browser_download_url:j.html_url;el.innerHTML='Latest: '+j.tag_name+' ';let btn=document.createElement('button');btn.textContent='Download update';btn.onclick=async()=>{btn.disabled=true;btn.textContent='Opening in your browser\u2026';try{await openExternal(dl);btn.textContent='Download started in browser \u2713';log('Update '+j.tag_name+' download opened in your default browser. Run the installer when it finishes.')}catch(e){btn.disabled=false;btn.textContent='Download update';log('Update download failed: '+e)}};el.appendChild(btn);log('Update check: '+j.tag_name+' available')}catch(e){el.textContent='No published release found yet. ';let b2=document.createElement('button');b2.textContent='Open releases';b2.onclick=async()=>{try{await openExternal('https://github.com/BimbitoPt/orbit/releases')}catch(err){log('Open releases failed: '+err)}};el.appendChild(b2);log('Update check: no published release yet.')}}
 function addProp(t){S.customProps.push({t:t,x:200+Math.random()*900,y:t=='platform'?280+Math.random()*130:0,w:160+Math.random()*120});log('Level builder: added '+t+'.')}
 const ROSTER=[['drift_gremlin'],['rock_mite','shield_drone'],['void_wisp','nebula_bat'],['bug_swarm','glitch_bot'],['flame_sprite','solar_serpent'],['gravity_slime','orbit_leech'],['crystal_golem','shard_archer'],['comet_imp','decision_wraith'],['shadow_clone','eclipse_cultist'],['scope_leviathan','merge_conflict','entropy_boss'],['crystal_golem','shard_archer'],['void_wisp','nebula_bat','glitch_bot'],['decision_wraith','eclipse_cultist'],['scope_leviathan','merge_conflict'],['entropy_boss','shadow_clone'],['void_wisp','nebula_bat'],['crystal_golem','gravity_slime'],['shadow_clone','eclipse_cultist'],['decision_wraith','scope_leviathan'],['shadow_clone']];
 function draw(){requestAnimationFrame(draw);if(document.hidden){_lastT=0;return}try{let _now=performance.now();DT=_lastT?Math.max(.1,Math.min(15,(_now-_lastT)/16.667)):1;_lastT=_now;frame+=DT;let bg=img('assets/backgrounds/'+stages[S.stage][1]+'.png');ctx.save();if(S.shake>0){ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);S.shake*=Math.pow(.88,DT)}
@@ -2006,7 +2047,7 @@ let walk=_pose.lift;drawGroundShadow(h.x+lunge,h.h,walk);
 if(( _pose.state=='walk'||_pose.state=='run')&&animSt[i].lastCol!=_pose.col){animSt[i].lastCol=_pose.col;if(_pose.col%2==0)for(let _d=0;_d<3;_d++)particles.push({x:h.x+lunge+78+Math.random()*36,y:GROUND_Y-3,vx:-1.4-Math.random(),vy:-.5-Math.random()*.7,life:20,ml:20,r:2.4,color:'#94a3b8'})}
 let sheet=h.img.replace('.png','_sheet.png'),row=_pose.row,col=_pose.col;ctx.save();let _st=heroStars(i);if(_st){let _ax=h.x+lunge+95,_ay=GROUND_Y-h.h/2;let _g=ctx.createRadialGradient(_ax,_ay,10,_ax,_ay,120+_st*22);_g.addColorStop(0,'rgba(253,224,71,'+(0.16+_st*0.05)+')');_g.addColorStop(1,'rgba(253,224,71,0)');ctx.fillStyle=_g;ctx.beginPath();ctx.arc(_ax,_ay,120+_st*22,0,7);ctx.fill();ctx.strokeStyle='rgba(253,224,71,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(_ax,GROUND_Y-6,78+_st*10,16,0,0,7);ctx.stroke();for(let _k=0;_k<_st;_k++){let _a=frame/28+_k*6.28/_st;ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(_ax+Math.cos(_a)*(82+_st*8),_ay+Math.sin(_a)*72,4,0,7);ctx.fill()}ctx.shadowColor='#fde047';ctx.shadowBlur=18+_st*7+Math.sin(frame/6)*8}let _skinSheet=skinSheet(i);if(animSt[i].hurt>10)ctx.filter='brightness(1.55)';if(_skinSheet&&drawRigged(ctx,_skinSheet,row,col,h.x+lunge-4,GROUND_Y-h.h*1.04-walk,h.h*1.04,false,_pose)){}else if(!drawRigged(ctx,sheet,row,col,h.x+lunge,GROUND_Y-h.h-walk,h.h,false,_pose))drawSprite(img('assets/'+h.img),h.x+lunge,GROUND_Y-h.h-walk,h.h,squash);ctx.restore();if(S.skins&&S.skins[i]&&Math.random()<DT/6)particles.push({x:h.x+lunge+60+Math.random()*90,y:GROUND_Y-h.h+Math.random()*160,vx:(Math.random()-.5),vy:-1.2,life:30,r:3,color:h.color});drawRig(h.x+lunge,GROUND_Y-h.h-walk,h.h,frame/7+i)});if(S.pet){let _rx=inParty(2)?heroes[2].x:430,px=_rx+105+Math.cos(frame/38)*120,py=GROUND_Y-285+Math.sin(frame/38)*42;ctx.strokeStyle='rgba(103,232,249,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(_rx+105,GROUND_Y-285,120,42,0,0,7);ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(px,py,13,0,7);ctx.fill();ctx.fillStyle='#38bdf8';ctx.fillRect(px-34,py-6,20,12);ctx.fillRect(px+14,py-6,20,12);ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();if(Math.random()<DT/6)particles.push({x:px,y:py,vx:0,vy:.4,life:26,color:'#67e8f9',r:2})}
 
-if(S.pet){let _px=(inParty(2)?heroes[2].x:462)+95+Math.cos(frame/26)*78,_py=GROUND_Y-238+Math.sin(frame/26)*26+Math.sin(frame/9)*4;ctx.save();ctx.shadowColor='#38bdf8';ctx.shadowBlur=16;ctx.fillStyle='#1e3a8a';ctx.strokeStyle='#38bdf888';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse((inParty(2)?heroes[2].x:462)+95,GROUND_Y-238,78,26,0,0,7);ctx.stroke();ctx.fillRect(_px-44,_py-6,26,12);ctx.fillRect(_px+18,_py-6,26,12);ctx.fillStyle='#38bdf8';ctx.fillRect(_px-42,_py-3,22,3);ctx.fillRect(_px+20,_py-3,22,3);let _pg=ctx.createRadialGradient(_px-4,_py-4,2,_px,_py,15);_pg.addColorStop(0,'#e0f2fe');_pg.addColorStop(1,'#0369a1');ctx.fillStyle=_pg;ctx.beginPath();ctx.arc(_px,_py,17,0,7);ctx.fill();ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(_px+5,_py-3,4.4,0,7);ctx.fill();ctx.restore()}
+drawShownPetMain();
 let enemy=S.stage==19?'first_drift_boss':(S.stage==9||S.stage==14)?'entropy_boss':(ROSTER[S.stage]||['drift_gremlin'])[S.kills%(ROSTER[S.stage]||['drift_gremlin']).length],eh=S.stage==19?362:S.stage==14?348:(enemy=='entropy_boss'?330:255),ex=S.enemyX,ey=GROUND_Y-eh-(enemy=='void_wisp'?26+Math.sin(frame/8)*8:0);drawGroundShadow(ex,eh);
 _regenT+=DT;if(_regenT>=180){_regenT=0;let _heal=(inParty(1)?55:25)+(S.passives.regen?30:0)+(inParty(1)&&hasHeroPass(1)?35:0)+(((S.talents||{})[1]==1&&inParty(1))?20:0);S.partyHp=Math.min(S.partyMax,S.partyHp+_heal);if(inParty(1)&&typeof legEquipped=='function'&&legEquipped(1,'sun_staff')){S.shield=(S.shield||0)+Math.round(_heal*.5);if(Math.random()<.3)floaters.push({x:430,y:215,text:'☀ AEGIS +'+Math.round(_heal*.5),life:45,color:'#fbbf24'})}if(inParty(1))S.shield=Math.min(200+(S.paths.heal||0)*80+(hasHeroPass(1)?100:0)+(((S.talents||{})[1]==0)?50:0),(S.shield||0)+40+(S.paths.heal||0)*25+(inParty(0)?15:0));syncFast()}enemyT-=DT;if(enemyT<-80){enemyT+=80;partyHit(enemyDmg());if(S.passives&&S.passives.thorns)damage(18+S.stage*4,960,300,false);if(!(heroUnlocked(0)&&S.taunt&&Date.now()<S.taunt)&&Math.random()<.35)S.combo=Math.max(1,S.combo-1);floaters.push({x:430,y:285,text:'-'+enemyDmg(),life:45,color:'#fb7185'});syncFast()}
 dying=dying.filter(d=>d.t<24);dying.forEach(d=>{d.t+=DT;let _k=Math.min(1,d.t/24);/* 0.13.4: derived enemy sheets have EMPTY death row col2/3 — clamp so corpse doesn't vanish mid-fall */let _dc=['bug_swarm_sheet.png','flame_sprite_sheet.png','glitch_bot_sheet.png','gravity_slime_sheet.png','nebula_bat_sheet.png','rock_mite_sheet.png','shard_archer_sheet.png','shield_drone_sheet.png','solar_serpent_sheet.png'].includes(d.sheet)?1:3;drawFrame(d.sheet,3,Math.min(_dc,1+Math.floor(d.t/8)),d.x+_k*26,GROUND_Y-d.h+_k*d.h*.34,d.h,true,5,1,{lean:-_k*.85,sx:1,sy:1-_k*.3,breath:0,sway:0,lag:0,t:frame/9,blink:false,eye:[.5,.3],strips:6})});let erow=hurtT>3?3:(enemyT<-58?2:(S.enemyX>880?1:0)),ecol=erow==3?0:Math.floor(frame/8)%4,ebob=S.enemyX>880?Math.abs(Math.sin(frame/6))*3:Math.sin(frame/10)*2;if(hurtT>0)hurtT-=DT;let _kb=hurtT>0?hurtT*1.6:0,_tele=enemyT<-58?-( -58-enemyT)*.55:(enemyT>-14?-(14+enemyT)*.85:0);ctx.save();let _tint=S.stage==14?'hue-rotate(65deg) saturate(1.35) ':S.stage==19?'drop-shadow(0 0 18px rgba(103,232,249,.65)) ':''; /* 0.14.0 Throne tint vs Entropy; First Drift glow */let _dark=['shadow_clone','eclipse_cultist','orbit_leech','comet_imp'].includes(enemy)?'brightness(1.15) contrast(1.05) drop-shadow(0 0 10px rgba(167,139,250,.55))':'';ctx.filter=_tint+_dark+(hurtT>2?' brightness(1.9)':'');let _estrike=enemyT<-58?-26*Math.min(1,(-58-enemyT)/22):(enemyT>-14?-26*(1-(14+enemyT)/14):0);if(!drawFrame(enemy+'_sheet.png',erow,ecol,ex+_kb+_tele+_estrike,ey-ebob,eh,true,3.1,hurtT>2?.94:1,{lean:(hurtT>0?-.10*(hurtT/6):0)+(enemyT<-58?.07:0)+Math.sin(frame/11)*.012,sx:hurtT>2?1.05:1,sy:hurtT>2?.94:1,breath:Math.sin(frame/10)*.008,sway:Math.sin(frame/9)*1.4,lag:2,t:frame/9,blink:false,eye:[.5,.3],strips:6}))drawSprite(img('assets/'+enemy+'.png'),ex,ey-ebob,eh,1,frame%90<5);ctx.restore();
@@ -2072,7 +2113,7 @@ setInterval(()=>{let d=$('dockCanvas');if(!d||(document.body.dataset.tab!='watch
   c.save();c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(_hx+58,164,52*(1-Math.min(_pose.lift,20)/90),6,0,0,7);c.fill();c.restore();
   if(animSt[i].hurt>10)c.filter='brightness(1.55)';
   drawRigged(c,(skinSheet(i)||h.img.replace('.png','_sheet.png')),_pose.row,_pose.col,_hx,27-_pose.lift*.55,135,false,_pose);c.filter='none'});
- if(S.pet&&inParty(2)){let _sx=180+(2-S.formation.indexOf(2))*170+58+Math.cos(frame/26)*40,_sy=34+Math.sin(frame/26)*12;c.save();c.shadowColor='#38bdf8';c.shadowBlur=10;c.fillStyle='#1e3a8a';c.fillRect(_sx-24,_sy-4,14,8);c.fillRect(_sx+10,_sy-4,14,8);let _sg=c.createRadialGradient(_sx-3,_sy-3,2,_sx,_sy,11);_sg.addColorStop(0,'#e0f2fe');_sg.addColorStop(1,'#0369a1');c.fillStyle=_sg;c.beginPath();c.arc(_sx,_sy,9,0,7);c.fill();c.fillStyle='#fde047';c.beginPath();c.arc(_sx+3,_sy-1,2.4,0,7);c.fill();c.restore()}
+ drawShownPetStrip(c);
  // projectiles (same state as main canvas)
  projectiles.forEach(p=>{let _px=180+(p.x-90)/850*1380,_py=27+135-(GROUND_Y-p.y)/656*135;
   c.save();c.shadowColor=p.color;c.shadowBlur=10;c.strokeStyle=p.color;c.lineWidth=4;
@@ -2272,7 +2313,7 @@ async function dbUnequipOld(id){if(!AC.session||!sbReady()||!AC.itemsReady)retur
 if(new URLSearchParams(location.search).get('itemsqa')){S.level=20;S.runes.slot2=1;S.runes.slot3=1;S.owned={3:1,4:1,5:1};S.formation=[0,1,2];S.selHero=2;S.heroLv={0:8,1:7,2:9,3:6,4:5,5:5};S.heroSlots={2:{weapon:'starfall_bow',armor:'nebula_cloak',ring:'ring',amulet:'crystal_gem'},0:{weapon:'void_sword',armor:'knight_helmet'},1:{weapon:'sun_staff',armor:'solar_robe'}};S.loot={starfall_bow:1,nebula_cloak:1,ring:2,crystal_gem:1,void_sword:1,knight_helmet:1,sun_staff:1,solar_robe:1,comet_bow:1};S.seen100=1;S.tutorial=99;recalcGear();S.partyHp=S.partyMax;setTimeout(()=>{document.getElementById('winHero').classList.add('open');heroTab(new URLSearchParams(location.search).get('tab')||'gear');sync()},350)}
 if(new URLSearchParams(location.search).get('dev')=='1'){let rb=$('rigBtn');if(rb)rb.style.display=''}else S.rig=false;
 let _hiddenAt=0;function saveOnExit(){try{let sv=JSON.parse(localStorage.getItem('orbit-save')||'null');if(sv&&sv.t&&sv.t!==_lastSaveT)return}catch(e){}saveGame(true)}document.addEventListener('visibilitychange',()=>{if(IS_STRIP)return;if(document.hidden){_hiddenAt=Date.now();saveOnExit()}else if(_hiddenAt){let away=(Date.now()-_hiddenAt)/1000;_hiddenAt=0;if(away>300)grantOffline(away)}});addEventListener('beforeunload',saveOnExit);
-setStage(0);log('ORBIT 0.16.0 loaded — loot depth: affixes, smart loot, pity, Cube crafting.');sync();if(!IS_STRIP)draw();
+setStage(0);log('ORBIT 0.17.0 loaded — retention + endgame: tiers, bench, dailies, dungeon, prestige tree, challenges, pets.');sync();if(!IS_STRIP)draw();
 </script>
 <script>
 /* 0.11.0 — skill tree / rune nodes / cube slots / portal map. Loaded after main script; reassigns renderers. */
@@ -2434,6 +2475,660 @@ renderAct2=function(){var el=document.getElementById('act2Text');if(!el)return;
  if(a3)a3.textContent=S.throneDown?'Act III playable — Maps 16–20 on the map above. THE FIRST DRIFT waits at Map 20.':'Locked — silence the Throne of Static (Map 15) to open Act III.';
  var pt=document.getElementById('prestigeText');
  if(pt)pt.textContent='Prestige '+(S.prestige||0)+' · permanent +'+Math.min(50,(S.prestige||0)*10)+'% damage & coins (cap +50%)'};
+/* ===== 0.17.0 RETENTION + ENDGAME =====
+   Difficulty tiers + Torment, bench passives, loadouts/respec, dailies banking,
+   weekly rotation/attempts, 48h Drift Dungeon, achievements T2 + completion log,
+   prestige preview/tree (Prestige Points ⬢), challenge runs, anti-wall/return,
+   boss pity, pets lite. Additive save fields only; strip stays view-only. */
+function tierHp(d){return [1,1.8,3.2,5.5][d||0]}
+function tierDmg(d){return [1,1.5,2.2,3.2][d||0]}
+function tierCoin(d){return [1,2,4,6][d||0]}
+function tierXp(d){return [1,1.5,2.2,3][d||0]}
+function tierName(d){return ['Normal','Hard','Nightmare','Torment'][d||0]}
+function pitySoft(){return (S.ptree&&S.ptree.pity)?10:15}
+function pityHard(){return (S.ptree&&S.ptree.pity)?20:25}
+function offlineBonus170(){return ((S.ptree&&S.ptree.offline)?.10:0)+((S.compMilestones&&S.compMilestones[100])?.05:0)}
+function chestChance170(){return .15*((S.ptree&&S.ptree.chest)?1.2:1)*(1+petBonus('chest'))}
+function restedMult(){return (S.restedUntil&&Date.now()<S.restedUntil)?1.5:1}
+function benchFactor(){return .25+((S.ptree&&S.ptree.bench)?.10:0)}
+function benchHeroes(){ensureHeroes();return [0,1,2,3,4,5].filter(i=>heroUnlocked(i)&&!S.formation.includes(i))}
+function benchHas(i){return benchHeroes().includes(i)}
+const BENCH_TXT=[f=>'−'+Math.round(10*f)+'% party damage taken',f=>'+'+Math.round(35*f)+' regen/3s, shield trickle +'+Math.round(40*f)+'/3s (cap '+Math.round(100*f)+')',
+ f=>'+'+(8*f).toFixed(1).replace('.0','')+'pp party crit chance',f=>'+'+Math.round(16*f)+'% skill damage',
+ f=>Math.round(24*f)+'% chance basic hits chain +40%',f=>'+'+Math.round(28*f)+'% damage below 50% party HP'];
+function petBonus(k){let p=S.pets||{};if(k=='coins')return p.gremlin?.10:0;if(k=='xp')return p.wisp?.10:0;if(k=='chest')return p.golem?.10:0;return 0}
+function shownPet(){if(S.petShown&&(S.pets||{})[S.petShown])return S.petShown;if(S.pet)return 'satellite';
+ let p=S.pets||{};return p.gremlin?'gremlin':p.wisp?'wisp':p.golem?'golem':null}
+function drawPetShape(c,kind,x,y,s){c.save();c.translate(x,y);c.scale(s,s);
+ if(kind=='gremlin'){c.shadowColor='#4ade80';c.shadowBlur=12;c.fillStyle='#166534';c.beginPath();c.ellipse(0,2,15,13,0,0,7);c.fill();
+  c.fillStyle='#22c55e';c.beginPath();c.moveTo(-13,-6);c.lineTo(-24,-18);c.lineTo(-6,-13);c.fill();c.beginPath();c.moveTo(13,-6);c.lineTo(24,-18);c.lineTo(6,-13);c.fill();
+  c.fillStyle='#bbf7d0';c.beginPath();c.arc(-5,-2,3.4,0,7);c.arc(5,-2,3.4,0,7);c.fill();c.fillStyle='#052e16';c.beginPath();c.arc(-5,-2,1.6,0,7);c.arc(5,-2,1.6,0,7);c.fill();
+  c.strokeStyle='#bbf7d0';c.lineWidth=2;c.beginPath();c.arc(0,4,6,.3,2.8);c.stroke()}
+ else if(kind=='wisp'){c.shadowColor='#67e8f9';c.shadowBlur=16;let g=c.createRadialGradient(0,-4,2,0,0,17);g.addColorStop(0,'#ecfeff');g.addColorStop(.55,'#22d3ee');g.addColorStop(1,'rgba(8,145,178,0)');
+  c.fillStyle=g;c.beginPath();c.moveTo(0,-19);c.quadraticCurveTo(13,-4,9,8);c.quadraticCurveTo(5,17,0,13);c.quadraticCurveTo(-5,17,-9,8);c.quadraticCurveTo(-13,-4,0,-19);c.fill();
+  c.fillStyle='#083344';c.beginPath();c.arc(-4,-2,2,0,7);c.arc(4,-2,2,0,7);c.fill()}
+ else if(kind=='golem'){c.shadowColor='#f59e0b';c.shadowBlur=10;c.fillStyle='#57534e';c.beginPath();c.moveTo(-14,12);c.lineTo(-16,-6);c.lineTo(-7,-15);c.lineTo(8,-14);c.lineTo(16,-4);c.lineTo(13,12);c.closePath();c.fill();
+  c.strokeStyle='#292524';c.lineWidth=2;c.beginPath();c.moveTo(-14,-2);c.lineTo(0,3);c.lineTo(14,-3);c.stroke();
+  c.fillStyle='#fbbf24';c.beginPath();c.arc(-5,-7,2.6,0,7);c.arc(6,-7,2.6,0,7);c.fill();c.fillStyle='#a8a29e';c.fillRect(-18,2,6,10);c.fillRect(12,2,6,10)}
+ else{c.shadowColor='#38bdf8';c.shadowBlur=14;c.fillStyle='#1e3a8a';c.fillRect(-44,-6,26,12);c.fillRect(18,-6,26,12);
+  c.fillStyle='#38bdf8';c.fillRect(-42,-3,22,3);c.fillRect(20,-3,22,3);
+  let g=c.createRadialGradient(-4,-4,2,0,0,15);g.addColorStop(0,'#e0f2fe');g.addColorStop(1,'#0369a1');c.fillStyle=g;c.beginPath();c.arc(0,0,17,0,7);c.fill();
+  c.fillStyle='#fde047';c.beginPath();c.arc(5,-3,4.4,0,7);c.fill()}
+ c.restore()}
+function drawShownPetMain(){let kind=shownPet();if(!kind)return;
+ let cx=(inParty(2)?heroes[2].x:462)+95,cy=GROUND_Y-238;
+ let px=cx+Math.cos(frame/26)*78,py=cy+Math.sin(frame/26)*26+Math.sin(frame/9)*4;
+ ctx.save();ctx.strokeStyle='#38bdf888';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cx,cy,78,26,0,0,7);ctx.stroke();ctx.restore();
+ drawPetShape(ctx,kind,px,py,1)}
+function drawShownPetStrip(c){let kind=shownPet();if(!kind)return;
+ let cx=inParty(2)?180+(2-S.formation.indexOf(2))*170+58:520;
+ drawPetShape(c,kind,cx+Math.cos(frame/26)*40,34+Math.sin(frame/26)*12,.62)}
+
+const PETS170=[['gremlin','Drift Gremlin Pup','drift_gremlin',2000,'+10% coins','🟢'],
+ ['wisp','Void Wisp','void_wisp',2000,'+10% XP','🔵'],['golem','Crystal Golem','crystal_golem',1500,'+10% chest chance','🟠']];
+const PTREE=[['offline','Deep Rest',3,'+10% offline rate'],['wishlist','Second Wishlist',3,'wishlist two classes for smart loot'],
+ ['bench','Bench Coach',4,'bench passives 25% → 35%'],['pity','Merciful Pity',4,'Legendary pity soft 15→10, hard 25→20'],
+ ['start','Head Start',3,'prestige return starts +2 maps deeper'],['autoequip','Auto-Equip+',2,'new drops auto-equip when they are a DPS upgrade'],
+ ['chest','Chest Magnet',4,'+20% chest drop chance (relative)']];
+const CHALS=[['solo','Solo','Kill Entropy (Map 10) with ONE hero fielded.'],
+ ['nopriest','No Priest','Kill Entropy with the Solar Priest benched.'],
+ ['glass','Glass Party','Kill Entropy with party HP halved.'],
+ ['speed','Speed Act I','Map 1 → Entropy kill within 25:00 (25 kills per map).']];
+function dayKey170(t){return new Date(t||Date.now()).toISOString().slice(0,10)}
+function ensure170(){S.tierClear=S.tierClear||{};S.pp=S.pp||0;S.ptree=S.ptree||{};S.titles=S.titles||[];
+ S.cnt=Object.assign({forge:0,reroll:0,temper:0,salvage:0,legFound:0,dailyClaimed:0,weeklyClaimed:0,dungeonClears:0,chalClears:0},S.cnt||{});
+ S.codex=S.codex||{};try{instList().forEach(x=>S.codex[x.base]=1)}catch(e){}
+ S.pets=S.pets||{};if(S.pet)S.pets.satellite=1;S.petKills=Object.assign({gremlin:0,wisp:0,golem:0},S.petKills||{});
+ S.bossPity=S.bossPity||{};S.wipeStreak=S.wipeStreak||0;S.lastProgressAt=S.lastProgressAt||Date.now();
+ S.achClaimed=S.achClaimed||{};S.achUnlocked=S.achUnlocked||{};S.compMilestones=S.compMilestones||{};
+ S.chal=S.chal||{active:null,clears:{}};S.restedTokens=S.restedTokens||0;S.daysPlayed=S.daysPlayed||0;
+ if(S.driftDown)S.driftEver=1;
+ if(!IS_STRIP&&!S.tierRetro170){S.tierRetro170=1;let retro=[];
+  if(S.entropyDown&&!S.tierClear['0_9']){S.tierClear['0_9']=1;retro.push(9)}
+  if(S.throneDown&&!S.tierClear['0_14']){S.tierClear['0_14']=1;retro.push(14)}
+  if(S.driftDown&&!S.tierClear['0_19']){S.tierClear['0_19']=1;retro.push(19)}
+  retro.forEach(st=>grantTierReward(0,st,true));
+  if(retro.length)setTimeout(()=>{log('🏆 Retroactive Normal first-clear rewards granted for '+retro.map(s=>'Map '+(s+1)).join(', ')+'.');toast('🏆 First-clear rewards (retroactive)')},800)}
+ dailyRollover();weeklyRollover();dungeonRollover();
+ if(!IS_STRIP&&!window._170initChecked){window._170initChecked=1;
+  if((S.kills||0)>0&&!S.seen170)setTimeout(()=>showWhatsNew(),700);else if(!S.seen170)S.seen170=1}
+ return S}
+function grantTitle(t){ensure170();if(!S.titles.includes(t)){S.titles.push(t);if(!S.title)S.title=t;
+ log('👑 Title earned: '+t);toast('👑 '+t)}}
+function tierReward(d,st){let act=st==9?1:st==14?2:3;
+ return {chests:1+d,shards:5*(d+1)*act,dust:300*(d+1)*act,pp:d>=2?2:0}}
+function grantTierReward(d,st,retro){let r=tierReward(d,st);S.chests+=r.chests;S.shards+=r.shards;S.dust+=r.dust;S.pp=(S.pp||0)+r.pp;
+ log('🏆 FIRST CLEAR '+tierName(d)+' Map '+(st+1)+' ('+stages[st][0]+'): +'+r.chests+' chests, +'+r.shards+'◆, +'+fmt(r.dust)+' Stardust'+(r.pp?', +'+r.pp+'⬢ PP':'')+(retro?' (retroactive)':''));
+ if(d==3&&st==19){grantTitle('Torment Anchor');S.skinVoucher=(S.skinVoucher||0)+1;log('🌋 Torment First Drift down — title Torment Anchor + skin voucher!')}
+ toast('🏆 '+tierName(d)+' first clear Map '+(st+1))}
+function tierClearCount(){return Object.keys(S.tierClear||{}).length}
+
+/* ---- dailies ---- */
+const DAILY_POOL=[
+ ['kills','Slay 100 enemies',100,10,{coins:800,dust:150}],
+ ['coins','Earn 2,500 coins',2500,10,{dust:150,shards:5}],
+ ['chests','Open 3 chests',3,10,{dust:250,shards:8}],
+ ['boss','Attempt an act boss',1,10,{chests:1,dust:200}],
+ ['craft','Craft once (equip/forge/reroll/temper/salvage)',1,10,{coins:600,dust:100}],
+ ['mapkill','Slay 50 on your frontier maps',50,10,{coins:1000,dust:100}],
+ ['tierkill','Slay 30 on Hard or higher',30,10,{dust:300,chests:1}],
+ ['watch','Watch 20 min (optional)',20,10,{coins:500,dust:100}]];
+function dailyDef(id){return DAILY_POOL.find(x=>x[0]==id)}
+function dailyRollover(){let today=dayKey170();S.daily=S.daily||null;
+ if(S.daily&&S.daily.day==today)return;
+ if(S.daily&&S.daily.day){let missed=(S.daily.chosen||[]).filter(id=>!S.daily.claimed[id]).length;
+  if(!S.daily.chosen||!S.daily.chosen.length)missed=1;
+  let banked=Math.min(missed,3-(S.restedTokens||0));
+  if(banked>0){S.restedTokens=(S.restedTokens||0)+banked;
+   if(!IS_STRIP)setTimeout(()=>log('🌙 '+banked+' missed daily banked as Rested token(s) — redeem at 70% in Portal. Tokens: '+S.restedTokens+'/3. No streak lost.'),900)}}
+ if(S.lastDaySeen!=today){S.daysPlayed=(S.daysPlayed||0)+1;S.lastDaySeen=today}
+ let pool=DAILY_POOL.filter(x=>x[0]!='tierkill'||diffUnlocked(1)).map(x=>x[0]);
+ let rng=mulberry(hashSeed('daily'+today));
+ for(let i=pool.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ S.daily={day:today,offered:pool.slice(0,5),chosen:[],prog:{},claimed:{},points:0,pointClaimed:{}}}
+function dailyProg(id,n){if(IS_STRIP)return;ensure170();let d=S.daily;
+ if(!d.chosen.includes(id)||d.claimed[id])return;
+ d.prog[id]=(d.prog[id]||0)+n;
+ let def=dailyDef(id);
+ if(d.prog[id]>=def[2]&&!d.claimed[id])log('📅 Daily ready to claim: '+def[1]+' (Portal)')}
+function dailyChoose(id){ensure170();let d=S.daily;
+ if(d.claimed[id])return;
+ let at=d.chosen.indexOf(id);
+ if(at>=0)d.chosen.splice(at,1);
+ else{if(d.chosen.length>=3){log('📅 Pick 3 dailies max — unpick one first.');return}d.chosen.push(id)}
+ sync()}
+function grantReward170(r,mult){mult=mult||1;let parts=[];
+ if(r.coins){let v=Math.round(r.coins*mult);gainCoins(v);parts.push('+'+fmt(v)+'🪙')}
+ if(r.dust){let v=Math.round(r.dust*mult);S.dust+=v;parts.push('+'+fmt(v)+'✦')}
+ if(r.chests){let v=Math.max(1,Math.round(r.chests*mult));S.chests+=v;parts.push('+'+v+'🎁')}
+ if(r.shards){let v=Math.round(r.shards*mult);S.shards+=v;parts.push('+'+v+'◆')}
+ if(r.pp){let v=Math.round(r.pp*mult);S.pp=(S.pp||0)+v;parts.push('+'+v+'⬢ PP')}
+ return parts.join(', ')}
+function claimDaily(id){ensure170();let d=S.daily,def=dailyDef(id);
+ if(!def||d.claimed[id]||(d.prog[id]||0)<def[2])return;
+ d.claimed[id]=1;d.points+=def[3];S.cnt.dailyClaimed++;
+ if(S.weekly170)S.weekly170.pts=(S.weekly170.pts||0)+def[3];
+ log('📅 Daily claimed: '+def[1]+' — '+grantReward170(def[4])+' · +'+def[3]+' activity pts ('+d.points+'/30)');
+ toast('📅 Daily claimed');sync(true)}
+function claimActivity(pts){ensure170();let d=S.daily;
+ if(d.points<pts||d.pointClaimed[pts])return;d.pointClaimed[pts]=1;
+ let r=pts==10?{chests:1}:pts==20?{dust:200}:{chests:2,shards:10};
+ log('⭐ Activity '+pts+' pts chest: '+grantReward170(r));toast('⭐ Activity chest');sync(true)}
+function redeemRested(){ensure170();if(!S.restedTokens){log('No Rested tokens banked.');return}
+ S.restedTokens--;let got=grantReward170({coins:1000,dust:200},.7);
+ log('🌙 Rested token redeemed at 70%: '+got+' · tokens left '+S.restedTokens+'/3');toast('🌙 Rested redeemed');sync(true)}
+
+/* ---- weekly ---- */
+function weekNum170(){return parseInt(weekKey().split('W')[1])}
+function weeklyBossStage170(){let rot=[9,14];if(S.driftDown)rot.push(19);return rot[weekNum170()%rot.length]}
+function weeklyRollover(){let wk=weekKey();S.weekly170=S.weekly170||null;
+ if(!S.weekly170){S.weekly170={week:wk,attempts:1,pts:0,ptsClaimed:''};return}
+ if(S.weekly170.week==wk)return;
+ let elapsed=Math.max(1,weekNum170()-parseInt(S.weekly170.week.split('W')[1])||1);
+ S.weekly170.attempts=Math.min(3,(S.weekly170.attempts||0)+elapsed);
+ S.weekly170.week=wk;S.weekly170.pts=0;
+ if(!IS_STRIP)setTimeout(()=>log('📆 New week — weekly boss attempts banked: '+S.weekly170.attempts+'/3. This week: '+stages[weeklyBossStage170()][0]+'.'),1000)}
+function claimWeeklyPts(){ensure170();let w=S.weekly170;
+ if(w.pts<50||w.ptsClaimed==weekKey())return;w.ptsClaimed=weekKey();
+ log('📆 Weekly track complete (50 pts = 5 dailies): '+grantReward170({chests:2,dust:300}));
+ toast('📆 Weekly track reward');sync(true)}
+
+/* ---- dungeon ---- */
+const DUNG_MODS=[['hp','Enemies +30% HP'],['dmg','Enemies +30% damage'],['both','Enemies +15% HP & damage'],['glass','Enemies −20% HP, +45% damage']];
+const DUNG_REWARDS=[['coins',{coins:1500}],['dust',{dust:600}],['chest',{chests:2}],['shards',{shards:12}]];
+function dungeonRollover(){let now=Date.now();S.dungeon=S.dungeon||null;
+ if(!S.dungeon||(now>S.dungeon.resetAt&&!S.dungeon.active)){
+  S.dungeon={resetAt:now+48*3600*1000,cleared:0,wave:0,active:0,claimedNodes:{},seed:Math.floor(now/1000)}}}
+function dungeonNodes(wave){let rng=mulberry(hashSeed('dung'+S.dungeon.seed+'w'+wave));
+ let mods=DUNG_MODS.slice(),rews=DUNG_REWARDS.slice();
+ let pick=a=>a.splice(Math.floor(rng()*a.length),1)[0];
+ return [[pick(mods),pick(rews)],[pick(mods),pick(rews)]]}
+function dungeonBaseStage(){return Math.min(18,Math.max(4,S.maxStage-2))}
+function startDungeon(nodeIdx){ensure170();let d=S.dungeon;
+ if(d.cleared){log('🕳 Drift Dungeon cleared this reset — next reset in '+fmtAway((d.resetAt-Date.now())/1000)+'.');return}
+ if(S.chal.active){log('Finish/quit your challenge first.');return}
+ let wave=(d.wave||0)+1;if(wave>5)return;
+ let node=dungeonNodes(wave)[nodeIdx||0];
+ d.active=1;d.curWave=wave;d.mod=node[0][0];d.reward=node[1][0];d.killsInWave=0;
+ d.need=[3,3,4,4,1][wave-1];
+ let st=Math.min(S.maxStage>=19?19:18,dungeonBaseStage()+wave-1);
+ d.stage=st;setStage(st,true);applyDungeonEnemy();
+ log('🕳 Drift Dungeon wave '+wave+'/5 — '+node[0][1]+' · reward: '+node[1][0]+' · slay '+d.need+'. Quit anytime, no penalty.');
+ toast('🕳 Dungeon wave '+wave+'/5');sync()}
+function dungeonHpMult(){let d=S.dungeon;if(!d||!d.active)return 1;
+ let m=1+.25*((d.curWave||1)-1);if(d.mod=='hp')m*=1.3;if(d.mod=='both')m*=1.15;if(d.mod=='glass')m*=.8;
+ if(d.curWave==5)m*=3;return m}
+function applyDungeonEnemy(){let d=S.dungeon;if(!d||!d.active)return;
+ S.enemyMax=Math.round(stages[d.stage][3]*tierHp(S.difficulty||0)*dungeonHpMult());S.enemyHp=S.enemyMax}
+function quitDungeon(){let d=S.dungeon;if(!d||!d.active)return;d.active=0;
+ log('🕳 Left the Drift Dungeon — progress kept at wave '+(d.wave||0)+'/5, no penalty.');
+ setStage(Math.min(S.maxStage,dungeonBaseStage()),true);sync()}
+function dungeonKill(){let d=S.dungeon;if(!d||!d.active)return;
+ d.killsInWave=(d.killsInWave||0)+1;
+ if(d.killsInWave<d.need){applyDungeonEnemy();return}
+ let wave=d.curWave;d.wave=wave;d.active=0;
+ let rew=(DUNG_REWARDS.find(r=>r[0]==d.reward)||DUNG_REWARDS[0])[1];
+ let scaled={};Object.keys(rew).forEach(k=>scaled[k]=Math.round(rew[k]*(1+.4*(wave-1))));
+ log('🕳 Dungeon wave '+wave+'/5 clear: '+grantReward170(scaled));
+ if(wave>=5){d.cleared=1;S.cnt.dungeonClears++;
+  log('🕳 DRIFT DUNGEON COMPLETE: '+grantReward170({dust:800,shards:15,chests:2})+' · resets in '+fmtAway((d.resetAt-Date.now())/1000));
+  toast('🕳 Dungeon complete!')}
+ else toast('🕳 Wave '+wave+' clear — pick next node in Portal');
+ sync(true)}
+
+/* ---- achievements T2 + completion ---- */
+function achProg170(){let tierBoss=d=>[9,14,19].some(st=>S.tierClear[d+'_'+st]);
+ return [
+ ['map15','Map 15 reached',Math.min(15,S.maxStage+1),15,{chests:2}],
+ ['map20','First Drift anchored',S.driftDown||S.driftEver?1:0,1,{chests:3,shards:20}],
+ ['prestige1','Prestige I',Math.min(1,S.prestige||0),1,{pp:2,dust:300}],
+ ['prestige3','Prestige III',Math.min(3,S.prestige||0),3,{pp:4,chests:2}],
+ ['endless25','Endless depth 25',Math.min(25,S.endlessBest||0),25,{chests:2,dust:400}],
+ ['endless50','Endless depth 50',Math.min(50,S.endlessBest||0),50,{chests:4,shards:25}],
+ ['collection6','Full collection 6/6',[0,1,2,3,4,5].filter(i=>heroUnlocked(i)).length,6,{chests:3}],
+ ['fullset','Full 3-piece set worn',activeSets().some(x=>x[1]>=3)?1:0,1,{dust:500}],
+ ['legendary1','Legendary found',Math.min(1,S.cnt.legFound),1,{dust:300}],
+ ['legendary5','5 Legendaries found',Math.min(5,S.cnt.legFound),5,{chests:2,shards:15}],
+ ['forge10','Forge 10 items',Math.min(10,S.cnt.forge),10,{dust:400}],
+ ['reroll10','Reroll 10 affixes',Math.min(10,S.cnt.reroll),10,{dust:400}],
+ ['temper10','Temper 10 times',Math.min(10,S.cnt.temper),10,{dust:400}],
+ ['hardboss','Hard act boss clear',tierBoss(1)?1:0,1,{chests:2}],
+ ['nmboss','Nightmare act boss clear',tierBoss(2)?1:0,1,{chests:3,pp:2}],
+ ['torboss','Torment act boss clear',tierBoss(3)?1:0,1,{chests:4,pp:3}],
+ ['tierall','All 12 tier first-clears',Math.min(12,tierClearCount()),12,{chests:5,pp:5,shards:30}],
+ ['chal4','4 challenge completions',Math.min(4,S.cnt.chalClears),4,{pp:3,dust:500}],
+ ['chal12','All 12 challenge completions',Math.min(12,S.cnt.chalClears),12,{pp:6,chests:4}],
+ ['daily30','30 dailies claimed',Math.min(30,S.cnt.dailyClaimed),30,{chests:3}],
+ ['weekly5','5 weekly bosses claimed',Math.min(5,S.cnt.weeklyClaimed),5,{chests:3,shards:20}],
+ ['dung1','Drift Dungeon clear',Math.min(1,S.cnt.dungeonClears),1,{dust:500,shards:10}],
+ ['dung10','10 Drift Dungeon clears',Math.min(10,S.cnt.dungeonClears),10,{chests:4,pp:3}],
+ ['pet1','First companion',PETS170.some(p=>S.pets[p[0]])?1:0,1,{dust:300}],
+ ['petall','All 3 companions',PETS170.filter(p=>S.pets[p[0]]).length,3,{chests:3,shards:20}],
+ ['codex15','Codex 15 bases',Math.min(15,Object.keys(S.codex).length),15,{dust:400}],
+ ['codexall','Codex complete',Object.keys(S.codex).length,codexTotal(),{chests:4,pp:4}],
+ ['comp50','Completion 50%',Math.min(50,completionPct()),50,{chests:3,dust:600}],
+ ['comp100','Completion 100%',Math.min(100,completionPct()),100,{chests:5,pp:5}],
+ ['k10k','10,000 kills',Math.min(10000,S.kills),10000,{chests:2}],
+ ['k50k','50,000 kills',Math.min(50000,S.kills),50000,{chests:5,shards:30}],
+ ['slot3','Party of Three',S.runes.slot3?1:0,1,{chests:2}]]}
+function codexTotal(){return items.filter(it=>it[2]>0).length}
+function skinOwnedCount(){let n=0;heroes.forEach((h,i)=>{let o=skinOwned(i);if(o.galactic)n++;let e=EGG_SKINS[i];if(e&&o[e[0]])n++});return n}
+function completionParts(){ensure170();
+ let achTotal=ACH.length+32; /* ACH2 count fixed: achProg170 reads completionPct, avoid recursion */
+ let achDone=Object.keys(S.ach||{}).length+Object.keys(S.achClaimed||{}).length;
+ return [['Maps unlocked',Math.min(20,S.maxStage+1),20],
+  ['Act bosses',(S.entropyDown?1:0)+(S.throneDown?1:0)+(S.driftDown?1:0),3],
+  ['Item bases discovered',Object.keys(S.codex).length,codexTotal()],
+  ['Heroes',[0,1,2,3,4,5].filter(i=>heroUnlocked(i)).length,6],
+  ['Skins',skinOwnedCount(),8],
+  ['Achievements',achDone,achTotal],
+  ['Challenges',Math.min(12,S.cnt.chalClears),12]]}
+function completionPct(){let parts=completionParts();
+ return Math.floor(parts.reduce((a,p)=>a+Math.min(1,p[1]/p[2]),0)/parts.length*100)}
+function claimAch170(id){ensure170();let a=achProg170().find(x=>x[0]==id);
+ if(!a||S.achClaimed[id]||a[2]<a[3])return;S.achClaimed[id]=1;
+ log('🏆 Achievement claimed: '+a[1]+' — '+grantReward170(a[4]));toast('🏆 '+a[1]);sync(true)}
+function claimCompMilestone(m){ensure170();
+ if(completionPct()<m||S.compMilestones[m])return;S.compMilestones[m]=1;
+ let r={25:{chests:2,dust:400},50:{chests:3,shards:15},75:{chests:4,pp:3},100:{chests:5,pp:5,shards:30}}[m];
+ log('📖 Completion '+m+'% milestone: '+grantReward170(r));
+ if(m==100){grantTitle('Orbit Complete');S.skinVoucher=(S.skinVoucher||0)+1;
+  log('📖 100% — title Orbit Complete, skin voucher, permanent +5% offline rate.')}
+ toast('📖 Completion '+m+'%');sync(true)}
+
+/* ---- prestige ---- */
+function prestigeGain(){return 4+(S.entropyDown?2:0)+(S.throneDown?3:0)+(S.driftDown?5:0)
+ +Math.floor((S.maxStage+1)/5)+Math.floor(tierClearCount()/3)}
+function prestigeStartStage(){return Math.max(0,Math.min(17,S.maxStage-5+((S.ptree&&S.ptree.start)?2:0)))}
+function prestigeGoodTime(){if(!S.entropyDown)return false;
+ return prestigeGain()>=(S.lastPrestigeGain||0)*1.5&&S.lastPrestigeGain>0
+  ||Date.now()-(S.lastProgressAt||Date.now())>30*60*1000}
+function buyPTree(k){ensure170();let node=PTREE.find(x=>x[0]==k);if(!node||S.ptree[k])return;
+ if(S.pp<node[2]){log(node[1]+' needs '+node[2]+'⬢ PP (you '+S.pp+'). Prestige/challenges/achievements earn PP.');toast('⬢ Need '+node[2]+' PP');return}
+ S.pp-=node[2];S.ptree[k]=1;log('⬢ Prestige tree: '+node[1]+' — '+node[3]+'. PP left '+S.pp);
+ toast('⬢ '+node[1]);sync(true)}
+function respecPTree(){ensure170();let refund=PTREE.filter(n=>S.ptree[n[0]]).reduce((a,n)=>a+n[2],0);
+ if(!refund){log('Prestige tree is empty — nothing to respec.');return}
+ if(!confirmSpend('Respec prestige tree for free? Refund '+refund+'⬢ PP.'))return;
+ S.ptree={};S.pp+=refund;log('⬢ Prestige tree respec: +'+refund+'⬢ PP refunded (free).');sync(true)}
+
+/* ---- challenges ---- */
+function chalUnlocked(){return !!(S.driftDown||S.driftEver||(S.prestige||0)>0)}
+function startChallenge(id){ensure170();
+ if(!chalUnlocked()){log('⚔ Challenges unlock after the First Drift (Map 20) or your first prestige.');toast('⚔ Locked');return}
+ if(S.chal.active){log('Challenge already active — quit it first.');return}
+ if((S.chal.clears[id]||0)>=3){log('Challenge complete 3/3 — mastered.');return}
+ if(S.dungeon.active){log('Leave the dungeon first.');return}
+ let def=CHALS.find(c=>c[0]==id);
+ S.chal.active={id:id,startedAt:Date.now(),mapIdx:0,killsInMap:0,
+  soloHero:S.formation.find(i=>heroUnlocked(i))};
+ if(id=='speed')setStage(0,true);else setStage(9,true);
+ recalcGear();S.partyHp=S.partyMax;
+ log('⚔ CHALLENGE: '+def[1]+' — '+def[2]+' Completion '+((S.chal.clears[id]||0)+1)+'/3. Quit anytime, no penalty.');
+ toast('⚔ '+def[1]);sync(true)}
+function endChallenge(reason){let a=S.chal.active;if(!a)return;S.chal.active=null;recalcGear();
+ log('⚔ Challenge ended ('+reason+') — no penalty.');sync()}
+function quitChallenge(){endChallenge('quit')}
+function challengeKill(preStage){let a=S.chal.active;if(!a)return;
+ if(a.id=='speed'){
+  if(Date.now()-a.startedAt>25*60*1000){endChallenge('time up 25:00');return}
+  if(preStage==9){completeChallenge();return}
+  if(preStage!=a.mapIdx)return;
+  a.killsInMap++;
+  if(a.killsInMap>=25){a.mapIdx++;a.killsInMap=0;setStage(a.mapIdx,true);
+   log('⚔ Speed Act I: Map '+(a.mapIdx+1)+' — '+fmtAway((Date.now()-a.startedAt)/1000)+' elapsed')}
+  return}
+ if(preStage==9)completeChallenge()}
+function completeChallenge(){let a=S.chal.active;if(!a)return;let id=a.id;
+ S.chal.clears[id]=(S.chal.clears[id]||0)+1;S.cnt.chalClears++;S.chal.active=null;recalcGear();
+ let n=S.chal.clears[id],pp=[3,2,5][n-1],dust=[500,500,1500][n-1];
+ let got=grantReward170({pp:pp,dust:dust});
+ if(n==3){S.skinVoucher=(S.skinVoucher||0)+1;got+=', +1 skin voucher'}
+ log('⚔ CHALLENGE COMPLETE '+n+'/3: '+CHALS.find(c=>c[0]==id)[1]+' — '+got);
+ toast('⚔ Challenge '+n+'/3 complete!');
+ if(S.cnt.chalClears>=12)grantTitle('Rulebreaker');
+ sync(true)}
+
+/* ---- loadouts + rune respec ---- */
+function runeRefundTotal(){let t=0;['dmg','gold','xp','crit','haste'].forEach(k=>{
+ for(let lv=0;lv<(S.runes[k]||0);lv++)t+=Math.round(120*Math.pow(1.9,lv))});return t}
+function respecRunes(){let refund=runeRefundTotal();
+ if(!refund){log('No runes bought yet — nothing to respec.');return}
+ if(!confirmSpend('Respec runes for free? Refund '+fmt(refund)+'🪙. Hero slots are kept.'))return;
+ S.build.atk=Math.max(0,S.build.atk-(S.runes.dmg||0));
+ S.build.crit=Math.max(0,S.build.crit-(S.runes.crit||0));
+ S.build.haste=Math.max(0,S.build.haste-(S.runes.haste||0));
+ ['dmg','gold','xp','crit','haste'].forEach(k=>S.runes[k]=0);
+ gainCoins(refund);log('♻ Rune respec: +'+fmt(refund)+'🪙 refunded (free). Slots kept.');
+ toast('♻ Runes refunded');if(typeof renderRunes=='function')renderRunes(true);sync(true)}
+
+/* ---- rendering 0.17 panels (signature-guarded) ---- */
+function panel170(id,parent){let d=document.getElementById(id);
+ if(!d){d=document.createElement('div');d.id=id;d.className='secBox';parent.appendChild(d)}return d}
+function setPanel(d,html){if(d._sig170!=html){d._sig170=html;d.innerHTML=html}}
+function rewardTxt(r){return Object.keys(r).map(k=>({coins:'🪙',dust:'✦',chests:'🎁',shards:'◆',pp:'⬢'}[k])+r[k]).join(' ')}
+function render170(){if(IS_STRIP)return;ensure170();
+ let portal=document.getElementById('winPortal');if(!portal)return;
+ /* tiers */
+ let tierPanel=panel170('tierPanel',portal);
+ let d=S.difficulty||0;
+ let fc=[9,14,19].map(st=>'<div class="muted">Map '+(st+1)+' '+stages[st][0]+': '+
+  [0,1,2,3].map(t=>'<span title="'+tierName(t)+' first clear '+(S.tierClear[t+'_'+st]?'done':'pending — '+rewardTxt(tierReward(t,st)))+'">'+
+   (S.tierClear[t+'_'+st]?'✅':'⬜')+tierName(t).slice(0,1)+'</span>').join(' ')+'</div>').join('');
+ setPanel(tierPanel,'<b>🌀 Difficulty tiers</b>'+(S.title?' <span class="muted">· 👑 '+S.title+'</span>':'')+
+  '<div class="muted">Current: <b>'+tierName(d)+'</b> · enemy HP ×'+tierHp(d)+' · dmg ×'+tierDmg(d)+
+  ' · coins ×'+tierCoin(d)+' · XP ×'+tierXp(d)+'<br>'+
+  'Normal: baseline. Hard (Map 5): jewelry bias — rings/amulets drop far more. '+
+  'Nightmare (Entropy): set/legendary bases weighted ×2. Torment (First Drift): affix tier III chance up, exclusive title+voucher on Map 20 first clear.</div>'+
+  '<div class="treeHead" style="margin-top:6px">ACT BOSS FIRST-CLEARS (per tier)</div>'+fc+
+  [9,14,19].filter(st=>(S.bossPity[st]||0)>0).map(st=>'<div class="muted">💡 Boss pity Map '+(st+1)+': +'+Math.min(20,(S.bossPity[st]||0)*2)+'% damage vs this boss (clears on kill)</div>').join(''));
+ /* dailies */
+ let q=document.getElementById('questText');
+ if(q){let dl=S.daily;
+  let rows=dl.offered.map(id=>{let def=dailyDef(id),chosen=dl.chosen.includes(id);
+   let prog=id=='watch'?Math.min(def[2],watchDay().today):Math.min(def[2],dl.prog[id]||0);
+   if(id=='watch'&&chosen&&prog>=(dl.prog[id]||0))dl.prog[id]=prog;
+   return '<div style="padding:7px;border-radius:10px;border:1px solid '+(dl.claimed[id]?'#4ade80':chosen?'#fbbf24':'#ffffff22')+';background:#0f172a">'+
+    '<span style="font-size:11px">'+def[1]+'</span><div class="muted" style="font-size:11px">'+rewardTxt(def[4])+' · +'+def[3]+' pts</div>'+
+    '<div style="font-size:11px;margin-top:3px">'+(chosen?prog+'/'+def[2]:'not chosen')+
+    (dl.claimed[id]?' ✅ claimed':chosen&&prog>=def[2]?' <button onclick="claimDaily(\''+id+'\')">Claim</button>':
+     ' <button onclick="dailyChoose(\''+id+'\')">'+(chosen?'Unpick':'Pick')+'</button>')+'</div></div>'}).join('');
+  setPanel(q,'<div class="muted">Pick 3 of 5 · all completable passively in the strip · partial activity still pays · days played: '+S.daysPlayed+'</div>'+
+   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+rows+'</div>'+
+   '<div style="margin-top:6px">⭐ Activity <b>'+dl.points+'/30</b> '+
+   [10,20,30].map(p=>dl.pointClaimed[p]?'✅'+p:dl.points>=p?'<button onclick="claimActivity('+p+')">Claim '+p+'pt chest</button>':'⬜'+p).join(' · ')+'</div>'+
+   '<div class="muted" style="margin-top:4px">🌙 Rested tokens: '+S.restedTokens+'/3 (missed dailies bank here, no streak loss) '+
+   (S.restedTokens?'<button onclick="redeemRested()">Redeem 70% (700🪙+140✦)</button>':'')+'</div>')}
+ /* dungeon + challenges */
+ let dung=panel170('dungeonPanel',portal);let dg=S.dungeon;
+ let dungHtml='<b>🕳 Drift Dungeon</b> <span class="muted">48h reset · free entry · quit anytime</span>';
+ if(dg.cleared)dungHtml+='<div class="muted">Cleared this reset ✅ · next in '+fmtAway(Math.max(0,(dg.resetAt-Date.now())/1000))+'</div>';
+ else if(dg.active)dungHtml+='<div class="muted">Wave '+dg.curWave+'/5 in progress — slay '+dg.killsInWave+'/'+dg.need+' on Map '+(dg.stage+1)+'</div>'+
+  '<div class="row" style="margin-top:4px"><button onclick="quitDungeon()">Quit dungeon (no penalty)</button></div>';
+ else{let wave=(dg.wave||0)+1;
+  dungHtml+='<div class="muted">Progress '+(dg.wave||0)+'/5 waves · resets in '+fmtAway(Math.max(0,(dg.resetAt-Date.now())/1000))+' · pick a path node for wave '+wave+':</div>'+
+   dungeonNodes(wave).map((n,i)=>'<div class="row" style="margin-top:4px"><button onclick="startDungeon('+i+')">Wave '+wave+': '+n[0][1]+' → '+rewardTxt(n[1][1])+'</button></div>').join('')}
+ setPanel(dung,dungHtml);
+ let chal=panel170('chalPanel',portal);
+ setPanel(chal,'<b>⚔ Challenge runs</b> <span class="muted">'+(chalUnlocked()?'3 completions each · first/final pay most':'🔒 First Drift or first prestige')+'</span>'+
+  (S.chal.active?'<div class="muted">ACTIVE: '+CHALS.find(c=>c[0]==S.chal.active.id)[1]+
+   (S.chal.active.id=='speed'?' · Map '+(S.chal.active.mapIdx+1)+' '+S.chal.active.killsInMap+'/25 · '+fmtAway((Date.now()-S.chal.active.startedAt)/1000)+' / 25:00':' · kill Entropy on Map 10')+
+   '</div><div class="row" style="margin-top:4px"><button onclick="quitChallenge()">Quit challenge (no penalty)</button></div>'
+  :CHALS.map(c=>'<div class="row" style="margin-top:4px"><span class="muted" style="flex:1"><b>'+c[1]+'</b> '+((S.chal.clears[c[0]]||0))+'/3 — '+c[2]+'</span>'+
+   '<button '+(chalUnlocked()&&(S.chal.clears[c[0]]||0)<3?'':'disabled')+' onclick="startChallenge(\''+c[0]+'\')">Start</button></div>').join('')));
+ /* prestige */
+ let pres=panel170('prestigePanel',portal);
+ let gain=prestigeGain(),start=prestigeStartStage();
+ setPanel(pres,'<b>♻ Prestige</b> <span class="muted">⬢ '+S.pp+' Prestige Points · prestige '+(S.prestige||0)+
+  ' · permanent +'+Math.min(50,(S.prestige||0)*10)+'% dmg/coins (cap +50%)</span>'+
+  '<div class="muted">Gain preview: <b>+'+gain+'⬢ PP</b> = 4 base'+(S.entropyDown?' +2 Entropy':'')+(S.throneDown?' +3 Throne':'')+
+  (S.driftDown?' +5 Drift':'')+' +'+Math.floor((S.maxStage+1)/5)+' maps +'+Math.floor(tierClearCount()/3)+' tier clears'+
+  (S.lastPrestigeGain?' · last prestige +'+S.lastPrestigeGain+'⬢':'')+'</div>'+
+  '<div class="muted">RESET: maps (return starts Map '+(start+1)+' — highest−5'+((S.ptree.start)?' +2 tree':'')+', lower maps pre-cleared), party level, coins→120, boss clears above start, Endless.<br>'+
+  'KEPT: heroes/slots/levels, gear+affixes, pity, skins, runes, paths, passives, talents, shards, Stardust, chests, PP+tree, titles, codex, achievements, tier first-clears, pets.</div>'+
+  (prestigeGoodTime()?'<div style="color:#fde047">✨ Good time to prestige — gain is ripe / progress stalled.</div>':'')+
+  '<div class="treeHead" style="margin-top:6px">PRESTIGE TREE (respec free)</div>'+
+  PTREE.map(n=>'<div class="row" style="margin-top:3px"><span class="muted" style="flex:1">'+(S.ptree[n[0]]?'✅':'⬜')+' <b>'+n[1]+'</b> — '+n[3]+'</span>'+
+   (S.ptree[n[0]]?'':'<button '+(S.pp>=n[2]?'':'disabled')+' onclick="buyPTree(\''+n[0]+'\')">'+n[2]+'⬢</button>')+'</div>').join('')+
+  '<div class="row" style="margin-top:4px"><button onclick="respecPTree()">Respec tree (free)</button></div>');
+ let pb=portal.querySelector('button[onclick="prestige()"]');
+ if(pb)pb.style.boxShadow=prestigeGoodTime()?'0 0 14px #fde047':'';
+ /* completion */
+ let comp=panel170('completionPanel',portal);let pct=completionPct();
+ setPanel(comp,'<b>📖 Completion log — '+pct+'%</b>'+
+  completionParts().map(p=>'<div class="muted">'+p[0]+': '+p[1]+'/'+p[2]+' ('+Math.floor(Math.min(1,p[1]/p[2])*100)+'%)</div>').join('')+
+  '<div style="margin-top:4px">'+[25,50,75,100].map(m=>S.compMilestones[m]?'✅'+m+'%':
+   pct>=m?'<button onclick="claimCompMilestone('+m+')">Claim '+m+'%</button>':'⬜'+m+'%').join(' · ')+
+  ' <span class="muted">100% = title + voucher +5% offline</span></div>');
+ /* return tomorrow + stuck */
+ let ret=panel170('returnPanel',portal);
+ let off8=offlineGains(8*3600);
+ let goals=[];
+ if(!S.runes.slot2)goals.push(['Hero slot 2',S.coins/12000]);
+ if(!S.runes.slot3)goals.push(['Hero slot 3',S.coins/120000]);
+ goals.push(['Map '+(S.maxStage+2)+' unlock',(S.mapKills||0)/25]);
+ goals.push(['Completion 100%',pct/100]);
+ PETS170.forEach(p=>{if(!S.pets[p[0]])goals.push([p[1]+' pet',(S.petKills[p[0]]||0)/p[3]])});
+ let near=goals.filter(g=>g[1]>=.7&&g[1]<1).sort((a,b)=>b[1]-a[1])[0]
+  ||goals.filter(g=>g[1]<1).sort((a,b)=>b[1]-a[1])[0];
+ setPanel(ret,'<b>🌅 Return tomorrow</b><div class="muted">Offline 8h ≈ +'+fmt(off8.coins)+'🪙 +'+fmt(off8.dust)+'✦'+
+  (off8.chests?' +'+off8.chests+'🎁':'')+' · weekly attempts '+(S.weekly170?S.weekly170.attempts:0)+'/3'+
+  ' · dungeon reset '+fmtAway(Math.max(0,(S.dungeon.resetAt-Date.now())/1000))+
+  (near?' · nearest goal: <b>'+near[0]+'</b> '+Math.floor(near[1]*100)+'%':'')+
+  (restedMult()>1?' · 🌙 Rested +50% coins/XP active ('+Math.ceil((S.restedUntil-Date.now())/60000)+' min left)':'')+'</div>');
+ let stuck=panel170('stuckPanel',portal);
+ let isStuck=(S.wipeStreak>=3)||(Date.now()-(S.lastProgressAt||Date.now())>20*60*1000&&S.maxStage<19&&S.kills>50);
+ if(isStuck&&!S.chal.active&&!S.dungeon.active){
+  let farm=Math.max(0,S.stage-2);
+  let estCpm=coinsPerMin()>=10?coinsPerMin():Math.round(10*Math.pow(1.14,farm)*tierCoin(d)*12);
+  stuck.style.display='block';
+  setPanel(stuck,'<b>🧭 Stuck?</b><div class="muted">'+(S.wipeStreak>=3?S.wipeStreak+' wipes in a row.':'No map progress in 20+ min.')+
+   ' Farming Map '+(farm+1)+' ('+stages[farm][0]+') ≈ '+fmt(estCpm)+'🪙/min at your rate — gear/levels there, then push. Never auto-moved.</div>'+
+   '<div class="row" style="margin-top:4px"><button onclick="goFarm170('+farm+')">Go farm Map '+(farm+1)+'</button>'+
+   '<button onclick="dismissStuck170()">Dismiss</button></div>');
+ }else stuck.style.display='none';
+ /* hero: bench/synergy/loadouts/pets */
+ let form=document.getElementById('heroFormation');
+ if(form){let f=benchFactor();
+  let syn=panel170('synLine170',form);
+  let benchTxt=benchHeroes().map(i=>heroes[i].name.split(' ')[1]+' bench: '+BENCH_TXT[i](f)).join(' · ');
+  setPanel(syn,'<b>Synergies:</b> '+(activeSynergies().length?activeSynergies().map(x=>x[1]).join(' · '):'<span class="muted">none</span>')+
+   ' · <b>Sets:</b> '+(activeSets().length?activeSets().map(x=>x[0]+' '+x[1]+'/3').join(' · '):'<span class="muted">none</span>')+
+   '<br><b>Bench ('+Math.round(f*100)+'% passives, party max 3):</b> '+(benchTxt||'<span class="muted">no unlocked bench heroes yet</span>'));
+  let pets=panel170('petsPanel170',form);
+  let petRow=(kind,name,bonus,prog)=>'<div class="row" style="margin-top:3px"><span class="muted" style="flex:1">'+name+' — '+bonus+(prog?' · '+prog:'')+'</span>'+
+   (shownPet()==kind?'<span>orbiting ✅</span>':'<button onclick="showPet170(\''+kind+'\')">Show</button>')+'</div>';
+  setPanel(pets,'<b>🐾 Companions</b> <span class="muted">always-on bonuses · one orbits your party (main + strip)</span>'+
+   (S.pet?petRow('satellite','🛰 Mini-Satellite','+2 ATK build','owned'):'<div class="muted">🛰 Mini-Satellite — +2 ATK build · 15◆ in Skills</div>')+
+   PETS170.map(p=>S.pets[p[0]]?petRow(p[0],p[5]+' '+p[1],p[4],'unlocked'):
+    '<div class="muted">'+p[5]+' '+p[1]+' — '+p[4]+' · slay '+p[2].replace(/_/g,' ')+' '+(S.petKills[p[0]]||0)+'/'+p[3]+'</div>').join(''))}
+ /* runes respec */
+ let runes=document.getElementById('winRunes');
+ if(runes){let rs=panel170('runeRespec170',runes);
+  setPanel(rs,'<b>♻ Rune respec</b> <span class="muted">experimentation forgiven — full coin refund, hero slots kept</span>'+
+   '<div class="row" style="margin-top:4px"><button onclick="respecRunes()">Respec runes · refund '+fmt(runeRefundTotal())+'🪙</button></div>')}}
+function goFarm170(st){S.wipeStreak=0;S.lastProgressAt=Date.now();setStage(st,true);
+ log('🧭 Farming Map '+(st+1)+' — push again when geared.');sync()}
+function dismissStuck170(){S.wipeStreak=0;S.lastProgressAt=Date.now();sync()}
+function showPet170(kind){ensure170();if(kind=='satellite'&&!S.pet)return;
+ if(kind!='satellite'&&!S.pets[kind])return;S.petShown=kind;
+ log('🐾 Companion shown: '+kind);sync(true)}
+
+/* ---- wrappers / hooks ---- */
+const _kill170=kill;kill=function(){let preStage=S.stage,preDiff=S.difficulty||0,preMax=S.maxStage;
+ let enemy=(ROSTER[preStage]||['drift_gremlin'])[S.kills%(ROSTER[preStage]||['drift_gremlin']).length];
+ _kill170();
+ if(IS_STRIP)return;ensure170();
+ dailyProg('kills',1);
+ if(preStage>=Math.max(0,S.maxStage-2))dailyProg('mapkill',1);
+ if(preDiff>=1)dailyProg('tierkill',1);
+ PETS170.forEach(p=>{if(enemy==p[2]&&!S.pets[p[0]]){S.petKills[p[0]]++;
+  if(S.petKills[p[0]]>=p[3]){S.pets[p[0]]=1;if(!S.petShown)S.petShown=p[0];
+   log('🐾 COMPANION UNLOCKED: '+p[1]+' — '+p[4]+' always-on, orbiting your party!');
+   toast('🐾 '+p[1]+' unlocked!')}}});
+ if(preStage==9||preStage==14||preStage==19){
+  if(S.bossPity[preStage]){log('💡 Boss pity spent — Map '+(preStage+1)+' boss down.');S.bossPity[preStage]=0}
+  S.wipeStreak=0;
+  let key=preDiff+'_'+preStage;
+  if(!S.tierClear[key]){S.tierClear[key]=1;grantTierReward(preDiff,preStage,false)}}
+ if(S.maxStage>preMax){S.lastProgressAt=Date.now();S.wipeStreak=0}
+ if(S.dungeon.active&&preStage==S.dungeon.stage)dungeonKill();
+ challengeKill(preStage);
+ sync()};
+const _wipe170=partyWipe;partyWipe=function(){let preStage=S.stage;_wipe170();
+ if(IS_STRIP)return;ensure170();S.wipeStreak=(S.wipeStreak||0)+1;
+ if(preStage==9||preStage==14||preStage==19){
+  S.bossPity[preStage]=Math.min(10,(S.bossPity[preStage]||0)+1);
+  log('💡 Boss pity Map '+(preStage+1)+': +'+Math.min(20,S.bossPity[preStage]*2)+'% damage vs this boss next attempts (cap +20%, clears on kill).')}
+ if(S.dungeon.active){S.dungeon.active=0;log('🕳 Wiped in the dungeon — run paused at wave '+(S.dungeon.wave||0)+'/5, no penalty. Re-enter from Portal.')}
+ if(S.chal.active)endChallenge('party wiped');
+ sync()};
+const _setStage170=setStage;setStage=function(i,force){
+ if(!IS_STRIP&&S.chal&&S.chal.active&&!force){log('⚔ Challenge active — map locked. Quit the challenge to roam.');return}
+ if(!IS_STRIP&&S.dungeon&&S.dungeon.active&&!force){log('🕳 Dungeon active — quit it to change maps.');return}
+ _setStage170(i,force);
+ if(!IS_STRIP&&(i==9||i==14||i==19)&&S.stage==i)dailyProg('boss',1)};
+const _diffUnlocked170=diffUnlocked;diffUnlocked=function(d){
+ if(d==3)return !!(S.driftDown||S.driftEver);return _diffUnlocked170(d)};
+const _setDiff170=setDiff;setDiff=function(d){
+ if(d==3&&!diffUnlocked(3)){log('🔒 Torment unlocks after THE FIRST DRIFT falls (Map 20).');toast('🔒 Torment needs First Drift');return}
+ _setDiff170(d);
+ if(d==3){S.enemyMax=Math.round(stages[S.stage][3]*tierHp(3));S.enemyHp=S.enemyMax;
+  log('🌋 Difficulty: Torment — enemy HP ×5.5, dmg ×3.2, coins ×6, XP ×3, affix tier III up.');sync()}};
+const _damage170=damage;damage=function(amount,x,y,crit,hero){
+ let boss=(S.stage==9||S.stage==14||S.stage==19);
+ if(boss&&S.bossPity&&S.bossPity[S.stage])amount*=1+Math.min(20,S.bossPity[S.stage]*2)/100;
+ if(benchHas(5)&&S.partyHp<S.partyMax*.5)amount*=1+28*benchFactor()/100;
+ if(window._inSkill&&benchHas(3))amount*=1+16*benchFactor()/100;
+ _damage170(amount,x,y,crit,hero);
+ if(hero!=null&&benchHas(4)&&!window._benchChain&&S.enemyHp>0&&Math.random()<24*benchFactor()/100){
+  window._benchChain=1;floaters.push({x:960,y:240,text:'☄ BENCH CHAIN',life:45,color:'#38bdf8'});
+  _damage170(amount*.4,960,300,false,hero);window._benchChain=0}};
+const _partyHit170=partyHit;partyHit=function(d){
+ if(benchHas(0))d*=1-10*benchFactor()/100;
+ if(S.dungeon&&S.dungeon.active){if(S.dungeon.mod=='dmg')d*=1.3;if(S.dungeon.mod=='both')d*=1.15;if(S.dungeon.mod=='glass')d*=1.45}
+ return _partyHit170(d)};
+const _crit170=critChance;critChance=function(){return _crit170()+(benchHas(2)?Math.round(8*benchFactor()):0)};
+const _cast170=cast;cast=function(i,auto){window._inSkill=1;let r=_cast170(i,auto);window._inSkill=0;return r};
+const _gainCoins170=gainCoins;gainCoins=function(n){_gainCoins170(n);if(n>0)dailyProg('coins',n)};
+const _openChest170=openChest;openChest=function(){let before=S.chests;_openChest170();
+ if(S.chests<before){dailyProg('chests',1);sync()}};
+function craftProg170(){dailyProg('craft',1)}
+const _equipInst170=equipInst;equipInst=function(uid,hero){let r=_equipInst170(uid,hero);
+ if(r)craftProg170();return r};
+const _forgeChoose170=forgeChoose;forgeChoose=function(n){let before=S.dust;_forgeChoose170(n);
+ if(S.dust!=before||instList().length){S.cnt.forge++;craftProg170()}};
+const _rerollResolve170=rerollResolve;rerollResolve=function(take){
+ if(window._pendingReroll){S.cnt.reroll++;craftProg170()}_rerollResolve170(take)};
+const _temper170=temperInst;temperInst=function(uid,kind){let before=S.dust;_temper170(uid,kind);
+ if(S.dust<before){S.cnt.temper++;craftProg170()}};
+const _salvage170=salvageDuplicates;salvageDuplicates=function(){let before=S.dust;_salvage170();
+ if(S.dust>before){S.cnt.salvage++;craftProg170()}};
+const _cubeSynth170=cubeSynth;cubeSynth=function(){_cubeSynth170();craftProg170()};
+const _cubeUp170=cubeUpgrade;cubeUpgrade=function(){_cubeUp170();craftProg170()};
+const _buyRune170=buyRune;buyRune=function(k){_buyRune170(k);craftProg170()};
+const _grantInst170=grantInst;grantInst=function(inst,source){ensure170();
+ S.codex[inst.base]=1;if(inst.rar=='Legendary')S.cnt.legFound++;
+ _grantInst170(inst,source);
+ if(S.ptree&&S.ptree.autoequip&&!IS_STRIP){try{let p=autoEquipPreview('dps');
+  if(p&&p.changes.length){autoEquipApply();log('⬢ Auto-Equip+: applied '+p.changes.length+' upgrade(s) on new drop.')}}catch(e){}}};
+const _inParty170=inParty;inParty=function(i){
+ if(S.chal&&S.chal.active){if(S.chal.active.id=='solo')return i==S.chal.active.soloHero&&heroUnlocked(i);
+  if(S.chal.active.id=='nopriest'&&i==1)return false}
+ return _inParty170(i)};
+const _partyItemStats170=partyItemStats;partyItemStats=function(){
+ if(S.chal&&S.chal.active&&S.chal.active.id=='solo'){
+  let t={atk:0,def:0,hp:0,crit:0,spd:0,power:0};let h=heroItemStats(S.chal.active.soloHero);
+  Object.keys(t).forEach(k=>t[k]+=h[k]);return t}
+ return _partyItemStats170()};
+const _recalc170=recalcGear;recalcGear=function(){_recalc170();
+ if(S.chal&&S.chal.active&&S.chal.active.id=='glass'){
+  S.partyMax=Math.max(1,Math.round(S.partyMax*.5));S.partyHp=Math.min(S.partyHp,S.partyMax)}};
+const _assign170=assignForm;assignForm=function(i,pos){
+ if(S.chal&&S.chal.active){log('⚔ Formation locked during a challenge.');return}
+ _assign170(i,pos)};
+const _savePreset170=savePreset;savePreset=function(n){ensure170();
+ if((S.presets||{})[n]&&!confirmSpend('Overwrite loadout '+n+' ('+S.presets[n].formation.map(i=>heroes[i].name.split(' ')[1]).join(' + ')+')?'))return;
+ _savePreset170(n);S.presets[n].runes=JSON.parse(JSON.stringify(S.runes));
+ log('💾 Loadout '+n+' saved (party + gear instances + runes).');renderPresets();sync()};
+const _loadPreset170=loadPreset;loadPreset=function(n){let p=(S.presets||{})[n];
+ _loadPreset170(n);
+ if(p&&p.runes){['dmg','crit','haste'].forEach(k=>{
+   S.build[k=='dmg'?'atk':k]=Math.max(0,S.build[k=='dmg'?'atk':k]+((p.runes[k]||0)-(S.runes[k]||0)))});
+  ['dmg','gold','xp','crit','haste'].forEach(k=>S.runes[k]=p.runes[k]||0);
+  log('📂 Loadout '+n+' runes applied (slots kept).')}
+ renderPresets();sync()};
+renderPresets=function(){let form=document.getElementById('heroFormation');if(!form)return;
+ let d=panel170('presets',form);
+ setPanel(d,'<b>💾 Loadouts</b> <span class="muted">party + gear instances + runes, one-click swap</span>'+
+ [1,2,3].map(n=>{let p=(S.presets||{})[n];
+  return '<div class="row" style="margin-top:4px"><span class="muted" style="flex:1">'+n+'. '+
+   (p?p.formation.filter(i=>heroUnlocked(i)).map(i=>heroes[i].name.split(' ')[1]).join(' + ')+
+    (p.runes?' · runes dmg'+p.runes.dmg+'/gold'+p.runes.gold+'/xp'+p.runes.xp:''):'empty')+
+   '</span><button onclick="savePreset('+n+')">Save</button><button onclick="loadPreset('+n+')">Load</button></div>'}).join(''))};
+renderQuests=function(){render170()};
+const _checkAch170=checkAch;checkAch=function(){_checkAch170();ensure170();
+ achProg170().forEach(a=>{if(a[2]>=a[3]&&!S.achUnlocked[a[0]]&&!S.achClaimed[a[0]]){
+  S.achUnlocked[a[0]]=1;toast('🏆 '+a[1]+' — claim in Portal');log('🏆 Achievement ready: '+a[1]+' (claim in Portal)')}});
+ let el=document.getElementById('achText');if(!el)return;
+ let rows=achProg170().map(a=>'<div style="padding:6px;border-radius:10px;border:1px solid '+
+  (S.achClaimed[a[0]]?'#4ade80':a[2]>=a[3]?'#fbbf24':'#ffffff22')+';background:#0f172a;font-size:11px">'+
+  (S.achClaimed[a[0]]?'✅ ':a[2]>=a[3]?'🏆 ':'🔒 ')+a[1]+'<div class="muted">'+Math.min(a[2],a[3])+'/'+a[3]+' · '+rewardTxt(a[4])+'</div>'+
+  (a[2]>=a[3]&&!S.achClaimed[a[0]]?'<button onclick="claimAch170(\''+a[0]+'\')">Claim</button>':'')+'</div>').join('');
+ setPanel(el,'<div class="muted">Tier 1: '+Object.keys(S.ach||{}).length+'/'+ACH.length+' (auto +1🎁) · Tier 2 claimable below</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">'+rows+'</div>')};
+const _renderPortal170=renderPortal;renderPortal=function(){_renderPortal170();
+ document.querySelectorAll('#portalMap .pnode').forEach((b,i)=>{
+  if(i==9||i==14||i==19)b.title+=' · first-clears: '+[0,1,2,3].map(t=>tierName(t)+(S.tierClear&&S.tierClear[t+'_'+i]?' ✅':' ⬜')).join(', ')});
+ render170()};
+const _renderFormation170=renderFormation;renderFormation=function(){_renderFormation170();render170();renderPresets()};
+const _renderRoster170=renderRoster;renderRoster=function(){_renderRoster170();render170()};
+prestige=function(){ensure170();
+ if(!S.entropyDown){log('Prestige locked: defeat Entropy on Map 10 first.');toast('♻ Prestige needs Entropy defeated');return}
+ let gain=prestigeGain(),start=prestigeStartStage(),next=Math.min(50,((S.prestige||0)+1)*10);
+ if(!confirmSpend('Prestige '+((S.prestige||0)+1)+'? Gain +'+gain+'⬢ PP (4 base + bosses + maps + tier clears).\n\nRESET: maps (return starts Map '+(start+1)+', lower maps pre-cleared), party level/XP, coins (120), boss clears above start, Endless.\nKEPT: heroes, slots, hero levels, gear+affixes, pity, skins, runes, paths, passives, talents, shards, Stardust, chests, PP+tree, titles, codex, achievements, tier first-clears, pets, Watch Points.\nREWARD: permanent +'+next+'% damage & coins (cap +50%) + '+gain+'⬢ PP for the prestige tree.'))return;
+ S.prestige=(S.prestige||0)+1;S.pp+=gain;S.lastPrestigeGain=gain;
+ S.stage=start;S.maxStage=start;S.mapKills=0;S.level=1;S.xp=0;S.xpNext=60;S.coins=120;
+ S.entropyDown=start>=10?1:0;S.throneDown=start>=15?1:0;S.driftDown=0;
+ S.endless=0;S.endlessDepth=0;S.shield=0;S.bossPity={};S.wipeStreak=0;S.lastProgressAt=Date.now();
+ if(S.chal.active)S.chal.active=null;if(S.dungeon.active)S.dungeon.active=0;
+ if(!diffUnlocked(S.difficulty||0))S.difficulty=0;
+ recalcGear();S.partyHp=S.partyMax;
+ S.enemyMax=Math.round(stages[start][3]*tierHp(S.difficulty||0));S.enemyHp=S.enemyMax;
+ log('♻ PRESTIGE '+S.prestige+'! +'+gain+'⬢ PP (total '+S.pp+'), permanent +'+Math.min(50,S.prestige*10)+'% damage & coins. Return starts Map '+(start+1)+'.');
+ toast('♻ Prestige '+S.prestige+' · +'+gain+'⬢ PP');sync(true)};
+weeklyBossStage=function(){return weeklyBossStage170()};
+goWeeklyBoss=function(){ensure170();let st=weeklyBossStage170();
+ if(st>S.maxStage){log('Weekly boss locked: unlock Map '+(st+1)+' first (25 kills per map). No skipping.');toast('🔒 Weekly boss needs Map '+(st+1)+' unlocked');return false}
+ if(S.weekly170.attempts<1){log('📆 No weekly attempts banked — they refill weekly (cap 3).');toast('📆 No attempts banked');return false}
+ S.weekly170.attempts--;S.weeklyAttemptWeek=weekKey();
+ setStage(st,true);
+ log('📆 Weekly boss: '+stages[st][0]+' ('+weekKey()+') — attempt spent ('+S.weekly170.attempts+'/3 banked). A FRESH kill this week is required.');
+ sync();return true};
+claimWeekly=function(){ensure170();
+ if(S.weeklyClaimed==weekKey()){log('Weekly reward already claimed ('+weekKey()+').');return}
+ let st=weeklyBossStage170();
+ if(S.weeklyKillWeek!=weekKey()||S.weeklyAttemptWeek!=weekKey()){
+  log('No fresh weekly kill on a spent attempt yet ('+weekKey()+') — use Go to weekly boss, then defeat '+stages[st][0]+'. Past clears do not count.');
+  toast('Fresh kill required');return}
+ S.weeklyClaimed=weekKey();S.cnt.weeklyClaimed++;
+ let r=st==19?{chests:5,shards:25}:{chests:3,shards:15};
+ log('📆 WEEKLY BOSS REWARD: '+grantReward170(r));toast('📆 Weekly reward!');
+ renderEndless();sync(true)};
+renderEndless=function(){let w=document.getElementById('winPortal');if(!w)return;
+ let d=document.getElementById('endless');
+ if(!d){d=document.createElement('div');d.id='endless';d.className='secBox';
+  document.getElementById('portalTop').after(d)}
+ ensure170();let st=weeklyBossStage170();
+ setPanel(d,'<b>♾ Endless · Weekly Boss</b><div class="muted">Endless: '+(S.endless?'ON · depth '+(S.endlessDepth||0):'off')+
+  ' · best '+(S.endlessBest||0)+(S.throneDown?'':' · 🔒 beat Throne of Static')+'</div>'+
+  '<div class="row" style="margin-top:4px"><button onclick="toggleEndless()">'+(S.endless?'Stop endless':'Start endless')+'</button></div>'+
+  '<div class="muted" style="margin-top:6px">This week ('+weekKey()+'): '+(st==19?'🌠 THE FIRST DRIFT':st==14?'📺 Throne of Static':'☠ Entropy')+
+  ' · attempts banked '+(S.weekly170?S.weekly170.attempts:0)+'/3 · reward '+
+  (S.weeklyClaimed==weekKey()?'claimed ✓':S.weeklyKillWeek==weekKey()&&S.weeklyAttemptWeek==weekKey()?'fresh kill ✓ claim':'spend an attempt + FRESH kill → '+(st==19?'+5🎁 +25◆':'+3🎁 +15◆'))+'</div>'+
+  '<div class="row" style="margin-top:4px"><button onclick="goWeeklyBoss()">Go to weekly boss (spend attempt)</button><button onclick="claimWeekly()">Claim reward</button></div>'+
+  '<div class="muted" style="margin-top:6px">📆 Weekly track: '+(S.weekly170?S.weekly170.pts:0)+'/50 pts (5 dailies) '+
+  (S.weekly170&&S.weekly170.pts>=50&&S.weekly170.ptsClaimed!=weekKey()?'<button onclick="claimWeeklyPts()">Claim track reward</button>':
+   S.weekly170&&S.weekly170.ptsClaimed==weekKey()?'✅ claimed':'')+'</div>')};
+const _grantOffline170=grantOffline;grantOffline=function(awaySec){
+ let g=_grantOffline170(awaySec);
+ if(g&&awaySec>=3*86400){S.restedUntil=Date.now()+30*60*1000;
+  log('🌙 Rested: away 3+ days — +50% coins/XP for 30 min of play (shown in Portal).');
+  toast('🌙 Rested +50% for 30 min');sync()}
+ return g};
+const _sync170=sync;sync=function(force){ensure170();_sync170(force);render170()};
+setInterval(()=>{if(IS_STRIP||document.hidden)return;
+ if(S.chal&&S.chal.active&&S.chal.active.id=='speed'&&Date.now()-S.chal.active.startedAt>25*60*1000)endChallenge('time up 25:00');
+ let wp=document.getElementById('winPortal');
+ if(wp&&wp.classList.contains('open')){render170();renderEndless()}
+ let wh=document.getElementById('winHero');
+ if(wh&&wh.classList.contains('open'))renderPresets()},2500);
+setInterval(()=>{if(IS_STRIP||document.hidden)return;
+ if(benchHas(1)){let f=benchFactor();
+  S.partyHp=Math.min(S.partyMax,S.partyHp+Math.round(35*f));
+  if((S.shield||0)<Math.round(100*f))S.shield=Math.min(Math.round(100*f),(S.shield||0)+Math.round(40*f))}},3000);
+ensure170();
+
 /* refresh after buys + periodic state refresh (signature-guarded) */
 ['buyPath','buyPassive','buyPet','buyHeroPassive','upgradeBuild'].forEach(function(fn){var o=window[fn];window[fn]=function(){var r=o.apply(null,arguments);renderSkillTree(true);return r}});
 ['buyRune','buySlot'].forEach(function(fn){var o=window[fn];window[fn]=function(){var r=o.apply(null,arguments);renderRunes(true);return r}});
@@ -2449,7 +3144,7 @@ if(new URLSearchParams(location.search).get('runes')=='1'){S.coins=30000;S.runes
 /* 0.13.1 strip mirror: main simulates + writes save/cloud; strip is view-only. */
 let _mirrorT=0,_mirrorSeq=0,_lastActionT=0;
 function emitMirror(){if(IS_STRIP)return;let now=Date.now();if(now-_mirrorT<200)return;_mirrorT=now;
- let snap={seq:++_mirrorSeq,t:now,S:{formation:S.formation,stage:S.stage,kills:S.kills,coins:S.coins,dust:S.dust,shards:S.shards,chests:S.chests,level:S.level,partyHp:S.partyHp,partyMax:S.partyMax,shield:S.shield,ult:S.ult,ultCdUntil:S.ultCdUntil||0,enemyHp:S.enemyHp,enemyMax:S.enemyMax,enemyX:S.enemyX,combo:S.combo,pet:S.pet,difficulty:S.difficulty,autoCombat:S.autoCombat,skinChoice:S.skinChoice,skinOwned:S.skinOwned,skins:S.skins,runes:{slot2:S.runes.slot2,slot3:S.runes.slot3},owned:S.owned},attackT:typeof attackT!=='undefined'?attackT:[],hurtT:typeof hurtT!=='undefined'?hurtT:0,enemyT:typeof enemyT!=='undefined'?enemyT:0,projectiles:typeof projectiles!=='undefined'?projectiles.slice(0,24):[],floaters:(typeof floaters!=='undefined'?floaters.slice(-6).map(f=>({x:f.x,y:f.y,text:f.text,color:f.color,life:f.life})):[]),lootToast:window._lootToast||null,pity:S.pity||0};
+ let snap={seq:++_mirrorSeq,t:now,S:{formation:S.formation,stage:S.stage,kills:S.kills,coins:S.coins,dust:S.dust,shards:S.shards,chests:S.chests,level:S.level,partyHp:S.partyHp,partyMax:S.partyMax,shield:S.shield,ult:S.ult,ultCdUntil:S.ultCdUntil||0,enemyHp:S.enemyHp,enemyMax:S.enemyMax,enemyX:S.enemyX,combo:S.combo,pet:S.pet,petShown:S.petShown,pets:S.pets,title:S.title,restedUntil:S.restedUntil,difficulty:S.difficulty,autoCombat:S.autoCombat,skinChoice:S.skinChoice,skinOwned:S.skinOwned,skins:S.skins,runes:{slot2:S.runes.slot2,slot3:S.runes.slot3},owned:S.owned},attackT:typeof attackT!=='undefined'?attackT:[],hurtT:typeof hurtT!=='undefined'?hurtT:0,enemyT:typeof enemyT!=='undefined'?enemyT:0,projectiles:typeof projectiles!=='undefined'?projectiles.slice(0,24):[],floaters:(typeof floaters!=='undefined'?floaters.slice(-6).map(f=>({x:f.x,y:f.y,text:f.text,color:f.color,life:f.life})):[]),lootToast:window._lootToast||null,pity:S.pity||0};
  try{localStorage.setItem('orbit-mirror',JSON.stringify(snap))}catch(e){}
  try{let T=window.__TAURI__;if(T&&T.event&&T.event.emit)T.event.emit('orbit-mirror',snap)}catch(e){}}
 let _lastMirrorT=0,_mirrorSeeded=false;
