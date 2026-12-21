@@ -67,4 +67,40 @@ for (const needle of ['0.18.0','STRIP COMPANION','function setStripPreset180','f
 if (!/if\(S\.paused\)DT=0/.test(html)) throw new Error('pause combat DT gate missing');
 if (!/preset=='focus'\)return 15/.test(html)) throw new Error('focus 15fps cap missing');
 if (html.includes("min=\"40\" max=\"100\" id=\"setOpacity\"")) throw new Error('opacity slider floor back to 40');
+// 0.18.1 guards: modal exits + no interactive element inside an always-hidden container.
+// The 0.18.0 whatsNew trap: the only Play button sat inside
+// <div style="display:none" aria-hidden="true"> (hidden changelog), so the
+// auto-opening modal could never be closed. Scope: inline display:none AND
+// aria-hidden="true" together = always-hidden. Class-hidden / inline-none
+// togglable panels and windows (hero tabs, account conflict, .win) are legit.
+for (const needle of ['0.18.1','class="wnX"','closeWhatsNew()','e.target===el'])
+  if (!html.includes(needle)) throw new Error('0.18.1 missing '+needle);
+{
+  const markup = html.slice(0, html.indexOf('<script'));
+  const VOID = new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+  const stack = []; // {tag, alwaysHidden}
+  const tagRe = /<!--[\s\S]*?-->|<\/?([a-zA-Z][a-zA-Z0-9-]*)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g;
+  let m;
+  while ((m = tagRe.exec(markup))) {
+    if (!m[1]) continue; // comment
+    const tag = m[1].toLowerCase(), attrs = m[2] || '';
+    if (m[0].startsWith('</')) {
+      for (let i = stack.length - 1; i >= 0; i--)
+        if (stack[i].tag === tag) { stack.length = i; break; }
+      continue;
+    }
+    const interactive = ['button','select','textarea'].includes(tag)
+      || (tag === 'input' && !/type\s*=\s*["']hidden["']/i.test(attrs))
+      || (tag === 'a' && /\bhref\s*=/i.test(attrs))
+      || /\bonclick\s*=/i.test(attrs)
+      || /role\s*=\s*["']button["']/i.test(attrs);
+    if (interactive && stack.some(s => s.alwaysHidden))
+      throw new Error('interactive <' + tag + '> inside always-hidden (display:none + aria-hidden) container at markup offset ' + m.index + ': ' + m[0].slice(0, 120));
+    if (!VOID.has(tag) && m[3] !== '/') {
+      const style = (attrs.match(/style\s*=\s*"([^"]*)"/i) || attrs.match(/style\s*=\s*'([^']*)'/i) || [])[1] || '';
+      const alwaysHidden = /display\s*:\s*none/i.test(style) && /aria-hidden\s*=\s*["']true["']/i.test(attrs);
+      stack.push({ tag, alwaysHidden });
+    }
+  }
+}
 console.log('frontend OK, assets:',assets.length);
