@@ -50,4 +50,10 @@ if (html.includes('Math.max(.25,(S.crit')) throw new Error('crit floor display l
 if (html.includes('autochest')) throw new Error('dead auto-chest SOON node back');
 if (!/function goWeeklyBoss\(\)\{let st=weeklyBossStage\(\);if\(st>S\.maxStage\)/.test(html)) throw new Error('weekly boss unlock gate missing');
 if (!/function damage\([^)]*\)\{amount\*=prestigeMult\(\)/.test(html)) throw new Error('damage prestigeMult missing');
+
+// 0.16.0 guards: loot depth — instances, affixes, pity, crafting, strip loot mirror
+for (const needle of ['0.16.0','S.inst','function migrateLoot','function rollAffixes','LEG_POWERS','function rollRarity160','function smartBase','Legendary pity','function forgeRoll','function rerollAffixInst','function temperInst','function cubeUpgrade','function compareInst','function autoEquipPreview','seen160','lootToast'])
+  if (!html.includes(needle)) throw new Error('0.16.0 missing '+needle);
+if (!/function setMult\(\)\{return 1\+activeSets\(\)\.reduce\(\(a,x\)=>a\+\(x\[1\]>=3\?\.12:\.07\)/.test(html)) throw new Error('set budget 2pc+7/3pc+12 missing');
+if (html.includes("['Entropy Set',['entropy_cloak','black_hole_core','galaxy_orb'],.25]")) throw new Error('old set bonus back');
 console.log('frontend OK, assets:',assets.length);

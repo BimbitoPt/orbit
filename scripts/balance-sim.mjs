@@ -104,3 +104,41 @@ for(const p of [0,1,2,5,10])console.log(`prestige ${p}: +${Math.min(50,p*10)}% d
 console.log('crit fresh: displayed 10% = basic 10% = skill 10% (was displayed 10, basic 10, skill floored 25)');
 // Slot pacing online unchanged: combo adds ~+4-10% coins sustained, inside noise of 175/min early avg.
 console.log('slot2 online: ~69min at 175/min, ~63-66min with sustained combo x3-5 — pacing anchor kept');
+
+console.log('\n=== 0.16.0 LOOT DEPTH (max-rolled gear anchors) ===');
+// Affix budget: per item <= ~+25% Power (instPower frac cap .25, conditionals excluded).
+// Per-hero totals capped: Sharp +16%, Deadly +8pp, Swift +14 (avg+diminishing in haste),
+// Fierce +20, Bossbane +25, Executioner +20, Sturdy/Guarding +16, Mending 2, Warded 16,
+// Lucky/Wise +20/+16. Party-shared affixes average across fielded heroes (no 3x stack).
+// Max DPS affix mult per hero = 1.16 (Sharp cap) * 1.04 (Deadly 8pp x .005) = 1.206,
+// + Swift haste ~+5% party-wide at cap. Sets NERFED into budget: 2pc +7% / 3pc +12%
+// fielded-only (was up to +25% Entropy full, benched pieces counted, 2pc = half).
+// Old realistic max setMult ~1.34 (Entropy 3pc .25 + Void 2pc .09); new max 1.19 (3pc+2pc).
+// Net max-gear party DPS vs 0.15: 1.206 * 1.05 * (1.19/1.34) = x1.125. EHP: Sturdy cap
+// +16% HP, Guarding +16% DEF (~+4% mitigation at def 175), Warded shield 16% at fight
+// start, Mending 2%/kill. Legendary powers are sidegrades (tradeoffs), excluded here
+// except Starfall -10% ATK / chain +40% on crits (~+4% at 25% crit, net ~-6% Ranger).
+const affixMult=1.16*1.04, setOld=1.34, setNew=1.19, swiftMult=1.05;
+console.log('affix DPS mult (capped) x'+affixMult.toFixed(3),'set mult',setOld,'->',setNew,
+  'net max-gear party DPS x'+(affixMult*swiftMult*setNew/setOld).toFixed(3));
+// Anchor 1: fresh solo starter unchanged (Common starter bow, no affixes) — Map5 stall as 0.14.
+for(let s=3;s<6;s++)console.log('fresh Map'+(s+1),fight({...solo(1+s,18,0,8,1.15),stage:s}));
+// Anchor 2: solo Ranger Lv60 MAX-rolled (base pow153 = Starfall55+Hood21+Bracelet17+Core60,
+// Sharp/Deadly caps, Nebula 3pc +12% now wearable via earring, Sturdy +16% HP, Guarding +16% DEF)
+const soloMax={dps:newHeroDps(HERO.ranger,60,153)*1.35*affixMult*1.12*.94, // .94 = Starfall net
+  hp:(1000+168+300)*1.16,mitig:1-Math.min(.5,(8+13)*1.16/((8+13)*1.16+200)),regen:25/3}; // Mending does not proc during a boss fight
+console.log('solo Lv60 max-rolled vs bosses (must WIPE / party needed):');
+for(const s of [9,14,19])console.log(`Map${s+1}`,fight({...soloMax,stage:s}));
+// Anchor 3: geared party max-rolled at intended levels (must CLEAR, not trivially)
+console.log('geared party max-rolled vs bosses:');
+for(const [s,lv,gp,hp,def,sf] of [[9,20,90,600,60,1.45],[14,32,140,900,110,1.55],[19,48,220,1400,175,1.75]]){
+  const p=party(lv,gp,hp,def,sf);
+  const after={dps:p.dps*affixMult*swiftMult*setNew/setOld,hp:p.hp*1.16,
+    mitig:p.mitig*.96,regen:p.regen+8};
+  console.log(`Map${s+1} Lv${lv} before`,fight({...p,stage:s}),' after max-rolled',fight({...after,stage:s}));}
+// Anchor 4: slot pacing — Lucky cap +20% coins, realistic mid-build +8% avg.
+console.log('slot2 12000: ~69min base, ~64min at +8% Lucky avg, ~58min at Lucky cap (endgame only) — pacing anchor kept');
+console.log('slot3 120000: ~5.0h base, ~4.6h at +8% Lucky — kept');
+// Pity/smart-loot numbers (verified in playtest-160 sampling):
+console.log('rarity rates Normal C45/U27/R17/E8/L3; pity soft from 15 (+4%/drop), hard 25;');
+console.log('smart loot class drops: 85% fielded / 9% other-owned / 5% unowned observed (70/20/10 + 50% wishlist), 25% universal');
