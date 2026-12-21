@@ -130,4 +130,8 @@ if (!/AC\.serverResetPending\)return; \/\* gated/.test(html)) throw new Error('i
 for (const needle of ['0.20.1','seen201','function isBossStage','function bossDown','function bossNodeSmall','function portalNodeTitle','S.maxStage=Math.max(S.maxStage,15)','!isBossStage(S.stage)','if(S.throneDown&&S.maxStage<15)','defeat the Map '])
   if (!html.includes(needle)) throw new Error('0.20.1 boss missing '+needle);
 if (html.includes("mission: 25 kills here ('+Math.min(25,S.mapKills||0)+'/25) unlocks Map") && !html.includes('portalNodeTitle')) throw new Error('boss /25 portal text back');
+// 0.21.0 guards: cube rebuild tabs/auto-fill/fuse-all/salvage preview/undo/protection
+for (const needle of ['0.21.0','seen210','cubeTab210','cubeAutoFill210','cubeFuseAll210','salvagePlan210','cubeUndo210','protectedReason210','keeperUids210','sendToCube210','cubePane-fuse','cubePane-salvage','never bulk-salvaged','always +1 rarity'])
+  if (!html.includes(needle)) throw new Error('0.21.0 cube missing '+needle);
+if (!/inst\.eq!=null||inst\.lock/.test(html)) throw new Error('cube equipped/locked protection missing');
 console.log('frontend OK, assets:',assets.length);
