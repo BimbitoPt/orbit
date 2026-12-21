@@ -442,6 +442,41 @@ body.stripMode .dockMoveBtn{display:none}
 .forgeChoices{margin-top:8px}.forgeChoice{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:2px solid #334155;border-radius:10px;background:#0b1226;cursor:pointer;max-width:170px}
 .forgeChoice img{width:44px;height:44px;object-fit:cover;border-radius:6px}
 .forgeChoice small{color:#bae6fd}
+/* 0.18.0 strip companion */
+#dockStrip{position:relative}
+.stripChip180{position:absolute;right:12px;bottom:10px;z-index:70;max-width:46%;
+ padding:8px 14px;border-radius:10px;border:2px solid #f5c542;background:#17102cf2;
+ color:#ffe9a8;font-weight:800;font-size:13px;cursor:pointer;text-align:left;
+ box-shadow:0 10px 30px #000c;animation:toastIn .28s cubic-bezier(.2,1.4,.4,1)}
+.stripChip180.interrupt{font-size:16px;padding:12px 18px;border-color:#f87171;
+ color:#fecaca;background:#2a0f1ef5}
+.stripChip180.big{font-size:19px;padding:14px 20px}
+.stripChip180.interrupt.big{font-size:22px}
+body.preset-focus180 .stripChip180{opacity:.92}
+#stripMenu180{position:absolute;z-index:80;width:232px;background:#120c26f8;
+ border:2px solid #8a6a1f;border-radius:10px;padding:6px;
+ box-shadow:0 18px 44px #000d;display:flex;flex-direction:column;gap:2px}
+#stripMenu180 button{text-align:left;padding:7px 10px;font-size:13px}
+#stripMenu180 button:focus-visible,.stripChip180:focus-visible,
+#stripEdge180:focus-visible{outline:3px solid #38bdf8;outline-offset:1px}
+.stripMenuFoot180{font-size:10px;color:#a5b4fc;padding:5px 8px;line-height:1.4}
+#stripHint180{position:absolute;left:12px;bottom:10px;z-index:69;display:flex;
+ gap:10px;align-items:center;background:#120c26ee;border:1px solid #38bdf8;
+ border-radius:10px;padding:7px 12px;font-size:12px;color:#e0e7ff;
+ box-shadow:0 10px 30px #000c}
+#stripHint180 .dockGrip,#stripHint180 span{animation:hintPulse180 1.2s infinite}
+@keyframes hintPulse180{50%{opacity:.45}}
+.stripPresetTag180{margin-left:10px;padding:1px 8px;border:1px solid #f5c54288;
+ border-radius:99px;color:#fde68a;font-size:11px;font-weight:800}
+.cfgOn180{border-color:#f5c542!important;color:#ffe9a8!important;
+ box-shadow:0 0 10px #f5c54255}
+#closeChoice180{position:fixed;inset:0;z-index:140;background:rgba(2,6,23,.78);
+ display:none;place-items:center;padding:18px}
+body.rm180 *,body.rm180 *::before,body.rm180 *::after{
+ animation-duration:.001s!important;animation-iteration-count:1!important;
+ transition-duration:.001s!important}
+body.rm180 #ultBtn.ready{animation:none!important;box-shadow:0 0 18px #fbbf24}
+body.streamer180 #refText{filter:blur(4px)}
 </style></head><body data-tab="game">
 <style>/* 0.10.5 formation board */
 .formHead{font-weight:900;letter-spacing:.14em;color:#fde68a}.formHead span{font-weight:400;letter-spacing:0;color:#94a3b8;font-size:11px}
@@ -545,7 +580,7 @@ body.stripMode .dockMoveBtn{display:none}
 .cubeTray .nm{display:block;font-size:9px;line-height:1.1;color:#e2e8f0}
 </style>
 
-<header><div class="logo"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:38px;width:38px;vertical-align:-9px;margin-right:8px;image-rendering:pixelated">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v0.17.0</small></div>
+<header><div class="logo"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:38px;width:38px;vertical-align:-9px;margin-right:8px;image-rendering:pixelated">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v0.18.0</small></div>
 <div class="pill">
 <span class="cur"><img class="curIcon" data-asset="assets/items/gold_ingot.png" alt="Coins"><b id="coins">120</b><small>Coins</small></span>
 <span class="cur"><img class="curIcon" data-asset="assets/items/stardust_pouch.png" alt="Stardust"><b id="dust">240</b><small>Stardust</small></span>
@@ -557,12 +592,11 @@ body.stripMode .dockMoveBtn{display:none}
 <nav class="tabs"><button id="tab-game" class="active" onclick="setTab('game')"><img data-asset="assets/skills/scatter_shot.png" alt="">Game</button><button id="tab-watch" onclick="setTab('watch')"><img data-asset="assets/skills/void_eye.png" alt="">Watch</button></nav>
 <div id="palette"><input id="palInput" placeholder="Search game actions… (Esc closes)"><div id="palList"></div></div><div id="toast" style="position:fixed;top:70px;right:18px;z-index:99;background:#1e1b4bee;border:1px solid #fbbf24;border-radius:14px;padding:12px 16px;font-weight:800;display:none"></div><div style="height:4px;background:#ffffff14;margin:0 14px;border-radius:99px;overflow:hidden"><div id="xpTop" style="height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);width:0%"></div></div><div id="panelBar"><button class="pbtn" data-win="winHero" onclick="toggleWin('winHero')"><span class="dot"></span><img class="heroIco" data-asset="assets/nebula_ranger.png" alt=""><small>Hero</small></button><button class="pbtn" data-win="winCube" onclick="toggleWin('winCube')"><span class="dot"></span><img class="ico" data-asset="assets/skills/decision_crystal.png" alt=""><small>Cube</small></button><button class="pbtn" data-win="winRunes" onclick="toggleWin('winRunes')"><span class="dot"></span><img class="ico" data-asset="assets/items/rune_stone.png" alt=""><small>Runes</small></button><button class="pbtn" data-win="winPortal" onclick="toggleWin('winPortal')"><span class="dot"></span><img class="ico" data-asset="assets/items/black_hole_core.png" alt=""><small>Portal</small></button><button class="pbtn" data-win="winSettings" onclick="toggleWin('winSettings')"><span class="dot"></span><span class="gearIco" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="gearGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><path fill="url(#gearGold)" stroke="#000" stroke-width="3" d="M42 6h16l3 12 10-7 12 12-7 10 12 3v16l-12 3 7 10-12 12-10-7-3 12H42l-3-12-10 7-12-12 7-10-12-3V36l12-3-7-10 12-12 10 7z"/><circle cx="50" cy="50" r="15" fill="#120c26" stroke="#000" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="#38bdf8" stroke="#000" stroke-width="2"/></svg></span><small>Settings</small></button><button class="pbtn" onclick="showWhatsNew()" title="release notes"><span class="dot"></span><img class="ico" data-asset="assets/items/golden_crown.png" alt=""><small>What's New</small></button></div><div id="tutorialBar" style="margin:4px 14px;padding:7px 12px;border-radius:10px;border:1px solid #38bdf844;background:#0b1226cc;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center"><span><span id="tutorialText"></span> <span class="muted" id="tutorialProg"></span></span><span class="row"><button onclick="tutorialNext()">Skip</button><button onclick="tutorialDismiss()">Dismiss all</button></span></div><div id="goalCard"></div>
 <div id="welcomeBack" role="dialog" aria-label="Welcome back"><div class="wnCard" style="max-width:480px"><div class="muted" style="letter-spacing:.2em">ORBIT · OFFLINE</div><h1 style="font-size:28px">Welcome back</h1><div id="welcomeBody" style="margin:12px 0;line-height:1.7"></div><div class="row" style="justify-content:flex-end"><button onclick="closeWelcome()" style="font-size:16px;padding:11px 24px">Collect →</button></div></div></div>
-<div id="whatsNew" role="dialog" aria-label="ORBIT 0.17.0 release notes"><div class="wnCard"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:96px;width:96px;image-rendering:pixelated"><div class="muted" style="letter-spacing:.2em">ORBIT · BIG RELEASE</div><h1>0.17.0 — Retention + endgame</h1><p class="muted">Tiers to climb, bench heroes that matter, dailies that forgive, and a prestige tree worth resetting for.</p><div class="wnGrid"><div class="wnItem"><b>🌀 Difficulty tiers + Torment</b><div class="muted">Normal/Hard/Nightmare are real tiers now (HP/dmg/coins/XP, loot personality: Hard jewelry bias, Nightmare set/legendary weight) with first-clear rewards per act boss per tier — retroactive for bosses already down. Beat the First Drift to unlock Torment: affix tier III up, exclusive title + voucher.</div></div>
-<div class="wnItem"><b>🪑 Bench value</b><div class="muted">Unfielded unlocked heroes grant 25% passives (Knight −2.5% damage taken, Priest regen/shield trickle, Ranger +2pp crit, Sorcerer +4% skill damage, Hunter chain chance, Slayer low-HP damage). Loadouts ×3 (party+gear+runes) and free rune respec — experimentation forgiven.</div></div>
-<div class="wnItem"><b>📅 Dailies that forgive</b><div class="muted">Pick 3 of 5 dailies, activity chests at 10/20/30 (partial pays), missed dailies bank as Rested tokens (redeem 70%, no streak loss). Weekly boss rotates Entropy/Throne/First Drift with 3 banked attempts. 48h Drift Dungeon: 5 modifier waves, pick your path rewards.</div></div>
-<div class="wnItem"><b>♻ Prestige preview + tree</b><div class="muted">See your Prestige Points gain before you reset, return starts at highest map −5, and spend PP on a permanent tree (offline, bench, pity, wishlist…). Achievements tier 2 + completion log % with milestones. Challenge runs: Solo, No Priest, Glass, Speed Act I.</div></div>
-<div class="wnItem"><b>🐾 Companions + anti-wall</b><div class="muted">Slay gremlins/wisps/golems to unlock 3 pets (+10% coins/XP/chests), one orbits your party in main + strip. Stuck detector suggests a farm map (never auto-moves), boss pity +2%/wipe, Rested +50% after 3+ days away, return-tomorrow card in Portal.</div></div></div></div></div></div>
-<div class="row between" style="display:none" aria-hidden="true"><span class="muted">0.17.0: RETENTION + ENDGAME — difficulty tiers (Normal/Hard/Nightmare/Torment after First Drift) with HP/dmg/coin/XP scaling, loot personality (Hard jewelry bias, Nightmare set/legendary weight x2, Torment affix tier III up) and per-tier act-boss first-clear rewards (retroactive); bench passives at 25% for unfielded unlocked heroes (all six real), loadouts x3 (party+gear instances+runes), free rune respec, synergy summary; dailies pick-3-of-5 with activity chests 10/20/30, Rested-token banking (70% redeem, no streak loss), weekly boss rotation incl. First Drift with 3 banked attempts + weekly track, 48h Drift Dungeon 5 modifier waves; achievements tier 2 (41 total) claimable with progress, completion log % + milestones (100% title/voucher/+5% offline), codex discovery; prestige gain preview in Prestige Points (distinct from Stardust), return start highest-5, permanent tree (offline/wishlist/bench/pity/start/auto-equip+/chest) with free respec, +10%/prestige cap +50% kept; challenge runs Solo/No-Priest/Glass/Speed Act I (3 completions each); stuck card, Rested +50% 30min after 3+ days, return-tomorrow card, boss pity +2%/wipe cap +20%; 3 kill-count companions (+10% coins/XP/chests) orbiting main+strip, satellite preserved. Saves additive; strip view-only. 0.16.0: LOOT DEPTH — per-instance items (S.inst) with 1 prefix + 1 suffix max on the 32 bases; rarity = affix count/tier ceiling (Common 0, Uncommon 1×I, Rare I–II, Epic II/boss III, Legendary II–III + named power on 8 bases); all 12 affixes implemented in combat/economy (crit cap 60%, swift diminishing, conditionals excluded from Power/DPS estimate); migration deterministic, equipped gear grandfathered with tier I–II affixes, starter bow unchanged on fresh saves; salvage/reroll keep-or-take/temper charges/set-swap/targeted forge all in Stardust; smart loot 70/20/10 + wishlist, Legendary pity soft 15 / hard 25 (persists through prestige); compare deltas, ▲ badges, filters/sort/lock, auto-equip preview; sets 2pc +7% / 3pc +12% fielded-only; old global gear-affix reroll retired (its bonus stays in your build stats), Starforge renamed. DB: one SQL paste (20261221_orbit_items_affix.sql) adds affix columns + class/level equip checks; local loot works unpasted. 0.15.0: TRUST + FIRST SESSION — offline rebalance + welcome-back modal, weekly-boss/difficulty/endless gates, prestige +10% capped +50% (existing prestige count kept, bonus recomputed), cube consumes copies not types (previously consumed types return to the loot pool) + duplicate salvage, coach marks + starter goals, real combo/formation/talent/crit/coins-per-min stats, confirm-to-spend, pet visible, perf split. 0.14.1: ULTIMATE COOLDOWN — ult no longer refunds its own charge; full charge takes ~45-60s of fighting (~30s in boss fights), firing starts a hard 30s cooldown (button + strip show the countdown), auto-combat only emergency-fires at 75%+. 0.14.0: HARDER GAME — party can WIPE now (retreat a map, HP 50%, unlock progress reset); enemy HP/damage curves steepened, hero level scaling +7%/Lv with steeper XP, gear power counts more. Hero slots repriced to 12,000/120,000 coins on the new economy (~1h / ~5h goals; owned slots kept). REAL LOOT: inventory shows only items you own (starter Nebula Bow equipped), kills/chests/bosses drop class gear with NEW badges. CLASS GEAR: weapons/armor are class-locked (rings/amulets universal), 4 new items (Comet Crossbow, Eclipse Blade, Shadow Mantle, Starweave Robe). THE FIRST DRIFT is its own cosmic boss now, not a mirror of your hero. Existing saves keep heroes, slots and equipped gear. 0.13.5: STRIP ANIMATES AGAIN — heroes/enemy/projectiles run on a strip-local clock, so the taskbar strip keeps fighting even when the main window is minimized. 0.13.4: MAPS UNGATED — party level no longer blocks maps (mastery only); 25 kills on your highest map unlocks the next, act bosses gate Acts II/III. Gear now checks the wearing hero’s level (item req Lv1–8), not party level. 0.13.3: SHEET REPAIR — enemy neighbor fragments removed (bat/leech/gremlin/imp/merge + all 20 checked), archer black triangle gone, cultist/clone scale-normalized, drone wing/serpent panel cleaned, skin portrait fills its box, strip mirrors skins live. 0.13.2: SHEET AUDIT FIX — part rig no longer duplicates weapons/heads/feet (near-partition parts + feathered masks + gentler rotations), dark rectangle stacking gone, enemy corpses no longer vanish mid-fall. 0.13.1: CHARACTER RIG — heroes breathe, sway with hair/cloak lag, lean into attacks, recoil when hit, dodge, victory-hop; footstep dust + weapon-arc trails; enemy death fall; Settings Check for updates fixed (result was hidden). 0.13.1: monkey costume now holds the normal Hunter crossbow — no weapon skin. 0.11.2: COSTUME ANIMATION FIX — heroes draw back-to-front, ability effects no longer cover the front hero, walk cycle smoothed. 0.11.1: CLICK AUDIT + EASTER EGGS — every button click-tested; 🐶🐵 costume skins hide somewhere in Watch. 0.11.0: SKILL TREE — Hero → Skills is a real node tree (paths, passives, hero passives, mastery); Runes are icon nodes; Cube synthesis slots; Portal map cleaned; Meta/Presets/DPS text cards removed; ✕ close buttons fixed on every window; crits now deal x1.5, Buff/Void paths and Cube/Temper power really apply. 0.10.11: no more holographic queue enemies. 0.10.10: new logo — cute planet hero, gold ring, star buddy on top. 0.10.9: ORBIT has a logo — violet planet, gold orbit ring, cyan star; new app/tray icon. 0.10.9: item icons regenerated as proper square icons — centered object, safe padding, readable at slot size in equip slots, inventory and Cube. 0.10.6: item icons sized properly in equip slots, inventory, Cube and hotbar. 0.10.5: items live in the DB (catalog + inventory + equip RPCs), gear stats really apply per slot, formation is portrait cards — tap or drag.</span><button onclick="closeWhatsNew()" style="font-size:16px;padding:11px 24px">Play →</button></div></div></div><div id="bossBanner"><div class="muted" style="letter-spacing:.25em;color:#fca5a5" id="bossKicker">☠ FINAL BOSS</div><div style="font-size:34px;font-weight:900" id="bossTitle">ENTROPY</div><div class="muted" id="bossSub">Lord of Lost Threads · Phase 1 — gremlin waves</div></div>
+<div id="whatsNew" role="dialog" aria-label="ORBIT 0.18.0 release notes"><div class="wnCard"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:96px;width:96px;image-rendering:pixelated"><div class="muted" style="letter-spacing:.2em">ORBIT · STRIP COMPANION</div><h1>0.18.0 — Strip companion</h1><p class="muted">The taskbar strip grows up: presets for work, focus and streaming — with two guaranteed exits from click-through.</p><div class="wnGrid"><div class="wnItem"><b>🎛 Ambient / Focus / Ghost / Hidden</b><div class="muted">Right-click the strip (or Settings → Strip companion). Focus dims to 55%, slows to 15fps and goes quiet except wipes. Ghost is click-through at 70% — exit with Ctrl+Alt+O or the tray menu; if the hotkey can't register, Ghost refuses to enable. Hidden keeps farming, tray restores.</div></div>
+<div class="wnItem"><b>🔔 Toast tiers + digest</b><div class="muted">Kills and coins stay silent. Rare+ loot (◆R ★E ✦L), level-ups, map unlocks and affordable hero slots coalesce into one small chip on the strip — click it to jump to the right panel. Bosses, wipes and prestige-ready get a bigger chip. Come back after 10+ minutes for a While-away digest.</div></div>
+<div class="wnItem"><b>🖱 Tray, hotkeys, position</b><div class="muted">Tray menu with preset/pause checkmarks, Ctrl+Alt+R resets position, S/M/L sizes, magnetic snap left/center/right, swap monitor, always-on-top modes, close-to-tray choice, optional auto-start and strip-only start. Pause combat really freezes kills, ult and timers.</div></div>
+<div class="wnItem"><b>♿ A11y + streamer mode</b><div class="muted">Reduced motion (follows your OS), reduce flashing, mute when unfocused, strip text 100/125/150%, rarity by letter+shape not color alone. Streamer mode hides account/watch identity, enlarges chips and shows the strip's px size for OBS.</div></div></div></div></div>
+<div class="row between" style="display:none" aria-hidden="true"><span class="muted">0.18.0: STRIP COMPANION — Ambient/Focus/Ghost/Hidden presets (right-click strip / Settings / tray), click-through with Ctrl+Alt+O + tray exits and Ghost refusal if the hotkey fails, opacity 30-100% (heroes ≥85%), S/M/L sizes, magnetic snap L/C/R, reset Ctrl+Alt+R, swap monitor, always-on-top On/Off/Off-over-fullscreen; toast tiers (silent / notable chip coalesced max-1 / interrupt) + recent feed + while-away digest, chip click opens the right main panel via intent; perf throttle (Focus 15fps, hidden paused, FPS 15/30/60 setting, Watch pauses when hidden); a11y (reduced motion OS+override, reduce flashing, mute-when-unfocused, text scale, rarity letter+shape, keyboard strip menu); tray checkmarks, close-main choice, auto-start default OFF, strip-only start, real pause combat; streamer mode; one-time strip hint. Strip still view-only mirror, never writes save/cloud/combat. 0.17.0: RETENTION + ENDGAME — difficulty tiers (Normal/Hard/Nightmare/Torment after First Drift) with HP/dmg/coin/XP scaling, loot personality (Hard jewelry bias, Nightmare set/legendary weight x2, Torment affix tier III up) and per-tier act-boss first-clear rewards (retroactive); bench passives at 25% for unfielded unlocked heroes (all six real), loadouts x3 (party+gear instances+runes), free rune respec, synergy summary; dailies pick-3-of-5 with activity chests 10/20/30, Rested-token banking (70% redeem, no streak loss), weekly boss rotation incl. First Drift with 3 banked attempts + weekly track, 48h Drift Dungeon 5 modifier waves; achievements tier 2 (41 total) claimable with progress, completion log % + milestones (100% title/voucher/+5% offline), codex discovery; prestige gain preview in Prestige Points (distinct from Stardust), return start highest-5, permanent tree (offline/wishlist/bench/pity/start/auto-equip+/chest) with free respec, +10%/prestige cap +50% kept; challenge runs Solo/No-Priest/Glass/Speed Act I (3 completions each); stuck card, Rested +50% 30min after 3+ days, return-tomorrow card, boss pity +2%/wipe cap +20%; 3 kill-count companions (+10% coins/XP/chests) orbiting main+strip, satellite preserved. Saves additive; strip view-only. 0.16.0: LOOT DEPTH — per-instance items (S.inst) with 1 prefix + 1 suffix max on the 32 bases; rarity = affix count/tier ceiling (Common 0, Uncommon 1×I, Rare I–II, Epic II/boss III, Legendary II–III + named power on 8 bases); all 12 affixes implemented in combat/economy (crit cap 60%, swift diminishing, conditionals excluded from Power/DPS estimate); migration deterministic, equipped gear grandfathered with tier I–II affixes, starter bow unchanged on fresh saves; salvage/reroll keep-or-take/temper charges/set-swap/targeted forge all in Stardust; smart loot 70/20/10 + wishlist, Legendary pity soft 15 / hard 25 (persists through prestige); compare deltas, ▲ badges, filters/sort/lock, auto-equip preview; sets 2pc +7% / 3pc +12% fielded-only; old global gear-affix reroll retired (its bonus stays in your build stats), Starforge renamed. DB: one SQL paste (20261221_orbit_items_affix.sql) adds affix columns + class/level equip checks; local loot works unpasted. 0.15.0: TRUST + FIRST SESSION — offline rebalance + welcome-back modal, weekly-boss/difficulty/endless gates, prestige +10% capped +50% (existing prestige count kept, bonus recomputed), cube consumes copies not types (previously consumed types return to the loot pool) + duplicate salvage, coach marks + starter goals, real combo/formation/talent/crit/coins-per-min stats, confirm-to-spend, pet visible, perf split. 0.14.1: ULTIMATE COOLDOWN — ult no longer refunds its own charge; full charge takes ~45-60s of fighting (~30s in boss fights), firing starts a hard 30s cooldown (button + strip show the countdown), auto-combat only emergency-fires at 75%+. 0.14.0: HARDER GAME — party can WIPE now (retreat a map, HP 50%, unlock progress reset); enemy HP/damage curves steepened, hero level scaling +7%/Lv with steeper XP, gear power counts more. Hero slots repriced to 12,000/120,000 coins on the new economy (~1h / ~5h goals; owned slots kept). REAL LOOT: inventory shows only items you own (starter Nebula Bow equipped), kills/chests/bosses drop class gear with NEW badges. CLASS GEAR: weapons/armor are class-locked (rings/amulets universal), 4 new items (Comet Crossbow, Eclipse Blade, Shadow Mantle, Starweave Robe). THE FIRST DRIFT is its own cosmic boss now, not a mirror of your hero. Existing saves keep heroes, slots and equipped gear. 0.13.5: STRIP ANIMATES AGAIN — heroes/enemy/projectiles run on a strip-local clock, so the taskbar strip keeps fighting even when the main window is minimized. 0.13.4: MAPS UNGATED — party level no longer blocks maps (mastery only); 25 kills on your highest map unlocks the next, act bosses gate Acts II/III. Gear now checks the wearing hero’s level (item req Lv1–8), not party level. 0.13.3: SHEET REPAIR — enemy neighbor fragments removed (bat/leech/gremlin/imp/merge + all 20 checked), archer black triangle gone, cultist/clone scale-normalized, drone wing/serpent panel cleaned, skin portrait fills its box, strip mirrors skins live. 0.13.2: SHEET AUDIT FIX — part rig no longer duplicates weapons/heads/feet (near-partition parts + feathered masks + gentler rotations), dark rectangle stacking gone, enemy corpses no longer vanish mid-fall. 0.13.1: CHARACTER RIG — heroes breathe, sway with hair/cloak lag, lean into attacks, recoil when hit, dodge, victory-hop; footstep dust + weapon-arc trails; enemy death fall; Settings Check for updates fixed (result was hidden). 0.13.1: monkey costume now holds the normal Hunter crossbow — no weapon skin. 0.11.2: COSTUME ANIMATION FIX — heroes draw back-to-front, ability effects no longer cover the front hero, walk cycle smoothed. 0.11.1: CLICK AUDIT + EASTER EGGS — every button click-tested; 🐶🐵 costume skins hide somewhere in Watch. 0.11.0: SKILL TREE — Hero → Skills is a real node tree (paths, passives, hero passives, mastery); Runes are icon nodes; Cube synthesis slots; Portal map cleaned; Meta/Presets/DPS text cards removed; ✕ close buttons fixed on every window; crits now deal x1.5, Buff/Void paths and Cube/Temper power really apply. 0.10.11: no more holographic queue enemies. 0.10.10: new logo — cute planet hero, gold ring, star buddy on top. 0.10.9: ORBIT has a logo — violet planet, gold orbit ring, cyan star; new app/tray icon. 0.10.9: item icons regenerated as proper square icons — centered object, safe padding, readable at slot size in equip slots, inventory and Cube. 0.10.6: item icons sized properly in equip slots, inventory, Cube and hotbar. 0.10.5: items live in the DB (catalog + inventory + equip RPCs), gear stats really apply per slot, formation is portrait cards — tap or drag.</span><button onclick="closeWhatsNew()" style="font-size:16px;padding:11px 24px">Play →</button></div></div></div><div id="bossBanner"><div class="muted" style="letter-spacing:.25em;color:#fca5a5" id="bossKicker">☠ FINAL BOSS</div><div style="font-size:34px;font-weight:900" id="bossTitle">ENTROPY</div><div class="muted" id="bossSub">Lord of Lost Threads · Phase 1 — gremlin waves</div></div>
 <div id="victory"><div class="wnCard" style="text-align:center"><div style="font-size:52px"></div><h1>ACT I COMPLETE</h1><p class="muted">Entropy, Lord of Lost Threads, is defeated. Every lost thread, found.</p><div class="wnGrid" style="text-align:left"><div class="wnItem"><b>Rewards</b><div class="muted">+3 chests · +10 shards · +500 Stardust</div></div><div class="wnItem"><b>Unlocked</b><div class="muted"> Act II — The Hollow Crown (Portal) · ♻ Prestige · Nightmare farming</div></div></div><div class="row" style="justify-content:center"><button onclick="closeVictory();toggleWin('winPortal')" style="padding:11px 22px">Open Portal → Act II</button><button onclick="closeVictory()" style="padding:11px 22px">Keep farming</button></div></div></div><div class="win heroWin" id="winHero" style="left:18px"><button class="x" aria-label="Close" title="Close (Esc)" onclick="closeWin('winHero')">✕</button><h2>HERO</h2><div class="secNav" id="heroNav"><button data-tab="gear" onclick="heroTab('gear')">Gear</button><button data-tab="skills" onclick="heroTab('skills')">Skills</button><button data-tab="formation" onclick="heroTab('formation')">Formation</button></div><div id="heroTop"></div>
 <div class="equip" id="heroEquip"><div><div class="slot" id="slotWeapon" title="Weapon">Weapon</div><div class="slot" id="slotRing" style="margin-top:6px" title="Ring">Ring</div></div><div style="text-align:center"><div id="heroPortrait" role="img" aria-label="Hero portrait"></div><br><b><span id="heroName">Nebula Ranger</span> Lv <span id="heroLv">1</span></b><div class="stats"><span> ATK <b id="stAtk">24</b></span><span> DEF <b id="stDef">8</b></span><span> HP <b id="stHp">1000</b></span><span> CRIT <b id="stCrit">10%</b></span><span> SPD <b id="stSpd">1.0</b></span><span> POWER <b id="stPow">42</b></span></div><div class="muted" id="heroText2"></div></div><div><div class="slot" id="slotArmor" title="Armor">Armor</div><div class="slot" id="slotAmulet" style="margin-top:6px" title="Amulet">Amulet</div></div></div><div id="heroFormation" style="display:none;margin-top:10px"><div class="formHead">FORMATION <span>tap a hero, tap a slot — or drag. Front takes hits, back is safe.</span></div><div id="formBoard"></div><div class="formBenchLabel">BENCH · tap to select, tap a slot to field</div><div id="formBench"></div><div id="rosterGrid" style="margin-top:10px"></div></div><div id="heroSkills" style="display:none"></div><div class="invHead" id="invHead">INVENTORY <span>tap loot to compare · ▲ upgrade · pips = affix tiers</span></div><div class="invTools"></div><div class="inv" id="inventory2"></div><div class="itemDetail card"></div></div>
 <div class="win" id="winCube" style="left:370px"><button class="x" aria-label="Close" title="Close (Esc)" onclick="closeWin('winCube')">✕</button><h2>CUBE</h2><div class="secNav"><button onclick="secGo('winCube','cubeGrid')"> Synthesis</button><button onclick="secGo('winCube','reroll')"> Forge · Reroll</button><button onclick="secGo('winCube','dropRates')"> Drop rates</button></div><p class="winSub">Fuse 3 items into permanent gear power, or pick one item to reroll/temper its affixes. One crafting currency: Stardust ✦.</p>
@@ -609,10 +643,10 @@ body.stripMode .dockMoveBtn{display:none}
 <div class="row" style="margin-top:6px"><button onclick="resolveConflict(true)">Use cloud save</button><button onclick="resolveConflict(false)">Keep this device</button></div>
 </div>
 </div>
-<div class="card" style="margin-top:8px"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:64px;width:64px;image-rendering:pixelated;vertical-align:middle;margin-right:10px"><b>Game</b><div class="row" style="margin-top:6px"><button onclick="checkUpdate()">Check for updates</button><button id="rigBtn" style="display:none" onclick="S.rig=!S.rig;log('Skeletal rig overlay '+(S.rig?'on':'off'))">Rig overlay</button></div><div id="updateText" class="muted" style="margin-top:6px">ORBIT v0.17.0</div></div><div class="card"><b>Strip opacity</b><div class="row"><input type="range" min="40" max="100" id="setOpacity" oninput="setSetting('opacity',+this.value)"><span class="muted" id="setOpacityText"></span></div></div>
+<div class="card" style="margin-top:8px"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:64px;width:64px;image-rendering:pixelated;vertical-align:middle;margin-right:10px"><b>Game</b><div class="row" style="margin-top:6px"><button onclick="checkUpdate()">Check for updates</button><button id="rigBtn" style="display:none" onclick="S.rig=!S.rig;log('Skeletal rig overlay '+(S.rig?'on':'off'))">Rig overlay</button></div><div id="updateText" class="muted" style="margin-top:6px">ORBIT v0.18.0</div></div><div class="card"><b>Strip opacity</b><div class="row"><input type="range" min="30" max="100" id="setOpacity" oninput="setSetting('opacity',+this.value)"><span class="muted" id="setOpacityText"></span></div></div>
 <div class="card" style="margin-top:8px"><b>Damage numbers</b><div class="row"><button id="setDmgBtn" onclick="setSetting('dmgNums',!(S.settings&&S.settings.dmgNums))"></button></div></div>
 <div class="card" style="margin-top:8px"><b>Sound</b><div class="muted">UI blips for level-ups, chests and boss banners.</div><div class="row"><button id="setSoundBtn" onclick="setSetting('sound',!(S.settings&&S.settings.sound))"></button></div></div>
-<div class="card" style="margin-top:8px"><b>Save export / import</b><textarea id="saveBox" rows="3" style="width:100%;background:#020617;color:#eef2ff;border:1px solid #38bdf855;border-radius:9px;margin-top:6px" placeholder="Export creates a save code here. Paste a code and Import to restore."></textarea><div class="row" style="margin-top:6px"><button onclick="exportSave()">Export save</button><button onclick="importSave()">Import save</button><button onclick="resetSave()">Reset save…</button></div><div class="muted">Export includes your game save + Watch Points.</div></div><div class="card" style="margin-top:8px"><b>Tutorial</b><div class="row"><button onclick="S.tutorial=0;S.coach={};S.coachDone=0;renderTutorial();log('Coach marks restarted');sync()">Restart tutorial</button><button onclick="showWhatsNew()">What's New 0.16.0</button></div></div><div class="muted" style="margin-top:8px">Settings save with your game.</div></div><main class="glass" id="gamePanel"><div class="row between"><h2>Game strip</h2><div class="row"><button onclick="openChest()">Open chest</button><button onclick="S.autoChest=!S.autoChest;this.textContent=S.autoChest?'Auto-open ON':'Auto-open chests';log('Auto-open chests '+(S.autoChest?'on (Rune)':'off'))">Auto-open chests</button><label style="font-size:12px">Strip opacity <input type="range" min="40" max="100" value="100" oninput="document.getElementById('dockStrip').style.opacity=this.value/100"></label><button onclick="toggleAuto()" id="autoBtn" title="Auto-combat: party casts skills alone">🤖 AUTO ON</button><button onclick="ultimate()" id="ultBtn">Ultimate 0%</button></div></div>
+<div class="card" style="margin-top:8px"><b>Save export / import</b><textarea id="saveBox" rows="3" style="width:100%;background:#020617;color:#eef2ff;border:1px solid #38bdf855;border-radius:9px;margin-top:6px" placeholder="Export creates a save code here. Paste a code and Import to restore."></textarea><div class="row" style="margin-top:6px"><button onclick="exportSave()">Export save</button><button onclick="importSave()">Import save</button><button onclick="resetSave()">Reset save…</button></div><div class="muted">Export includes your game save + Watch Points.</div></div><div class="card" style="margin-top:8px"><b>Tutorial</b><div class="row"><button onclick="S.tutorial=0;S.coach={};S.coachDone=0;renderTutorial();log('Coach marks restarted');sync()">Restart tutorial</button><button onclick="showWhatsNew()">What's New 0.18.0</button></div></div><div class="muted" style="margin-top:8px">Settings save with your game.</div></div><main class="glass" id="gamePanel"><div class="row between"><h2>Game strip</h2><div class="row"><button onclick="openChest()">Open chest</button><button onclick="S.autoChest=!S.autoChest;this.textContent=S.autoChest?'Auto-open ON':'Auto-open chests';log('Auto-open chests '+(S.autoChest?'on (Rune)':'off'))">Auto-open chests</button><label style="font-size:12px">Strip opacity <input type="range" min="30" max="100" value="100" oninput="document.getElementById('dockStrip').style.opacity=this.value/100"></label><button onclick="toggleAuto()" id="autoBtn" title="Auto-combat: party casts skills alone">🤖 AUTO ON</button><button onclick="ultimate()" id="ultBtn">Ultimate 0%</button></div></div>
 <div class="stageWrap"><canvas id="game" width="1280" height="656"></canvas>
 <div class="hud" id="hud">
 <div class="partyBar" id="partyBar"><div class="pbText" id="partyBarText">PARTY</div><div class="pbTrack"><div class="pbFill" id="partyBarFill" style="width:100%"></div><div class="pbShield" id="partyBarShield" style="width:0%"></div></div></div><div class="pf" id="partyFrames"></div>
@@ -1628,7 +1662,7 @@ function sync(force){recalcGear();
  checkAch();renderAct2();applySettings();renderTutorial();renderGoalCard();renderWatch();renderQuests();renderKits();
  saveGame(!!force)}
 function burst(x,y,color,n=24){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*9,vy:(Math.random()-.7)*8,life:42,ml:42,color,r:2+Math.random()*4});if(particles.length>350)particles.splice(0,particles.length-350)}
-function showWhatsNew(){$('whatsNew').classList.add('open')}function closeWhatsNew(){$('whatsNew').classList.remove('open');S.seen070=1;S.seen080=1;S.seen100=1;S.seen150=1;S.seen160=1;S.seen170=1;delete S._showWhats160;sync(true)}let _bossPhaseSeen=0;function bossBanner(k,t,sub){$('bossKicker').textContent=k;$('bossTitle').textContent=t;$('bossSub').textContent=sub;$('bossBanner').classList.add('open');clearTimeout(window._bbT);window._bbT=setTimeout(()=>$('bossBanner').classList.remove('open'),3400);beep(196)}function closeVictory(){$('victory').classList.remove('open')}function checkBossPhase(){let bp=bossPhase();if(bp&&bp!=_bossPhaseSeen){if(_bossPhaseSeen)bossBanner(S.stage==14?'📺 THRONE OF STATIC':'☠ ENTROPY','PHASE '+bp,S.stage==14?(bp==2?'Static Shield raised — crits & ultimates pierce the noise':'OVERCLOCK — the Throne hits harder, finish it'):(bp==2?'Entropy Crystals raised — crits & ultimates break the shield':'ENRAGE — Entropy hits harder, finish it'));_bossPhaseSeen=bp}if(!bp)_bossPhaseSeen=0}function bossPhase(){if(S.stage!=9&&S.stage!=14&&S.stage!=19)return 0;let f=S.enemyHp/S.enemyMax;return f>.7?1:f>.4?2:3}function renderAct2(){let el=$('act2Text');if(!el)return;el.innerHTML=[10,11,12,13,14].map(i=>'<button style="margin:2px" onclick="setStage('+i+')">'+(i<=S.maxStage?'🌀':'🔒')+' '+(i+1)+' '+stages[i][0]+'</button>').join('')+'<div style="margin-top:4px">'+(S.entropyDown?'🌌 Act II playable — 25 kills per map, Throne of Static at Map 15.':'Defeat Entropy (Map 10) to unlock Act II.')+'</div>';let a3=$('act3Text');if(a3)a3.textContent=S.throneDown?'🌠 Act II complete — the Drift is stirring. Act III playable — Maps 16–20 open, THE FIRST DRIFT waits at Map 20.':'🔒 Teaser — silence the Throne of Static (Map 15) to glimpse what drifts beyond.';let pt=$('prestigeText');if(pt)pt.textContent='Prestige '+(S.prestige||0)+' · permanent +'+Math.min(50,(S.prestige||0)*10)+'% damage & coins (cap +50%)'}
+function showWhatsNew(){$('whatsNew').classList.add('open')}function closeWhatsNew(){$('whatsNew').classList.remove('open');S.seen070=1;S.seen080=1;S.seen100=1;S.seen150=1;S.seen160=1;S.seen170=1;S.seen180=1;delete S._showWhats160;sync(true)}let _bossPhaseSeen=0;function bossBanner(k,t,sub){$('bossKicker').textContent=k;$('bossTitle').textContent=t;$('bossSub').textContent=sub;$('bossBanner').classList.add('open');clearTimeout(window._bbT);window._bbT=setTimeout(()=>$('bossBanner').classList.remove('open'),3400);beep(196)}function closeVictory(){$('victory').classList.remove('open')}function checkBossPhase(){let bp=bossPhase();if(bp&&bp!=_bossPhaseSeen){if(_bossPhaseSeen)bossBanner(S.stage==14?'📺 THRONE OF STATIC':'☠ ENTROPY','PHASE '+bp,S.stage==14?(bp==2?'Static Shield raised — crits & ultimates pierce the noise':'OVERCLOCK — the Throne hits harder, finish it'):(bp==2?'Entropy Crystals raised — crits & ultimates break the shield':'ENRAGE — Entropy hits harder, finish it'));_bossPhaseSeen=bp}if(!bp)_bossPhaseSeen=0}function bossPhase(){if(S.stage!=9&&S.stage!=14&&S.stage!=19)return 0;let f=S.enemyHp/S.enemyMax;return f>.7?1:f>.4?2:3}function renderAct2(){let el=$('act2Text');if(!el)return;el.innerHTML=[10,11,12,13,14].map(i=>'<button style="margin:2px" onclick="setStage('+i+')">'+(i<=S.maxStage?'🌀':'🔒')+' '+(i+1)+' '+stages[i][0]+'</button>').join('')+'<div style="margin-top:4px">'+(S.entropyDown?'🌌 Act II playable — 25 kills per map, Throne of Static at Map 15.':'Defeat Entropy (Map 10) to unlock Act II.')+'</div>';let a3=$('act3Text');if(a3)a3.textContent=S.throneDown?'🌠 Act II complete — the Drift is stirring. Act III playable — Maps 16–20 open, THE FIRST DRIFT waits at Map 20.':'🔒 Teaser — silence the Throne of Static (Map 15) to glimpse what drifts beyond.';let pt=$('prestigeText');if(pt)pt.textContent='Prestige '+(S.prestige||0)+' · permanent +'+Math.min(50,(S.prestige||0)*10)+'% damage & coins (cap +50%)'}
 function prestige(){if(!S.entropyDown){log('Prestige locked: defeat Entropy on Map 10 first.');toast('♻ Prestige needs Entropy defeated');return}let next=Math.min(50,((S.prestige||0)+1)*10);if(!confirmSpend('Prestige '+(S.prestige+1)+'?\n\nRESET: campaign maps, party level/XP, coins (back to 120), Entropy/Throne/Drift clears, map-kill progress, Endless.\nKEPT: heroes, hero slots, hero levels, gear & loot (affixes included), Legendary pity, skins, runes, paths, passives, talents, shards, Stardust, chests, Watch Points.\nREWARD: permanent +'+next+'% damage & coins (prestige bonus caps at +50%).'))return;S.prestige=(S.prestige||0)+1;S.stage=0;S.maxStage=0;S.mapKills=0;S.level=1;S.xp=0;S.xpNext=60;S.coins=120;S.entropyDown=0;S.throneDown=0;S.driftDown=0;S.endless=0;S.endlessDepth=0;S.partyHp=S.partyMax;S.shield=0;S.enemyMax=stages[0][3];S.enemyHp=S.enemyMax;log('♻ PRESTIGE '+S.prestige+'! Permanent +'+Math.min(50,S.prestige*10)+'% damage & coins. Heroes, slots, gear, skins and runes kept.');toast('♻ Prestige '+S.prestige+' — stronger restart');sync(true)}
 function setSetting(k,v){S.settings=S.settings||{sound:0,dmgNums:1,opacity:100};S.settings[k]=v;applySettings();log('Setting '+k+': '+v);if(k=='sound'&&v)beep(880);sync()}
 function applySettings(){S.settings=S.settings||{sound:0,dmgNums:1,opacity:100};let d=$('dockStrip');if(d)d.style.opacity=(S.settings.opacity||100)/100;let o=$('setOpacity');if(o){o.value=S.settings.opacity||100;$('setOpacityText').textContent=(S.settings.opacity||100)+'%';$('setDmgBtn').textContent=S.settings.dmgNums?'Damage numbers ON':'Damage numbers OFF';$('setSoundBtn').textContent=S.settings.sound?'Sound ON':'Sound OFF'}}
@@ -1689,7 +1723,7 @@ let ub=$('ultBar');if(ub){ub.style.width=Math.min(100,S.ult||0)+'%';ub.style.fil
 let df=$('dockUltFill');if(df){df.style.width=Math.min(100,S.ult||0)+'%';df.style.filter=cd>0?'grayscale(1) brightness(.6)':''}
 let dt=$('dockUltText');if(dt)dt.textContent=cd>0?'ULT '+Math.ceil(cd/1000)+'s':pct>=100?'ULT ★':'ULT';
 }catch(e){}}
-setInterval(()=>{if(!IS_STRIP&&!document.hidden&&S.enemyHp>0&&S.enemyX<=900&&(S.ult||0)<100)S.ult=Math.min(100,S.ult+(ultBoss()?2.6:1.4)/4*(1+((typeof partyAffix=='function')?partyAffix().fierce:0)/100)*((typeof partyLeg=='function'&&partyLeg('sun_staff'))?.85:1));renderUlt()},250); /* strip: countdown UI only, no charge/combat */
+setInterval(()=>{if(!IS_STRIP&&!S.paused&&!document.hidden&&S.enemyHp>0&&S.enemyX<=900&&(S.ult||0)<100)S.ult=Math.min(100,S.ult+(ultBoss()?2.6:1.4)/4*(1+((typeof partyAffix=='function')?partyAffix().fierce:0)/100)*((typeof partyLeg=='function'&&partyLeg('sun_staff'))?.85:1));renderUlt()},250); /* strip: countdown UI only, no charge/combat */
 function damage(amount,x=940,y=300,crit=false,hero=null){amount*=prestigeMult();if(typeof partyAffix=='function'){let _ca=(hero!=null&&typeof heroAffix=='function')?heroAffix(hero):partyAffix();let _boss=(S.stage==9||S.stage==14||S.stage==19),_elite=_boss||(S.kills%10==9);if(_elite)amount*=1+_ca.bossbane/100;if(S.enemyMax>0&&S.enemyHp/S.enemyMax<.3)amount*=1+_ca.exec/100;if(partyLeg('ring'))amount*=_boss?1.12:.94}if(inParty(0))amount*=1+(S.paths.void||0)*.05;let _bp=bossPhase();if(_bp==2&&!crit){amount*=.35;floaters.push({x:900,y:210,text:'🛡 CRYSTAL SHIELD',life:40,color:'#c4b5fd'})}if(_bp==3)amount*=1.15;if(crit)amount*=1.5;if(crit&&S.passives.critdmg)amount*=1.8;if(crit&&inParty(2)&&hasHeroPass(2))amount*=1.25;if(inParty(5)&&hasHeroPass(5)&&S.partyHp<S.partyMax*.5)amount*=1.3;if(inParty(5)&&(S.talents||{})[5]==0&&S.partyHp<S.partyMax*.5)amount*=1.10;if(S.passives.lifesteal)S.partyHp=Math.min(S.partyMax,S.partyHp+amount*.05);S.enemyHp-=amount;hurtT=6;if(!S.settings||S.settings.dmgNums)floaters.push({jx:(Math.random()-.5)*1.6,x:x+(Math.random()-.5)*170,y:y-35-Math.random()*90,text:(crit?'CRIT ':'')+Math.round(amount),life:55,color:crit?'#fde047':'#fff'});burst(x,y,crit?'#fde047':'#7dd3fc',crit?34:16);gainUltFromDamage(amount);if(crit&&hero==2&&typeof legEquipped=='function'&&legEquipped(2,'starfall_bow')&&S.enemyHp>0){let _ch=amount*.4;S.enemyHp-=_ch;floaters.push({x:960,y:240,text:'⛓ CHAIN '+Math.round(_ch),life:50,color:'#38bdf8'})}if(S.enemyHp<=0)kill();syncFast()}
 function kill(){hurtT=0;try{let _de=S.stage==19?'first_drift_boss':(S.stage==9||S.stage==14)?'entropy_boss':(ROSTER[S.stage]||['drift_gremlin'])[S.kills%(ROSTER[S.stage]||['drift_gremlin']).length];dying.push({sheet:_de+'_sheet.png',x:S.enemyX,t:0,h:( _de=='entropy_boss'||S.stage==19)?330:255})}catch(e){}S.kills++;if(S.stage==9||S.stage==14||S.stage==19||S.kills%10==0)animSt.forEach(a=>a.victory=55);if(typeof weeklyBossStage=='function'&&S.stage==weeklyBossStage()){if(S.weeklyKillWeek!=weekKey())log('Weekly boss slain this week — claim the reward in Portal!');S.weeklyKillWeek=weekKey()}trackComp();if(S.endless){S.endlessDepth=(S.endlessDepth||0)+1;let _d=S.endlessDepth;if(_d%10==0){S.chests++;log('♾ Endless depth '+_d+' — boss down, bonus chest!')}S.stage=((_d+1)%10==0)?14:15+(_d%4);S.enemyMax=Math.round(stages[S.stage][3]*tierHp(S.difficulty||0)*Math.pow(1.06,_d));S.endlessBest=Math.max(S.endlessBest||0,_d)}questDay().kills++;checkAch();S.combo=Math.min(9,S.combo+ (S.kills%3==0?1:0));S.xp+=Math.round((18+S.stage*6)*xpMult()*tierXp(S.difficulty||0)*restedMult()*(1+petBonus('xp'))*(1+((typeof partyAffix=='function')?partyAffix().wise:0)/100));ensureHeroes();heroes.forEach((h,i)=>{if(!inParty(i))return;S.heroXp[i]=(S.heroXp[i]||0)+Math.round((10+S.stage*3)*xpMult()*tierXp(S.difficulty||0)*restedMult()*(1+petBonus('xp'))*(1+((typeof partyAffix=='function')?partyAffix().wise:0)/100));let need=heroXpNeed(i);while(S.heroXp[i]>=need){S.heroXp[i]-=need;S.heroLv[i]=heroLv(i)+1;need=heroXpNeed(i);log('⭐ '+h.name+' Lv '+S.heroLv[i]+'! DPS now '+heroDps(i));toast('⭐ '+h.name+' Lv '+S.heroLv[i])}});while(S.xp>=S.xpNext){S.xp-=S.xpNext;S.level++;S.xpNext=Math.round(S.xpNext*1.55);S.mastery++;log('LEVEL UP '+S.level+'! +1 mastery point.');beep(990)}S.enemyX=1060;let coinDrop=Math.round((6+Math.random()*8)*Math.pow(1.14,S.stage)*((S.passives&&S.passives.greed)?1.5:1)*(S.affix=='greed'?1.1:1));coinDrop=Math.round(coinDrop*diffMult()*prestigeMult()*goldMult()*comboCoinMult()*restedMult()*(1+petBonus('coins'))*(1+((typeof partyAffix=='function')?partyAffix().lucky:0)/100));gainCoins(coinDrop);if(Math.random()<.12){S.shards++;log('Loot: +'+coinDrop+' coins, +1 comet shard.')}else log('Loot: +'+coinDrop+' coins.');floaters.push({x:880+Math.random()*160,y:220+Math.random()*70,text:'+'+coinDrop+' 🪙',life:60,color:'#fde047'});if(Math.random()<chestChance170()&&S.chests<20)S.chests++;if(S.autoChest&&S.chests>=5)openChest();S.dust+=18+S.stage*6;log('Enemy down. +'+(18+S.stage*6)+' Stardust.');burst(940,330,'#fbbf24',55);
 if(S.stage==9&&!S.entropyDown){S.entropyDown=1;S.maxStage=Math.max(S.maxStage,10);S.mapKills=0;S.chests+=3;S.shards+=10;S.dust+=500;log('☠ ENTROPY DEFEATED! +3 chests, +10 shards, +500 Stardust. Nightmare + Prestige unlocked.');$('victory').classList.add('open');beep(784)}else if(S.stage==14&&!S.throneDown){S.throneDown=1;S.chests+=5;S.shards+=20;S.dust+=1200;log('📺 THRONE OF STATIC SILENCED! +5 chests, +20 shards, +1200 Stardust. Act II complete — Endless + Weekly Boss unlocked in Portal.');toast('🏆 ACT II COMPLETE');beep(880)}else if(S.stage==19&&!S.driftDown){S.driftDown=1;S.chests+=8;S.shards+=35;S.dust+=2500;log('🌠 THE FIRST DRIFT ANCHORED! +8 chests, +35 shards, +2500 Stardust. Act III complete — the drift god falls.');toast('🏆 ACT III COMPLETE');beep(1046)}else if(S.stage==19){S.shards+=8;log('The First Drift reforms… +8 shards.')}else if(S.stage==14){S.shards+=4;log('Static reforms… +4 shards.')}else if(S.stage==9){S.shards+=2;log('Entropy reforms… +2 shards. Prestige in Portal to reset stronger.')}if(typeof partyAffix=='function'&&partyAffix().mend>0){let _mh=Math.round(S.partyMax*partyAffix().mend/100);if(_mh>0&&S.partyHp<S.partyMax){S.partyHp=Math.min(S.partyMax,S.partyHp+_mh);floaters.push({x:430,y:250,text:'✚ Mending +'+_mh,life:45,color:'#4ade80'})}}if(typeof partyLeg=='function'){if(partyLeg('eclipse_blade')){gainUlt(6);floaters.push({x:700,y:200,text:'🌑 +6 ult',life:45,color:'#e879f9'})}if(partyLeg('black_hole_core'))gainUlt(2)}try{let _bossKill=(S.stage==9||S.stage==14||S.stage==19);if(_bossKill)rollLootDrop('boss');else if(S.kills%10==0){if(Math.random()<.35)rollLootDrop('elite')}else if(Math.random()<Math.min(.12,.06+S.stage*.002))rollLootDrop('kill')}catch(e){} let _advanced=false;if(!S.endless&&S.stage==S.maxStage&&S.maxStage<19){S.mapKills=(S.mapKills||0)+1;if(S.mapKills>=25){S.mapKills=0;S.maxStage++;_advanced=true;log('🗺 Map '+(S.maxStage+1)+' unlocked (25 kills on Map '+S.maxStage+').');if(S.partyHp>S.partyMax*.5)setStage(S.maxStage);else log('HP low — farming current map instead of advancing.')}}if(!_advanced||S.stage!=S.maxStage)S.enemyHp=S.enemyMax;sync()}
@@ -1786,7 +1820,7 @@ function autoSkillWanted(i){
  let est=i>=24?(heroDps(3+Math.floor((i-24)/3))+S.equipPower*.4)*1.6:45+i*7+S.equipPower;
  if(!boss&&S.enemyHp<est*.35&&S.enemyX<=880)return false;
  return true}
-function autoTick(){if(IS_STRIP||!S.autoCombat||document.hidden)return;
+function autoTick(){if(IS_STRIP||S.paused||!S.autoCombat||document.hidden)return;
  let now=Date.now();if(now<_autoNext)return;
  /* ultimate first: full charge, boss phase 2 shield, or critical */
  let phase=bossPhase(),hpFrac=S.partyHp/S.partyMax;
@@ -2035,22 +2069,22 @@ function drawLevel(){ // built level: parallax stars, silhouettes, props, platfo
  // tile ground blocks
  let gg=ctx.createLinearGradient(0,GROUND_Y,0,656);gg.addColorStop(0,CAMPAIGN_MAPS[S.stage].ground);gg.addColorStop(.16,'#16224d');gg.addColorStop(1,'#070d24');ctx.fillStyle=gg;ctx.fillRect(0,GROUND_Y,1280,656-GROUND_Y);ctx.fillStyle='rgba(103,232,249,.8)';ctx.fillRect(0,GROUND_Y,1280,3);ctx.fillStyle='rgba(103,232,249,.14)';ctx.fillRect(0,GROUND_Y+3,1280,9);for(let i=-1;i<18;i++){let x=i*80-(S.scroll*1.6%80);ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(x,GROUND_Y+12,2,76);ctx.fillStyle='rgba(165,243,252,.16)';ctx.fillRect(x+12,GROUND_Y+30,26,4);ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(x+66,GROUND_Y+26,2.6,0,7);ctx.fill();if(i%4==0){ctx.fillStyle='rgba(251,191,36,.2)';ctx.save();ctx.translate(x+40,GROUND_Y+58);ctx.rotate(-.5);ctx.fillRect(-16,-3,32,6);ctx.restore()}}
 }
-const ORBIT_VERSION='0.17.0';async function openExternal(url){if(window.__TAURI__&&window.__TAURI__.core){await window.__TAURI__.core.invoke('open_external',{url})}else window.open(url,'_blank')}async function checkUpdate(){let el=document.getElementById('updateText');el.textContent='Checking GitHub releases\u2026';log('Checking for updates\u2026');try{let r=await fetch('https://api.github.com/repos/BimbitoPt/orbit/releases/latest');if(!r.ok)throw 0;let j=await r.json();let latest=String(j.tag_name||'').replace(/^v/i,'');let cmp=latest.split('.').map(Number),cur=ORBIT_VERSION.split('.').map(Number),newer=false;for(let i=0;i<3;i++){if((cmp[i]||0)>(cur[i]||0)){newer=true;break}if((cmp[i]||0)<(cur[i]||0))break}if(!newer){el.textContent='ORBIT v'+ORBIT_VERSION+' \u2014 up to date \u2713';log('Update check: up to date ('+j.tag_name+')');return}let asset=(j.assets||[]).find(a=>/setup\.exe$/i.test(a.name))||(j.assets||[]).find(a=>/\.exe$/i.test(a.name));let dl=asset?asset.browser_download_url:j.html_url;el.innerHTML='Latest: '+j.tag_name+' ';let btn=document.createElement('button');btn.textContent='Download update';btn.onclick=async()=>{btn.disabled=true;btn.textContent='Opening in your browser\u2026';try{await openExternal(dl);btn.textContent='Download started in browser \u2713';log('Update '+j.tag_name+' download opened in your default browser. Run the installer when it finishes.')}catch(e){btn.disabled=false;btn.textContent='Download update';log('Update download failed: '+e)}};el.appendChild(btn);log('Update check: '+j.tag_name+' available')}catch(e){el.textContent='No published release found yet. ';let b2=document.createElement('button');b2.textContent='Open releases';b2.onclick=async()=>{try{await openExternal('https://github.com/BimbitoPt/orbit/releases')}catch(err){log('Open releases failed: '+err)}};el.appendChild(b2);log('Update check: no published release yet.')}}
+const ORBIT_VERSION='0.18.0';async function openExternal(url){if(window.__TAURI__&&window.__TAURI__.core){await window.__TAURI__.core.invoke('open_external',{url})}else window.open(url,'_blank')}async function checkUpdate(){let el=document.getElementById('updateText');el.textContent='Checking GitHub releases\u2026';log('Checking for updates\u2026');try{let r=await fetch('https://api.github.com/repos/BimbitoPt/orbit/releases/latest');if(!r.ok)throw 0;let j=await r.json();let latest=String(j.tag_name||'').replace(/^v/i,'');let cmp=latest.split('.').map(Number),cur=ORBIT_VERSION.split('.').map(Number),newer=false;for(let i=0;i<3;i++){if((cmp[i]||0)>(cur[i]||0)){newer=true;break}if((cmp[i]||0)<(cur[i]||0))break}if(!newer){el.textContent='ORBIT v'+ORBIT_VERSION+' \u2014 up to date \u2713';log('Update check: up to date ('+j.tag_name+')');return}let asset=(j.assets||[]).find(a=>/setup\.exe$/i.test(a.name))||(j.assets||[]).find(a=>/\.exe$/i.test(a.name));let dl=asset?asset.browser_download_url:j.html_url;el.innerHTML='Latest: '+j.tag_name+' ';let btn=document.createElement('button');btn.textContent='Download update';btn.onclick=async()=>{btn.disabled=true;btn.textContent='Opening in your browser\u2026';try{await openExternal(dl);btn.textContent='Download started in browser \u2713';log('Update '+j.tag_name+' download opened in your default browser. Run the installer when it finishes.')}catch(e){btn.disabled=false;btn.textContent='Download update';log('Update download failed: '+e)}};el.appendChild(btn);log('Update check: '+j.tag_name+' available')}catch(e){el.textContent='No published release found yet. ';let b2=document.createElement('button');b2.textContent='Open releases';b2.onclick=async()=>{try{await openExternal('https://github.com/BimbitoPt/orbit/releases')}catch(err){log('Open releases failed: '+err)}};el.appendChild(b2);log('Update check: no published release yet.')}}
 function addProp(t){S.customProps.push({t:t,x:200+Math.random()*900,y:t=='platform'?280+Math.random()*130:0,w:160+Math.random()*120});log('Level builder: added '+t+'.')}
 const ROSTER=[['drift_gremlin'],['rock_mite','shield_drone'],['void_wisp','nebula_bat'],['bug_swarm','glitch_bot'],['flame_sprite','solar_serpent'],['gravity_slime','orbit_leech'],['crystal_golem','shard_archer'],['comet_imp','decision_wraith'],['shadow_clone','eclipse_cultist'],['scope_leviathan','merge_conflict','entropy_boss'],['crystal_golem','shard_archer'],['void_wisp','nebula_bat','glitch_bot'],['decision_wraith','eclipse_cultist'],['scope_leviathan','merge_conflict'],['entropy_boss','shadow_clone'],['void_wisp','nebula_bat'],['crystal_golem','gravity_slime'],['shadow_clone','eclipse_cultist'],['decision_wraith','scope_leviathan'],['shadow_clone']];
-function draw(){requestAnimationFrame(draw);if(document.hidden){_lastT=0;return}try{let _now=performance.now();DT=_lastT?Math.max(.1,Math.min(15,(_now-_lastT)/16.667)):1;_lastT=_now;frame+=DT;let bg=img('assets/backgrounds/'+stages[S.stage][1]+'.png');ctx.save();if(S.shake>0){ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);S.shake*=Math.pow(.88,DT)}
+function draw(){requestAnimationFrame(draw);if(document.hidden){_lastT=0;return}try{let _now=performance.now();DT=_lastT?Math.max(.1,Math.min(15,(_now-_lastT)/16.667)):1;_lastT=_now;if(S.paused)DT=0;frame+=DT;let bg=img('assets/backgrounds/'+stages[S.stage][1]+'.png');ctx.save();if(S.shake>0){ctx.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);S.shake*=Math.pow(.88,DT)}
 S.play+=DT/60;let walking=S.enemyX>880;if(walking){S.enemyX=Math.max(880,S.enemyX-2.6*DT);S.scroll+=2.6*DT}else{S.enemyX=880+Math.sin(frame/18)*7}ctx.fillStyle='#050816';ctx.fillRect(-24,-24,1328,704);if(bg.complete){let off=-(S.scroll*.35%1280);ctx.globalAlpha=.82;ctx.drawImage(bg,off,0,1280,656);ctx.drawImage(bg,off+1280,0,1280,656);ctx.globalAlpha=1}drawLevel();ctx.fillStyle=CAMPAIGN_MAPS[S.stage].tint;ctx.fillRect(0,0,1280,656);let grad=ctx.createLinearGradient(0,420,0,656);grad.addColorStop(0,'rgba(2,6,23,0)');grad.addColorStop(1,'rgba(2,6,23,.72)');ctx.fillStyle=grad;ctx.fillRect(0,0,1280,656);
 [...heroes.keys()].sort((a,b)=>S.formation.indexOf(b)-S.formation.indexOf(a)).forEach(i=>{let h=heroes[i];if(!inParty(i))return;h.x=[462,267,72][S.formation.indexOf(i)] /* Front=rightmost closest to enemy, Back=leftmost */;attackT[i]-=DT*hasteMult();let lunge=0,squash=1;
 let _ph=-attackT[i];if(attackT[i]<-55){attackT[i]+=55;_ph=0;window._shotN=window._shotN||{};window._shotN[i]=(window._shotN[i]||0)+1;let _boom=(i==4&&typeof legEquipped=='function'&&legEquipped(4,'comet_crossbow')&&window._shotN[i]%5==0);if(_boom)floaters.push({x:h.x+170,y:GROUND_Y-h.h*.8,text:'💥 EXPLOSIVE',life:50,color:'#fbbf24'});projectiles.push({x:h.x+150,y:GROUND_Y-h.h*.62,y0:GROUND_Y-h.h*.62,vx:13+i*2,color:h.color,hero:i,dmg:heroDps(i)/hasteMult()*(_boom?1.8:1)});burst(h.x+150,GROUND_Y-h.h*.62,h.color,10);for(let _a=0;_a<7;_a++){let _ang=-.9+_a*.24;particles.push({x:h.x+118+Math.cos(_ang)*44,y:GROUND_Y-h.h*.58+Math.sin(_ang)*52,vx:2.4,vy:Math.sin(_ang)*1.6,life:16,ml:16,r:2.6,color:h.color})}}
 let _pose=heroPose(i,_ph,S.enemyX>880,true);lunge=_pose.dx;squash=_pose.sy;
 let walk=_pose.lift;drawGroundShadow(h.x+lunge,h.h,walk);
 if(( _pose.state=='walk'||_pose.state=='run')&&animSt[i].lastCol!=_pose.col){animSt[i].lastCol=_pose.col;if(_pose.col%2==0)for(let _d=0;_d<3;_d++)particles.push({x:h.x+lunge+78+Math.random()*36,y:GROUND_Y-3,vx:-1.4-Math.random(),vy:-.5-Math.random()*.7,life:20,ml:20,r:2.4,color:'#94a3b8'})}
-let sheet=h.img.replace('.png','_sheet.png'),row=_pose.row,col=_pose.col;ctx.save();let _st=heroStars(i);if(_st){let _ax=h.x+lunge+95,_ay=GROUND_Y-h.h/2;let _g=ctx.createRadialGradient(_ax,_ay,10,_ax,_ay,120+_st*22);_g.addColorStop(0,'rgba(253,224,71,'+(0.16+_st*0.05)+')');_g.addColorStop(1,'rgba(253,224,71,0)');ctx.fillStyle=_g;ctx.beginPath();ctx.arc(_ax,_ay,120+_st*22,0,7);ctx.fill();ctx.strokeStyle='rgba(253,224,71,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(_ax,GROUND_Y-6,78+_st*10,16,0,0,7);ctx.stroke();for(let _k=0;_k<_st;_k++){let _a=frame/28+_k*6.28/_st;ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(_ax+Math.cos(_a)*(82+_st*8),_ay+Math.sin(_a)*72,4,0,7);ctx.fill()}ctx.shadowColor='#fde047';ctx.shadowBlur=18+_st*7+Math.sin(frame/6)*8}let _skinSheet=skinSheet(i);if(animSt[i].hurt>10)ctx.filter='brightness(1.55)';if(_skinSheet&&drawRigged(ctx,_skinSheet,row,col,h.x+lunge-4,GROUND_Y-h.h*1.04-walk,h.h*1.04,false,_pose)){}else if(!drawRigged(ctx,sheet,row,col,h.x+lunge,GROUND_Y-h.h-walk,h.h,false,_pose))drawSprite(img('assets/'+h.img),h.x+lunge,GROUND_Y-h.h-walk,h.h,squash);ctx.restore();if(S.skins&&S.skins[i]&&Math.random()<DT/6)particles.push({x:h.x+lunge+60+Math.random()*90,y:GROUND_Y-h.h+Math.random()*160,vx:(Math.random()-.5),vy:-1.2,life:30,r:3,color:h.color});drawRig(h.x+lunge,GROUND_Y-h.h-walk,h.h,frame/7+i)});if(S.pet){let _rx=inParty(2)?heroes[2].x:430,px=_rx+105+Math.cos(frame/38)*120,py=GROUND_Y-285+Math.sin(frame/38)*42;ctx.strokeStyle='rgba(103,232,249,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(_rx+105,GROUND_Y-285,120,42,0,0,7);ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(px,py,13,0,7);ctx.fill();ctx.fillStyle='#38bdf8';ctx.fillRect(px-34,py-6,20,12);ctx.fillRect(px+14,py-6,20,12);ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();if(Math.random()<DT/6)particles.push({x:px,y:py,vx:0,vy:.4,life:26,color:'#67e8f9',r:2})}
+let sheet=h.img.replace('.png','_sheet.png'),row=_pose.row,col=_pose.col;ctx.save();let _st=heroStars(i);if(_st){let _ax=h.x+lunge+95,_ay=GROUND_Y-h.h/2;let _g=ctx.createRadialGradient(_ax,_ay,10,_ax,_ay,120+_st*22);_g.addColorStop(0,'rgba(253,224,71,'+(0.16+_st*0.05)+')');_g.addColorStop(1,'rgba(253,224,71,0)');ctx.fillStyle=_g;ctx.beginPath();ctx.arc(_ax,_ay,120+_st*22,0,7);ctx.fill();ctx.strokeStyle='rgba(253,224,71,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(_ax,GROUND_Y-6,78+_st*10,16,0,0,7);ctx.stroke();for(let _k=0;_k<_st;_k++){let _a=frame/28+_k*6.28/_st;ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(_ax+Math.cos(_a)*(82+_st*8),_ay+Math.sin(_a)*72,4,0,7);ctx.fill()}ctx.shadowColor='#fde047';ctx.shadowBlur=18+_st*7+Math.sin(frame/6)*8}let _skinSheet=skinSheet(i);if(animSt[i].hurt>10&&!window._reduceFlash180)ctx.filter='brightness(1.55)';if(_skinSheet&&drawRigged(ctx,_skinSheet,row,col,h.x+lunge-4,GROUND_Y-h.h*1.04-walk,h.h*1.04,false,_pose)){}else if(!drawRigged(ctx,sheet,row,col,h.x+lunge,GROUND_Y-h.h-walk,h.h,false,_pose))drawSprite(img('assets/'+h.img),h.x+lunge,GROUND_Y-h.h-walk,h.h,squash);ctx.restore();if(S.skins&&S.skins[i]&&Math.random()<DT/6)particles.push({x:h.x+lunge+60+Math.random()*90,y:GROUND_Y-h.h+Math.random()*160,vx:(Math.random()-.5),vy:-1.2,life:30,r:3,color:h.color});drawRig(h.x+lunge,GROUND_Y-h.h-walk,h.h,frame/7+i)});if(S.pet){let _rx=inParty(2)?heroes[2].x:430,px=_rx+105+Math.cos(frame/38)*120,py=GROUND_Y-285+Math.sin(frame/38)*42;ctx.strokeStyle='rgba(103,232,249,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(_rx+105,GROUND_Y-285,120,42,0,0,7);ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(px,py,13,0,7);ctx.fill();ctx.fillStyle='#38bdf8';ctx.fillRect(px-34,py-6,20,12);ctx.fillRect(px+14,py-6,20,12);ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();if(Math.random()<DT/6)particles.push({x:px,y:py,vx:0,vy:.4,life:26,color:'#67e8f9',r:2})}
 
 drawShownPetMain();
 let enemy=S.stage==19?'first_drift_boss':(S.stage==9||S.stage==14)?'entropy_boss':(ROSTER[S.stage]||['drift_gremlin'])[S.kills%(ROSTER[S.stage]||['drift_gremlin']).length],eh=S.stage==19?362:S.stage==14?348:(enemy=='entropy_boss'?330:255),ex=S.enemyX,ey=GROUND_Y-eh-(enemy=='void_wisp'?26+Math.sin(frame/8)*8:0);drawGroundShadow(ex,eh);
 _regenT+=DT;if(_regenT>=180){_regenT=0;let _heal=(inParty(1)?55:25)+(S.passives.regen?30:0)+(inParty(1)&&hasHeroPass(1)?35:0)+(((S.talents||{})[1]==1&&inParty(1))?20:0);S.partyHp=Math.min(S.partyMax,S.partyHp+_heal);if(inParty(1)&&typeof legEquipped=='function'&&legEquipped(1,'sun_staff')){S.shield=(S.shield||0)+Math.round(_heal*.5);if(Math.random()<.3)floaters.push({x:430,y:215,text:'☀ AEGIS +'+Math.round(_heal*.5),life:45,color:'#fbbf24'})}if(inParty(1))S.shield=Math.min(200+(S.paths.heal||0)*80+(hasHeroPass(1)?100:0)+(((S.talents||{})[1]==0)?50:0),(S.shield||0)+40+(S.paths.heal||0)*25+(inParty(0)?15:0));syncFast()}enemyT-=DT;if(enemyT<-80){enemyT+=80;partyHit(enemyDmg());if(S.passives&&S.passives.thorns)damage(18+S.stage*4,960,300,false);if(!(heroUnlocked(0)&&S.taunt&&Date.now()<S.taunt)&&Math.random()<.35)S.combo=Math.max(1,S.combo-1);floaters.push({x:430,y:285,text:'-'+enemyDmg(),life:45,color:'#fb7185'});syncFast()}
-dying=dying.filter(d=>d.t<24);dying.forEach(d=>{d.t+=DT;let _k=Math.min(1,d.t/24);/* 0.13.4: derived enemy sheets have EMPTY death row col2/3 — clamp so corpse doesn't vanish mid-fall */let _dc=['bug_swarm_sheet.png','flame_sprite_sheet.png','glitch_bot_sheet.png','gravity_slime_sheet.png','nebula_bat_sheet.png','rock_mite_sheet.png','shard_archer_sheet.png','shield_drone_sheet.png','solar_serpent_sheet.png'].includes(d.sheet)?1:3;drawFrame(d.sheet,3,Math.min(_dc,1+Math.floor(d.t/8)),d.x+_k*26,GROUND_Y-d.h+_k*d.h*.34,d.h,true,5,1,{lean:-_k*.85,sx:1,sy:1-_k*.3,breath:0,sway:0,lag:0,t:frame/9,blink:false,eye:[.5,.3],strips:6})});let erow=hurtT>3?3:(enemyT<-58?2:(S.enemyX>880?1:0)),ecol=erow==3?0:Math.floor(frame/8)%4,ebob=S.enemyX>880?Math.abs(Math.sin(frame/6))*3:Math.sin(frame/10)*2;if(hurtT>0)hurtT-=DT;let _kb=hurtT>0?hurtT*1.6:0,_tele=enemyT<-58?-( -58-enemyT)*.55:(enemyT>-14?-(14+enemyT)*.85:0);ctx.save();let _tint=S.stage==14?'hue-rotate(65deg) saturate(1.35) ':S.stage==19?'drop-shadow(0 0 18px rgba(103,232,249,.65)) ':''; /* 0.14.0 Throne tint vs Entropy; First Drift glow */let _dark=['shadow_clone','eclipse_cultist','orbit_leech','comet_imp'].includes(enemy)?'brightness(1.15) contrast(1.05) drop-shadow(0 0 10px rgba(167,139,250,.55))':'';ctx.filter=_tint+_dark+(hurtT>2?' brightness(1.9)':'');let _estrike=enemyT<-58?-26*Math.min(1,(-58-enemyT)/22):(enemyT>-14?-26*(1-(14+enemyT)/14):0);if(!drawFrame(enemy+'_sheet.png',erow,ecol,ex+_kb+_tele+_estrike,ey-ebob,eh,true,3.1,hurtT>2?.94:1,{lean:(hurtT>0?-.10*(hurtT/6):0)+(enemyT<-58?.07:0)+Math.sin(frame/11)*.012,sx:hurtT>2?1.05:1,sy:hurtT>2?.94:1,breath:Math.sin(frame/10)*.008,sway:Math.sin(frame/9)*1.4,lag:2,t:frame/9,blink:false,eye:[.5,.3],strips:6}))drawSprite(img('assets/'+enemy+'.png'),ex,ey-ebob,eh,1,frame%90<5);ctx.restore();
+dying=dying.filter(d=>d.t<24);dying.forEach(d=>{d.t+=DT;let _k=Math.min(1,d.t/24);/* 0.13.4: derived enemy sheets have EMPTY death row col2/3 — clamp so corpse doesn't vanish mid-fall */let _dc=['bug_swarm_sheet.png','flame_sprite_sheet.png','glitch_bot_sheet.png','gravity_slime_sheet.png','nebula_bat_sheet.png','rock_mite_sheet.png','shard_archer_sheet.png','shield_drone_sheet.png','solar_serpent_sheet.png'].includes(d.sheet)?1:3;drawFrame(d.sheet,3,Math.min(_dc,1+Math.floor(d.t/8)),d.x+_k*26,GROUND_Y-d.h+_k*d.h*.34,d.h,true,5,1,{lean:-_k*.85,sx:1,sy:1-_k*.3,breath:0,sway:0,lag:0,t:frame/9,blink:false,eye:[.5,.3],strips:6})});let erow=hurtT>3?3:(enemyT<-58?2:(S.enemyX>880?1:0)),ecol=erow==3?0:Math.floor(frame/8)%4,ebob=S.enemyX>880?Math.abs(Math.sin(frame/6))*3:Math.sin(frame/10)*2;if(hurtT>0)hurtT-=DT;let _kb=hurtT>0?hurtT*1.6:0,_tele=enemyT<-58?-( -58-enemyT)*.55:(enemyT>-14?-(14+enemyT)*.85:0);ctx.save();let _tint=S.stage==14?'hue-rotate(65deg) saturate(1.35) ':S.stage==19?'drop-shadow(0 0 18px rgba(103,232,249,.65)) ':''; /* 0.14.0 Throne tint vs Entropy; First Drift glow */let _dark=['shadow_clone','eclipse_cultist','orbit_leech','comet_imp'].includes(enemy)?'brightness(1.15) contrast(1.05) drop-shadow(0 0 10px rgba(167,139,250,.55))':'';ctx.filter=_tint+_dark+((hurtT>2&&!window._reduceFlash180)?' brightness(1.9)':'');let _estrike=enemyT<-58?-26*Math.min(1,(-58-enemyT)/22):(enemyT>-14?-26*(1-(14+enemyT)/14):0);if(!drawFrame(enemy+'_sheet.png',erow,ecol,ex+_kb+_tele+_estrike,ey-ebob,eh,true,3.1,hurtT>2?.94:1,{lean:(hurtT>0?-.10*(hurtT/6):0)+(enemyT<-58?.07:0)+Math.sin(frame/11)*.012,sx:hurtT>2?1.05:1,sy:hurtT>2?.94:1,breath:Math.sin(frame/10)*.008,sway:Math.sin(frame/9)*1.4,lag:2,t:frame/9,blink:false,eye:[.5,.3],strips:6}))drawSprite(img('assets/'+enemy+'.png'),ex,ey-ebob,eh,1,frame%90<5);ctx.restore();
 let ew=frameW(enemy+'_sheet.png',eh),bw=(enemy=='entropy_boss'||S.stage==19)?200:124,bx=Math.max(10,Math.min(ex+ew/2-bw/2,1280-bw-10)),by=Math.max(30,ey-16);ctx.save();ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.85)';ctx.lineWidth=4;let en=S.stage==19?'🌠 THE FIRST DRIFT — the drift god':S.stage==14?'📺 THRONE OF STATIC':S.stage==9?'☠ ENTROPY':enemy.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());if(en){ctx.strokeText(en,bx+bw/2,by-6);ctx.fillText(en,bx+bw/2,by-6)}ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.72)';ctx.beginPath();ctx.roundRect(bx,by,bw,11,5);ctx.fill();let hpw=(bw-4)*Math.max(0,Math.min(1,S.enemyHp/S.enemyMax));if(hpw>2){let hg=ctx.createLinearGradient(bx,0,bx+bw,0);hg.addColorStop(0,'#f87171');hg.addColorStop(1,'#dc2626');ctx.fillStyle=hg;ctx.beginPath();ctx.roundRect(bx+2,by+2,hpw,7,3);ctx.fill()}ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(bx,by,bw,11,5);ctx.stroke();ctx.restore();
 projectiles=projectiles.filter(p=>!p.done);projectiles.forEach(p=>{p.x+=p.vx*DT;let _pr=Math.min(1,Math.max(0,(p.x-300)/650));p.y=(p.y0||p.y)+((GROUND_Y-150)-(p.y0||p.y))*_pr-Math.sin(_pr*Math.PI)*18;ctx.save();ctx.shadowColor=p.color;ctx.shadowBlur=12;for(let _s=0;_s<3;_s++){ctx.strokeStyle=p.color;ctx.globalAlpha=.25+_s*.3;ctx.lineWidth=2+_s*2;ctx.beginPath();ctx.moveTo(p.x-34+_s*11,p.y+8-_s*3);ctx.lineTo(p.x-_s*6,p.y);ctx.stroke()}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,6,0,7);ctx.fill();ctx.restore();if(p.x>S.enemyX+60){p.done=1;damage(p.dmg,S.enemyX+70,320,Math.random()<((typeof heroCrit=='function')?heroCrit(p.hero):critChance())/100,p.hero)}});
 particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx*DT;p.y+=p.vy*DT;p.vy+=.18*DT;p.life-=DT;ctx.globalAlpha=Math.max(0,p.life/(p.ml||42));ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.globalAlpha=1});
@@ -2087,12 +2121,17 @@ function popPanel(kind){_watching=true;watchDay().channel='';let url=$('streamUr
 function dockPos(){$('dockStrip').classList.toggle('top')}
 function initStripWindow(){try{let T=window.__TAURI__;if(!T||!T.window||!T.window.getCurrentWindow)return;let w=T.window.getCurrentWindow();let saved=null;try{saved=JSON.parse(localStorage.getItem('orbit-strip-pos')||'null')}catch(e){}if(saved&&isFinite(saved.x)&&isFinite(saved.y)&&T.window.PhysicalPosition)w.setPosition(new T.window.PhysicalPosition(saved.x,saved.y));if(w.onMoved)w.onMoved(function(ev){try{localStorage.setItem('orbit-strip-pos',JSON.stringify({x:ev.payload.x,y:ev.payload.y}))}catch(e){}})}catch(e){}}
 setInterval(()=>{let d=$('dockCanvas');if(!d||(document.body.dataset.tab!='watch'&&!document.body.classList.contains('stripMode')))return;
+ /* 0.18.0 perf throttle: Focus 15fps, hidden/document-hidden paused */
+ if(document.hidden)return;let _fps180=(typeof stripFps180=='function')?stripFps180():20;
+ if(_fps180<=0)return;let _now180=performance.now();
+ if(window._stripLast180&&_now180-window._stripLast180<1000/_fps180-2)return;
+ window._stripLast180=_now180;let _t0180=_now180;
  try{
  /* 0.14.0 strip-local animation clock: the strip never runs draw() (view-only mirror),
     so frame/attackT/enemyT/projectiles advance here or heroes freeze between snapshots
     -- and forever when main is minimized (rAF throttled, snapshots stop arriving).
     Visual only: no damage, combat, save or cloud writes from the strip. */
- if(IS_STRIP){let _n=performance.now(),_dt=window._stripT?Math.max(.1,Math.min(6,(_n-window._stripT)/16.667)):1;window._stripT=_n;DT=_dt;frame+=_dt;
+ if(IS_STRIP){let _n=performance.now(),_dt=S.paused?0:(window._stripT?Math.max(.1,Math.min(6,(_n-window._stripT)/16.667)):1);window._stripT=_n;DT=_dt;frame+=_dt;
   S.formation.forEach(i=>{if(!inParty(i))return;attackT[i]-=_dt*(typeof hasteMult=='function'?hasteMult():1);
    if(attackT[i]<-55){attackT[i]+=55;projectiles.push({x:[462,267,72][S.formation.indexOf(i)]+150,y:GROUND_Y-heroes[i].h*.62,y0:GROUND_Y-heroes[i].h*.62,vx:13+i*2,color:heroes[i].color,dmg:0})}});
   enemyT-=_dt;if(enemyT<-80)enemyT+=80;if(hurtT>0)hurtT-=_dt;
@@ -2111,7 +2150,7 @@ setInterval(()=>{let d=$('dockCanvas');if(!d||(document.body.dataset.tab!='watch
   let _ph=-attackT[i],_pose=heroPose(i,_ph,S.enemyX>880,IS_STRIP);
   let _hx=180+(2-S.formation.indexOf(i))*170+_pose.dx*.55;
   c.save();c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.ellipse(_hx+58,164,52*(1-Math.min(_pose.lift,20)/90),6,0,0,7);c.fill();c.restore();
-  if(animSt[i].hurt>10)c.filter='brightness(1.55)';
+  if(animSt[i].hurt>10&&!window._stripNoFlash180)c.filter='brightness(1.55)';
   drawRigged(c,(skinSheet(i)||h.img.replace('.png','_sheet.png')),_pose.row,_pose.col,_hx,27-_pose.lift*.55,135,false,_pose);c.filter='none'});
  drawShownPetStrip(c);
  // projectiles (same state as main canvas)
@@ -2123,11 +2162,12 @@ setInterval(()=>{let d=$('dockCanvas');if(!d||(document.body.dataset.tab!='watch
  let em=img('assets/rigs/'+en2+'_sheet.png');
  let _erow=hurtT>3?3:(enemyT<-58?2:(S.enemyX>880?1:0));
  let _etele=enemyT<-58?-(-58-enemyT)*.55:0,_estrike=enemyT<-58?-26*Math.min(1,(-58-enemyT)/22):(enemyT>-14?-26*(1-(14+enemyT)/14):0);
- if(em.complete){let _ew=frameW(en2+'_sheet.png',135);if(hurtT>2)c.filter='brightness(1.9)';
+ if(em.complete){let _ew=frameW(en2+'_sheet.png',135);if(hurtT>2&&!window._stripNoFlash180)c.filter='brightness(1.9)';
   drawRigged(c,en2+'_sheet.png',_erow,Math.floor(Date.now()/180)%4,1620-_ew+_etele+_estrike,27-bob,135,true,{state:_erow==1?'walk':_erow==2?'attack-strike':_erow==3?'hurt':'idle',cycle:Date.now()/520,t:Date.now()/900,lean:0,sx:1,sy:1,breath:Math.sin(Date.now()/700)*.008,sway:1,attackK:_erow==2?.8:0,hurtK:hurtT>0?.7:0,blink:false,eye:[.5,.3]});c.filter='none'}
  c.fillStyle='#000a';c.fillRect(1560+_etele+_estrike,14,120,7);c.fillStyle='#ef4444';
  c.fillRect(1561+_etele+_estrike,15,118*Math.max(0,S.enemyHp/S.enemyMax),5);
- $('dockInfo').textContent='Map '+(S.stage+1)+' · Kills '+S.kills+' · Coins '+S.coins+' · Chests '+S.chests}catch(e){if(!window._stripErrT||Date.now()-window._stripErrT>5000){window._stripErrT=Date.now();console.error('strip render error (interval kept alive)',e)}}},50);
+ $('dockInfo').textContent='Map '+(S.stage+1)+' · Kills '+S.kills+' · Coins '+S.coins+' · Chests '+S.chests}catch(e){if(!window._stripErrT||Date.now()-window._stripErrT>5000){window._stripErrT=Date.now();console.error('strip render error (interval kept alive)',e)}}
+ if(window._perf180){let _ms=performance.now()-_t0180;let _a=window._perf180.stripMs;_a.push(_ms);if(_a.length>90)_a.shift();window._perf180.stripFrames++}},16);
 if(['browser','watch'].includes(new URLSearchParams(location.search).get('tab'))){setTab('watch');$('streamFrame').src='https://kick.com/beatriz'}
 try{let sv=JSON.parse(localStorage.getItem('orbit-save'));if(sv&&sv.S&&typeof sv.S.coins=='number'){let _fresh={...S};S=Object.assign(_fresh,sv.S);migrateSave();let away=IS_STRIP?0:(Date.now()-(sv.t||Date.now()))/1000;window._returningSave=true;if(away>300)setTimeout(()=>grantOffline(away),600);if(window._diffDropped)setTimeout(()=>toast('Difficulty reset to Normal — Hard/Nightmare unlock as you clear maps'),900)}}catch(e){}
 if(new URLSearchParams(location.search).get('throne')=='1'){S.level=30;S.entropyDown=1;S.maxStage=14;setTimeout(()=>{setStage(14);S.enemyHp=S.enemyMax*.55;toggleWin('winPortal')},400)}
@@ -2313,7 +2353,7 @@ async function dbUnequipOld(id){if(!AC.session||!sbReady()||!AC.itemsReady)retur
 if(new URLSearchParams(location.search).get('itemsqa')){S.level=20;S.runes.slot2=1;S.runes.slot3=1;S.owned={3:1,4:1,5:1};S.formation=[0,1,2];S.selHero=2;S.heroLv={0:8,1:7,2:9,3:6,4:5,5:5};S.heroSlots={2:{weapon:'starfall_bow',armor:'nebula_cloak',ring:'ring',amulet:'crystal_gem'},0:{weapon:'void_sword',armor:'knight_helmet'},1:{weapon:'sun_staff',armor:'solar_robe'}};S.loot={starfall_bow:1,nebula_cloak:1,ring:2,crystal_gem:1,void_sword:1,knight_helmet:1,sun_staff:1,solar_robe:1,comet_bow:1};S.seen100=1;S.tutorial=99;recalcGear();S.partyHp=S.partyMax;setTimeout(()=>{document.getElementById('winHero').classList.add('open');heroTab(new URLSearchParams(location.search).get('tab')||'gear');sync()},350)}
 if(new URLSearchParams(location.search).get('dev')=='1'){let rb=$('rigBtn');if(rb)rb.style.display=''}else S.rig=false;
 let _hiddenAt=0;function saveOnExit(){try{let sv=JSON.parse(localStorage.getItem('orbit-save')||'null');if(sv&&sv.t&&sv.t!==_lastSaveT)return}catch(e){}saveGame(true)}document.addEventListener('visibilitychange',()=>{if(IS_STRIP)return;if(document.hidden){_hiddenAt=Date.now();saveOnExit()}else if(_hiddenAt){let away=(Date.now()-_hiddenAt)/1000;_hiddenAt=0;if(away>300)grantOffline(away)}});addEventListener('beforeunload',saveOnExit);
-setStage(0);log('ORBIT 0.17.0 loaded — retention + endgame: tiers, bench, dailies, dungeon, prestige tree, challenges, pets.');sync();if(!IS_STRIP)draw();
+setStage(0);log('ORBIT 0.18.0 loaded — strip companion: Ambient/Focus/Ghost/Hidden presets, toast tiers, tray + hotkeys. Right-click the strip.');sync();if(!IS_STRIP)draw();
 </script>
 <script>
 /* 0.11.0 — skill tree / rune nodes / cube slots / portal map. Loaded after main script; reassigns renderers. */
@@ -3141,10 +3181,499 @@ if(new URLSearchParams(location.search).get('runes')=='1'){S.coins=30000;S.runes
 </script>
 
 <script>
+/* ===== 0.18.0 STRIP COMPANION =====
+   Presets (Ambient/Focus/Ghost/Hidden), toast tiers + digest, perf throttle,
+   a11y, tray/hotkey sync, streamer mode. Strip stays a view-only mirror:
+   every strip control is an INTENT to main (stripAction); main owns save,
+   combat and native window state. Icon bar untouched. */
+const STRIP_PRESETS180={ambient:{label:'Ambient',opacity:100},focus:{label:'Focus',opacity:55},ghost:{label:'Ghost',opacity:70},hidden:{label:'Hidden',opacity:100}};
+const STRIP_SIZES180={S:150,M:190,L:240};
+const RAR_MARK180={Common:'○C',Uncommon:'△U',Rare:'◆R',Epic:'★E',Legendary:'✦L'};
+function stripCfg180(){S.settings=S.settings||{sound:0,dmgNums:1,opacity:100};
+ let c=S.settings.strip180=S.settings.strip180||{};
+ let d={preset:'ambient',size:'M',snap:'center',aot:'offFullscreen',fps:30,textScale:100,
+  reduceMotion:'auto',reduceFlash:0,muteUnfocused:1,streamer:0,streamerBackdrop:0,
+  closeBehavior:'ask',autostart:0,startStripOnly:0,toastSound:0,watchAudio:0,hintSeen:0};
+ for(let k in d)if(c[k]===undefined)c[k]=d[k];
+ if(!STRIP_PRESETS180[c.preset])c.preset='ambient';
+ return c}
+window._native180={hotkeyOk:null,clickThrough:false,visible:true,autostartOk:null,simulated:!window.__TAURI__};
+window._perf180={stripMs:[],syncFastMs:[],stripFrames:0,stripFpsMeasured:0,_fpsT:0,_fpsN:0};
+function reducedMotion180(){let c=stripCfg180();
+ if(c.reduceMotion=='on')return true;if(c.reduceMotion=='off')return false;
+ try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function stripFps180(){let c=stripCfg180();if(c.preset=='hidden')return 0;
+ if(c.preset=='focus')return 15;return [15,30,60].includes(c.fps)?c.fps:30}
+function snapX180(zone,workX,workW,winW){if(zone=='left')return workX;
+ if(zone=='right')return workX+Math.max(0,workW-winW);
+ return workX+Math.max(0,Math.round((workW-winW)/2))}
+function snapZone180(x,workX,workW,winW){let zones=['left','center','right'];
+ let best='center',bd=1e18;zones.forEach(z=>{let d=Math.abs(snapX180(z,workX,workW,winW)-x);
+  if(d<bd){bd=d;best=z}});return{zone:best,dist:bd}}
+function nativeInvoke180(cmd,args){try{let T=window.__TAURI__;
+ if(T&&T.core&&T.core.invoke)return T.core.invoke(cmd,args||{})}catch(e){}
+ return null}
+function stripOpacity180(){let v=(S.settings&&S.settings.opacity)||100;
+ return Math.max(30,Math.min(100,v))}
+function applyStripVisuals180(){let c=stripCfg180(),op=stripOpacity180();
+ let d=$('dockStrip');if(!d)return;
+ d.style.opacity='1';
+ d.style.background=c.streamer&&c.streamerBackdrop?'#05070f':
+  'rgba(5,7,15,'+(op/100)+')';
+ let cv2=$('dockCanvas');if(cv2)cv2.style.opacity=Math.max(.85,op/100);
+ let bar=d.querySelector('.dockBar');
+ if(bar)bar.style.fontSize=(12*(c.textScale||100)/100)+'px';
+ document.body.classList.toggle('preset-focus180',c.preset=='focus');
+ document.body.classList.toggle('preset-ghost180',c.preset=='ghost');
+ document.body.classList.toggle('rm180',reducedMotion180());
+ document.body.classList.toggle('streamer180',!!c.streamer);
+ window._reduceFlash180=!!c.reduceFlash||reducedMotion180();
+ window._stripNoFlash180=window._reduceFlash180||c.preset=='focus';
+ if(window._reduceFlash180)S.shake=0;
+ let tag=$('stripPresetTag180');
+ if(tag)tag.textContent=STRIP_PRESETS180[c.preset].label+(S.paused?' · ⏸ paused':'');
+ let px=$('stripPx180');
+ if(px)px.textContent=c.streamer?('strip '+innerWidth+'×'+innerHeight+'px'):'';
+ let hint=$('stripHint180');
+ if(hint)hint.style.display=c.hintSeen?'none':'flex';
+ if(!IS_STRIP){d.style.height=(STRIP_SIZES180[c.size]||190)+'px'}
+ let ot=$('stripOpacityText180');if(ot)ot.textContent=op+'% bg · heroes ≥85%';
+ let o=$('setOpacity');if(o){o.value=op;let t=$('setOpacityText');
+  if(t)t.textContent=op+'% (heroes ≥85%)'}}
+async function applyNative180(){let c=stripCfg180();
+ let p=nativeInvoke180('native_strip_apply',
+  {preset:c.preset,sizeH:STRIP_SIZES180[c.size]||190,aot:c.aot});
+ if(!p)return null;
+ try{let st=await p;if(st){window._native180.hotkeyOk=st.hotkey_ok;
+   window._native180.clickThrough=st.click_through;
+   window._native180.visible=st.visible}
+  return st}catch(e){throw e}}
+async function setStripPreset180(p,opts){opts=opts||{};let c=stripCfg180();
+ if(!STRIP_PRESETS180[p])return false;
+ if(IS_STRIP){c.preset=p;S.settings.opacity=STRIP_PRESETS180[p].opacity;
+  applyStripVisuals180();stripAction('preset',p);return true}
+ if(p=='ghost'&&(window._forceGhostRefuse180||window._native180.hotkeyOk===false)){
+  let m='Ghost refused: Ctrl+Alt+O hotkey unavailable — click-through needs a guaranteed exit. Tray menu can still hide/show the strip.';
+  toast(m);log('👻 '+m);chip180('notable','ghost-refused','👻 Ghost refused — hotkey unavailable','winSettings');
+  return false}
+ let prev=c.preset;c.preset=p;
+ if(!opts.keepOpacity)S.settings.opacity=STRIP_PRESETS180[p].opacity;
+ applyStripVisuals180();renderStripSettings180();
+ try{await applyNative180()}catch(e){c.preset=prev;
+   S.settings.opacity=STRIP_PRESETS180[prev].opacity;applyStripVisuals180();
+   renderStripSettings180();
+   let m='Ghost refused by native shell: '+(e&&e.message||e);
+   toast(m);log('👻 '+m);
+   chip180('notable','ghost-refused','👻 Ghost refused — no safe exit','winSettings');
+   saveGame(true);return false}
+ if(p=='ghost'){let m='Click-through ON — Ctrl+Alt+O to interact';
+   toast180(m,3000);chip180('interrupt','ghost-on','👻 '+m,null)}
+ else if(prev=='ghost'){toast180('Click-through OFF — strip interactive',2500)}
+ log('Strip preset: '+STRIP_PRESETS180[p].label+
+  (p=='focus'?' (55% opacity, 15fps, quiet chips)':
+   p=='ghost'?' (click-through, Ctrl+Alt+O or tray to exit)':
+   p=='hidden'?' (combat continues in main; tray restores)':''));
+ saveGame(true);if(typeof emitMirror=='function'){window._mirrorForce180=1;emitMirror()}
+ return true}
+function setStripCfg180(k,v){let c=stripCfg180();
+ if(IS_STRIP){c[k]=v;applyStripVisuals180();stripAction('cfg',k+'='+v);return}
+ c[k]=v;applyStripVisuals180();renderStripSettings180();
+ if(['size','aot'].includes(k))applyNative180().catch(()=>{});
+ if(k=='autostart'){let p=nativeInvoke180('native_autostart',{on:!!v});
+  if(p)p.then(ok=>{window._native180.autostartOk=ok;
+    log('Auto-start with Windows '+(ok?'ON':'OFF'));renderStripSettings180()})
+   .catch(e=>{c.autostart=0;renderStripSettings180();
+    toast('Auto-start failed: '+(e&&e.message||e))});
+  else{log('Auto-start: native app only (browser preview cannot register)');}}
+ if(k=='streamer'&&typeof renderAccount=='function')renderAccount();
+ if(k=='streamer'&&typeof renderWatch=='function')renderWatch();
+ saveGame(true);if(typeof emitMirror=='function'){window._mirrorForce180=1;emitMirror()}}
+function setPaused180(on,src){if(IS_STRIP){S.paused=!!on;applyStripVisuals180();
+   stripAction('pause',on?'1':'0');return}
+ S.paused=!!on;applyStripVisuals180();renderStripSettings180();
+ log(S.paused?'⏸ Combat paused — kills, ult charge and timers frozen. Resume from tray, strip menu or Settings.':
+  '▶ Combat resumed.');
+ toast(S.paused?'⏸ Combat paused':'▶ Combat resumed');
+ let p=nativeInvoke180('native_set_paused',{paused:!!on});if(p)p.catch(()=>{});
+ if(typeof emitMirror=='function'){window._mirrorForce180=1;emitMirror()}}
+function stripNativeAction180(action,arg){if(IS_STRIP&&!['reset','swap'].includes(action)){
+   stripAction('native',action+(arg?':'+arg:''));return}
+ let p=nativeInvoke180('native_strip_action',{action:action,arg:arg||null});
+ if(p){p.then(()=>log('Strip: '+action+(arg?' '+arg:'')))
+   .catch(e=>toast('Strip action failed: '+(e&&e.message||e)))}
+ else toast('Strip '+action+': native app only (browser preview)');
+ if(action=='snap'&&arg&&!IS_STRIP)setStripCfg180('snap',arg)}
+function toast180(m,ms){let t=$('toast');if(!t)return;t.textContent=m;
+ t.style.display='block';clearTimeout(t._h);
+ t._h=setTimeout(()=>t.style.display='none',ms||3500)}
+/* ---- toast tiers: silent feed / notable chip / interrupt chip ---- */
+let _chipQ180=[],_chipCur180=null,_chipSeq180=0;
+function feed180(text){if(IS_STRIP)return;S.feed180=S.feed180||[];
+ S.feed180.unshift({t:Date.now(),text:text});
+ S.feed180=S.feed180.slice(0,20);renderRecent180()}
+function renderRecent180(){let el=$('recentFeed180');if(!el)return;
+ let f=(S.feed180||[]).slice(0,5);
+ el.innerHTML=f.length?('<b>Recent</b> '+f.map(x=>x.text).join(' · ')):
+  '<b>Recent</b> <span class="muted">notable drops, level-ups and unlocks land here</span>'}
+function chip180(tier,key,text,panel){if(IS_STRIP)return;
+ feed180(text);
+ let c=stripCfg180();
+ if(c.preset=='focus'&&!(tier=='interrupt'&&key=='wipe'))return;
+ if(c.preset=='hidden'&&tier!='interrupt')return;
+ let now=Date.now();
+ let ex=(_chipCur180&&_chipCur180.key==key)?_chipCur180:
+  _chipQ180.find(x=>x.key==key);
+ if(ex&&now-ex.t<30000){ex.count++;ex.t=now;
+  ex.text=ex.count>1?(ex.count+'× '+ex.base):ex.base;
+  renderChip180();mirrorChips180();return}
+ let chip={seq:++_chipSeq180,tier:tier,key:key,base:text,text:text,
+  panel:panel||null,count:1,t:now,dur:tier=='interrupt'?6000:4000};
+ _chipQ180.push(chip);
+ _chipQ180.sort((a,b)=>(a.tier=='interrupt'?0:1)-(b.tier=='interrupt'?0:1));
+ while(_chipQ180.length>6)_chipQ180.splice(_chipQ180.findIndex(x=>x.tier!='interrupt'),1);
+ if(tier=='interrupt'&&c.toastSound)beep(523);
+ nextChip180();mirrorChips180()}
+function nextChip180(){if(_chipCur180||!_chipQ180.length){renderChip180();return}
+ _chipCur180=_chipQ180.shift();_chipCur180.until=Date.now()+_chipCur180.dur;
+ renderChip180()}
+function renderChip180(){let el=$('stripChip180');if(!el)return;
+ let chip=IS_STRIP?window._mirrorChip180:_chipCur180;
+ if(!chip){el.style.display='none';return}
+ el.style.display='block';
+ el.className='stripChip180 '+chip.tier+
+  (stripCfg180().streamer?' big':'');
+ el.textContent=chip.text+(chip.panel?' ›':'');
+ el.title=chip.panel?'Open in main window':''}
+function mirrorChips180(){if(IS_STRIP)return;
+ if(typeof emitMirror=='function'){window._mirrorForce180=1;emitMirror()}}
+setInterval(()=>{if(IS_STRIP)return;
+ if(_chipCur180&&Date.now()>_chipCur180.until){_chipCur180=null;
+  nextChip180();mirrorChips180()}},400);
+function chipClick180(){let chip=IS_STRIP?window._mirrorChip180:_chipCur180;
+ if(!chip||!chip.panel)return;
+ if(IS_STRIP){stripAction('openPanel',chip.panel);return}
+ openPanel180(chip.panel);_chipCur180=null;nextChip180();mirrorChips180()}
+function openPanel180(panel){let p=nativeInvoke180('native_strip_action',
+  {action:'showMain',arg:null});if(p)p.catch(()=>{});
+ if(panel=='watch'){setTab('watch');return}
+ setTab('game');let w=$(panel);
+ if(w&&!w.classList.contains('open'))toggleWin(panel)}
+/* ---- strip menu (right-click / edge handle), keyboard operable ---- */
+function stripMenuItems180(){let c=stripCfg180();
+ let item=(label,fn,check)=>({label:(check?'✓ ':'')+label,fn:fn});
+ return [
+  item('Ambient — full strip',()=>setStripPreset180('ambient'),c.preset=='ambient'),
+  item('Focus — dim + quiet',()=>setStripPreset180('focus'),c.preset=='focus'),
+  item('Ghost — click-through (Ctrl+Alt+O)',()=>setStripPreset180('ghost'),c.preset=='ghost'),
+  item('Hidden — tray restores',()=>setStripPreset180('hidden'),c.preset=='hidden'),
+  item(S.paused?'Resume combat':'Pause combat',()=>setPaused180(!S.paused,'menu'),S.paused),
+  item('Open main window',()=>IS_STRIP?stripAction('openPanel','winHero'):openPanel180('winHero')),
+  item('Open chest',()=>openChest()),
+  item('Snap left',()=>stripNativeAction180('snap','left'),c.snap=='left'),
+  item('Snap center',()=>stripNativeAction180('snap','center'),c.snap=='center'),
+  item('Snap right',()=>stripNativeAction180('snap','right'),c.snap=='right'),
+  item('Reset position (Ctrl+Alt+R)',()=>stripNativeAction180('reset')),
+  item('Swap monitor',()=>stripNativeAction180('swap')),
+  item('Size S / M / L — now '+c.size,()=>{
+    let order=['S','M','L'];let n=order[(order.indexOf(c.size)+1)%3];
+    setStripCfg180('size',n)}),
+  item('Always on top: '+c.aot,()=>{
+    let order=['on','off','offFullscreen'];
+    setStripCfg180('aot',order[(order.indexOf(c.aot)+1)%3])}),
+  item('Strip settings…',()=>IS_STRIP?stripAction('openPanel','winSettings'):openPanel180('winSettings'))]}
+function openStripMenu180(x,y){let m=$('stripMenu180');if(!m)return;
+ m.innerHTML='';stripMenuItems180().forEach(it=>{
+  let b=document.createElement('button');b.textContent=it.label;
+  b.onclick=()=>{closeStripMenu180();it.fn()};m.appendChild(b)});
+ let foot=document.createElement('div');foot.className='stripMenuFoot180';
+ foot.textContent='Ctrl+Alt+O click-through · Ctrl+Alt+R reset · tray = second exit';
+ m.appendChild(foot);
+ m.style.display='block';
+ let d=$('dockStrip'),r=d.getBoundingClientRect();
+ m.style.left=Math.max(4,Math.min((x||r.width-230)-r.left,r.width-236))+'px';
+ m.style.bottom='8px';m.style.top='auto';
+ let first=m.querySelector('button');if(first)first.focus()}
+function closeStripMenu180(){let m=$('stripMenu180');if(m)m.style.display='none'}
+/* ---- Settings card ---- */
+function cfgBtn180(label,active,fn){return '<button class="'+(active?'cfgOn180':'')+
+ '" onclick="'+fn+'">'+label+'</button>'}
+function renderStripSettings180(force){let el=$('stripSettings180');if(!el)return;
+ let _sig=JSON.stringify([stripCfg180(),S.paused,window._native180]);
+ if(!force&&el._sig180==_sig)return;el._sig180=_sig;
+ let c=stripCfg180(),op=stripOpacity180();
+ let perf=window._perf180;
+ let avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2):'—';
+ el.innerHTML='<b>Strip companion</b> <span class="muted">right-click the strip, or use the ⋯ handle. Ctrl+Alt+O = click-through, Ctrl+Alt+R = reset position. Tray menu is the second exit.</span>'+
+ '<div class="row" style="margin-top:6px;flex-wrap:wrap">'+
+  Object.keys(STRIP_PRESETS180).map(p=>cfgBtn180(STRIP_PRESETS180[p].label,
+   c.preset==p,"setStripPreset180('"+p+"')")).join('')+
+  cfgBtn180(S.paused?'▶ Resume combat':'⏸ Pause combat',S.paused,
+   'setPaused180(!S.paused)')+'</div>'+
+ '<div class="muted">Ambient 100% · Focus 55% + 15fps + quiet (wipe only) · Ghost 70% click-through · Hidden keeps farming, tray restores.</div>'+
+ '<div class="row" style="margin-top:6px"><span>Opacity</span>'+
+  '<input type="range" min="30" max="100" value="'+op+'" style="flex:1" oninput="setSetting(\'opacity\',+this.value)">'+
+  '<span class="muted" id="stripOpacityText180">'+op+'% bg · heroes ≥85%</span></div>'+
+ '<div class="row" style="flex-wrap:wrap"><span>Size</span>'+
+  ['S','M','L'].map(s=>cfgBtn180(s,c.size==s,"setStripCfg180('size','"+s+"')")).join('')+
+  '<span>Snap</span>'+['left','center','right'].map(s=>cfgBtn180(s,c.snap==s,
+   "stripNativeAction180('snap','"+s+"')")).join('')+
+  cfgBtn180('Reset position',false,"stripNativeAction180('reset')")+
+  cfgBtn180('Swap monitor',false,"stripNativeAction180('swap')")+'</div>'+
+ '<div class="row" style="flex-wrap:wrap"><span>Always on top</span>'+
+  [['on','On'],['off','Off'],['offFullscreen','Off over fullscreen']].map(a=>
+   cfgBtn180(a[1],c.aot==a[0],"setStripCfg180('aot','"+a[0]+"')")).join('')+'</div>'+
+ '<div class="muted">Exclusive-fullscreen games cover the strip either way; borderless keeps it on top.</div>'+
+ '<div class="row" style="flex-wrap:wrap"><span>Strip FPS</span>'+
+  [15,30,60].map(f=>cfgBtn180(f+'',c.fps==f,'setStripCfg180(\'fps\','+f+')')).join('')+
+  '<span>Text</span>'+[100,125,150].map(t=>cfgBtn180(t+'%',c.textScale==t,
+   'setStripCfg180(\'textScale\','+t+')')).join('')+
+  '<span class="muted">now '+stripFps180()+'fps · strip frame avg '+avg(perf.stripMs)+'ms · syncFast avg '+avg(perf.syncFastMs)+'ms</span></div>'+
+ '<div class="row" style="flex-wrap:wrap"><span>Reduced motion</span>'+
+  [['auto','Auto (OS)'],['on','On'],['off','Off']].map(a=>cfgBtn180(a[1],
+   c.reduceMotion==a[0],"setStripCfg180('reduceMotion','"+a[0]+"')")).join('')+
+  cfgBtn180('Reduce flashing '+(c.reduceFlash?'ON':'OFF'),c.reduceFlash,
+   'setStripCfg180(\'reduceFlash\',stripCfg180().reduceFlash?0:1)')+
+  cfgBtn180('Mute when unfocused '+(c.muteUnfocused?'ON':'OFF'),c.muteUnfocused,
+   'setStripCfg180(\'muteUnfocused\',stripCfg180().muteUnfocused?0:1)')+
+  cfgBtn180('Interrupt sound '+(c.toastSound?'ON':'OFF'),c.toastSound,
+   'setStripCfg180(\'toastSound\',stripCfg180().toastSound?0:1)')+'</div>'+
+ '<div class="row" style="flex-wrap:wrap">'+
+  cfgBtn180('Watch audio when hidden '+(c.watchAudio?'ON':'OFF'),c.watchAudio,
+   'setStripCfg180(\'watchAudio\',stripCfg180().watchAudio?0:1)')+
+  cfgBtn180('Streamer mode '+(c.streamer?'ON':'OFF'),c.streamer,
+   'setStripCfg180(\'streamer\',stripCfg180().streamer?0:1)')+
+  cfgBtn180('Solid strip backdrop '+(c.streamerBackdrop?'ON':'OFF'),c.streamerBackdrop,
+   'setStripCfg180(\'streamerBackdrop\',stripCfg180().streamerBackdrop?0:1)')+
+  cfgBtn180('Show strip hint',false,'setStripCfg180(\'hintSeen\',0)')+'</div>'+
+ '<div class="muted">Streamer mode hides account email + watch channel, enlarges chips, shows strip px size for OBS.</div>'+
+ '<div class="row" style="flex-wrap:wrap"><span>Close main window</span>'+
+  [['ask','Ask once'],['tray','Minimize to tray + strip'],['quit','Quit ORBIT']].map(a=>
+   cfgBtn180(a[1],c.closeBehavior==a[0],
+    "setStripCfg180('closeBehavior','"+a[0]+"')")).join('')+'</div>'+
+ '<div class="row" style="flex-wrap:wrap">'+
+  cfgBtn180('Auto-start with Windows '+(c.autostart?'ON':'OFF'),c.autostart,
+   'setStripCfg180(\'autostart\',stripCfg180().autostart?0:1)')+
+  cfgBtn180('Start in strip-only '+(c.startStripOnly?'ON':'OFF'),c.startStripOnly,
+   'setStripCfg180(\'startStripOnly\',stripCfg180().startStripOnly?0:1)')+'</div>'+
+ '<div class="muted" id="nativeStatus180">'+nativeStatus180()+'</div>'}
+function nativeStatus180(){let n=window._native180;
+ if(n.simulated)return 'Browser preview: presets/chips/settings are live; click-through, tray, hotkeys, auto-start and monitor snap need the native Windows app.';
+ return 'Native: hotkey Ctrl+Alt+O '+(n.hotkeyOk===null?'registering…':
+  n.hotkeyOk?'ready ✓':'FAILED — Ghost disabled')+
+  ' · click-through '+(n.clickThrough?'ON':'off')+
+  ' · strip '+(n.visible?'visible':'hidden')+
+  ' · auto-start '+(n.autostartOk===null?'unknown':n.autostartOk?'on':'off')}
+/* ---- close-main choice ---- */
+function closeChoice180(action,remember){let m=$('closeChoice180');
+ if(m)m.style.display='none';
+ if(remember)setStripCfg180('closeBehavior',action);
+ let p=nativeInvoke180('native_close_action',{action:action});
+ if(p)p.catch(()=>{});
+ if(action=='tray')log('Main minimized to tray — strip keeps farming. Tray → Open ORBIT to return.')}
+function onCloseRequested180(){let c=stripCfg180();
+ if(c.closeBehavior=='tray'||c.closeBehavior=='quit'){
+  closeChoice180(c.closeBehavior,false);return}
+ let m=$('closeChoice180');if(m){m.style.display='grid';
+  let b=m.querySelector('button');if(b)b.focus()}}
+/* ---- event wiring + wraps ---- */
+(function init180(){let c=stripCfg180();S.paused=false;
+ let d=$('dockStrip');
+ if(d&&!$('stripChip180')){
+  let chip=document.createElement('button');chip.id='stripChip180';
+  chip.style.display='none';chip.onclick=chipClick180;d.appendChild(chip);
+  let menu=document.createElement('div');menu.id='stripMenu180';
+  menu.setAttribute('role','menu');menu.style.display='none';d.appendChild(menu);
+  let hint=document.createElement('div');hint.id='stripHint180';
+  hint.innerHTML='<span>⠿ Drag me · <b>Right-click strip: Focus/Ghost</b> · Ctrl+Alt+O click-through · Ctrl+Alt+R reset</span>'+
+   '<button onclick="setStripCfg180(\'hintSeen\',1)">Got it</button>';
+  d.appendChild(hint);
+  let bar=d.querySelector('.dockBar');
+  if(bar){let tag=document.createElement('span');tag.id='stripPresetTag180';
+    tag.className='stripPresetTag180';bar.appendChild(tag);
+   let px=document.createElement('span');px.id='stripPx180';
+    px.className='muted';bar.appendChild(px);
+   let edge=document.createElement('button');edge.className='preset';
+    edge.id='stripEdge180';edge.textContent='⋯';edge.title='Strip controls (presets, pause, snap)';
+    edge.setAttribute('aria-label','Strip controls');
+    edge.onclick=e=>{e.stopPropagation();openStripMenu180(e.clientX,e.clientY)};
+    bar.appendChild(edge)}
+  d.addEventListener('contextmenu',e=>{e.preventDefault();
+   openStripMenu180(e.clientX,e.clientY)});
+  document.addEventListener('click',e=>{let m=$('stripMenu180');
+   if(m&&m.style.display!='none'&&!m.contains(e.target))closeStripMenu180()});
+  document.addEventListener('keydown',e=>{let m=$('stripMenu180');
+   if(!m||m.style.display=='none')return;
+   if(e.key=='Escape'){closeStripMenu180();return}
+   if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();
+    let btns=[...m.querySelectorAll('button')];
+    let i=btns.indexOf(document.activeElement);
+    let n=e.key=='ArrowDown'?(i+1)%btns.length:(i-1+btns.length)%btns.length;
+    btns[n].focus()}})}
+ if(!IS_STRIP){
+  let ws=$('winSettings');
+  if(ws&&!$('stripSettings180')){let card=document.createElement('div');
+   card.className='card';card.id='stripSettings180';
+   card.style.marginTop='8px';ws.appendChild(card)}
+  let logBox=$('log');
+  if(logBox&&!$('recentFeed180')){let f=document.createElement('div');
+   f.id='recentFeed180';f.className='muted';f.style.margin='4px 0';
+   logBox.parentElement.insertBefore(f,logBox)}
+  if(!$('closeChoice180')){let m=document.createElement('div');
+   m.id='closeChoice180';
+   m.innerHTML='<div class="wnCard" style="max-width:440px"><h1 style="font-size:24px">Close ORBIT?</h1>'+
+    '<p class="muted">Keep farming in the strip + tray, or quit completely?</p>'+
+    '<label class="muted"><input type="checkbox" id="closeRemember180"> Remember my choice</label>'+
+    '<div class="row" style="justify-content:flex-end;margin-top:12px">'+
+    '<button onclick="closeChoice180(\'tray\',document.getElementById(\'closeRemember180\').checked)">Minimize to tray + strip</button>'+
+    '<button onclick="closeChoice180(\'quit\',document.getElementById(\'closeRemember180\').checked)">Quit ORBIT</button></div></div>';
+   document.body.appendChild(m)}
+  renderStripSettings180();renderRecent180();
+  /* whats-new once for returning saves, never a wall on fresh */
+  setTimeout(()=>{if(!S.seen180){if(window._returningSave&&(S.kills||0)>0){
+     showWhatsNew()}else{S.seen180=1}}},700);
+  /* native state + start modes */
+  let p=nativeInvoke180('native_state',{});
+  if(p)p.then(st=>{if(st){window._native180.hotkeyOk=st.hotkey_ok;
+      window._native180.clickThrough=st.click_through;
+      window._native180.visible=st.visible}
+     renderStripSettings180();
+     if(c.preset=='ghost'&&window._native180.hotkeyOk===false){
+      c.preset='ambient';S.settings.opacity=100;
+      toast('Ghost was on but Ctrl+Alt+O failed to register — strip is interactive again.')}
+     applyNative180().catch(()=>{});
+     if(c.startStripOnly)stripNativeAction180('hideMain');
+    }).catch(()=>{});
+  let pa=nativeInvoke180('native_autostart',{on:null});
+  if(pa)pa.then(ok=>{window._native180.autostartOk=ok;
+    renderStripSettings180()}).catch(()=>{});
+  try{let T=window.__TAURI__;
+   if(T&&T.event&&T.event.listen)T.event.listen('orbit-native',e=>{
+    let m=e.payload||{};
+    if(m.cmd=='preset'&&m.preset&&m.preset!=stripCfg180().preset){
+     stripCfg180().preset=m.preset;
+     S.settings.opacity=STRIP_PRESETS180[m.preset].opacity;
+     window._native180.clickThrough=m.preset=='ghost';
+     if(m.preset=='ghost')toast180('Click-through ON — Ctrl+Alt+O to interact',3000);
+     applyStripVisuals180();renderStripSettings180();saveGame(true);
+     mirrorChips180()}
+    else if(m.cmd=='pause')setPaused180(!!m.paused,'tray');
+    else if(m.cmd=='closeRequested')onCloseRequested180();
+    else if(m.cmd=='showMain')openPanel180('winHero');
+    else if(m.cmd=='state'){window._native180.hotkeyOk=m.hotkey_ok;
+     window._native180.clickThrough=m.click_through;
+     window._native180.visible=m.visible;renderStripSettings180()}
+   })}catch(e){}
+  /* away digest snapshot + watch pause when hidden */
+  document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){try{localStorage.setItem('orbit-away180',
+     JSON.stringify({t:Date.now(),coins:S.coins,kills:S.kills,
+      rare:window._rare180||0,stage:S.stage,wipes:S.wipes||0}))}catch(e){}
+    let f=$('streamFrame');
+    if(f&&_watching&&f.src&&!f.src.endsWith('about:blank')&&
+     !stripCfg180().watchAudio){window._watchSrc180=f.src;f.src='about:blank';
+     log('👁 Watch paused while hidden (Settings → Strip: keep audio instead).')}}
+   else{let f=$('streamFrame');
+    if(f&&window._watchSrc180){f.src=window._watchSrc180;
+     window._watchSrc180=null}}});
+ }
+ applyStripVisuals180();
+ /* magnetic snap: drag the strip near the taskbar edge and it snaps
+    to bottom-left/center/right of the current monitor work area */
+ if(IS_STRIP){try{let T=window.__TAURI__;
+  if(T&&T.window&&T.window.getCurrentWindow){let w=T.window.getCurrentWindow();
+   let _snapT=null;
+   if(w.onMoved)w.onMoved(()=>{clearTimeout(_snapT);_snapT=setTimeout(async()=>{
+    try{if(!w.currentMonitor||!w.outerSize||!w.outerPosition)return;
+     let mon=await w.currentMonitor();if(!mon)return;
+     let wa=mon.workArea||{position:mon.position,size:mon.size};
+     let sz=await w.outerSize(),pos=await w.outerPosition();
+     let bottom=wa.position.y+wa.size.height;
+     if(Math.abs(pos.y+sz.height-bottom)<56){
+      let z=snapZone180(pos.x,wa.position.x,wa.size.width,sz.width);
+      if(z.dist<90){let x=snapX180(z.zone,wa.position.x,wa.size.width,sz.width);
+       let y=bottom-sz.height;
+       if(x!==pos.x||y!==pos.y){
+        await w.setPosition(new T.window.PhysicalPosition(x,y));
+        stripAction('cfg','snap='+z.zone)}}}
+    }catch(e){}},450)})}
+ }catch(e){}}
+ /* wraps */
+ let _toast=toast;let _lastToast={t:0,m:''};
+ toast=function(m){let now=Date.now();
+  if(m==_lastToast.m&&now-_lastToast.t<4000)return;
+  _lastToast={t:now,m:m};
+  if(IS_STRIP&&stripCfg180().preset=='focus'&&!/WIPED/.test(m))return;
+  _toast(m)};
+ let _log=log;
+ log=function(m){_log(m);if(IS_STRIP)return;
+  if(/LEVEL UP/.test(m))chip180('notable','levelup','⭐ '+m,'winHero');
+  else if(/Map \d+ unlocked/.test(m))chip180('notable','mapunlock','🗺 '+m,'winPortal');
+  else if(/Achievement unlocked/.test(m))chip180('notable','ach','🏆 '+m,'winPortal');
+  else if(/DEFEATED|SILENCED|ANCHORED/.test(m))chip180('interrupt','bosskill','☠ '+m,'winPortal');
+  else if(/Prestige unlocked/.test(m))chip180('notable','prestige','♻ Prestige ready — preview in Portal','winPortal')};
+ if(typeof grantInst=='function'){let _gi=grantInst;
+  grantInst=function(inst,source){_gi(inst,source);if(IS_STRIP)return;
+   if(['Rare','Epic','Legendary'].includes(inst.rar)){
+    window._rare180=(window._rare180||0)+1;
+    chip180('notable','loot:'+inst.rar,
+     (RAR_MARK180[inst.rar]||'')+' '+inst.rar+' '+baseName(inst.base),'winHero')}}}
+ if(typeof partyWipe=='function'){let _pw=partyWipe;
+  partyWipe=function(){let from=S.stage;_pw();if(IS_STRIP)return;
+   chip180('interrupt','wipe','💀 Wiped Map '+(from+1)+' → farming Map '+(Math.max(0,from-1)+1),null)}}
+ if(typeof bossBanner=='function'){let _bb=bossBanner;
+  bossBanner=function(k,t,sub){_bb(k,t,sub);if(IS_STRIP)return;
+   chip180('interrupt','boss:'+S.stage,'☠ Boss: '+t,null)}}
+ if(typeof grantOffline=='function'){let _go=grantOffline;
+  grantOffline=function(awaySec){let g=_go(awaySec);
+   if(g&&awaySec>600&&!IS_STRIP){
+    let rare=0;try{let a=JSON.parse(localStorage.getItem('orbit-away180')||'null');
+     if(a)rare=Math.max(0,(window._rare180||0)-(a.rare||0))}catch(e){}
+    chip180('notable','digest','🌙 While away: +'+fmt(g.coins)+' coins'+
+     (rare?', '+rare+' rare+':'')+' · farming Map '+(S.stage+1),'winPortal')}
+   return g}}
+ let _beep=beep;
+ beep=function(f){if(stripCfg180().muteUnfocused&&!document.hasFocus())return;
+  _beep(f)};
+ let _apply=applySettings;
+ applySettings=function(){_apply();applyStripVisuals180();
+  if(!IS_STRIP)renderStripSettings180()};
+ if(typeof renderAccount=='function'){let _ra=renderAccount;
+  renderAccount=function(){_ra();if(stripCfg180().streamer){
+   let st=$('accountStatus');
+   if(st&&/Signed in as/.test(st.textContent))
+    st.textContent='Signed in · identity hidden (streamer mode)'}}}
+ if(typeof renderWatch=='function'){let _rw=renderWatch;
+  renderWatch=function(){_rw();if(stripCfg180().streamer){
+   let ch=(S.watch&&S.watch.channel)||'';
+   ['watchStatus','watchToday'].forEach(id=>{let el=$(id);
+    if(el&&ch)el.textContent=el.textContent.split(ch).join('hidden channel')});
+   let u=$('streamUrl');if(u)u.style.filter='blur(5px)'}
+   else{let u=$('streamUrl');if(u)u.style.filter=''}}}
+ let _syncFast=syncFast;let _slotChip180={};
+ syncFast=function(){let t0=performance.now();_syncFast();
+  let ms=performance.now()-t0;let a=window._perf180.syncFastMs;
+  a.push(ms);if(a.length>60)a.shift();
+  if(IS_STRIP)return;
+  [[2,12000],[3,120000]].forEach(([n,cost])=>{
+   if(!S.runes['slot'+n]&&S.coins>=cost&&!_slotChip180[n]){
+    _slotChip180[n]=1;
+    chip180('notable','slot'+n,'🦸 Hero slot '+n+' affordable — '+fmt(cost)+' coins in Runes','winRunes')}});
+  if(S.entropyDown&&typeof prestigeGain=='function'){
+   let gain=0;try{gain=prestigeGain()}catch(e){}
+   if(gain>=1&&S._prestigeChip180!==(S.prestige||0)){
+    S._prestigeChip180=S.prestige||0;
+    chip180('notable','prestige-ready','♻ Prestige ready: +'+gain+' PP preview in Portal','winPortal')}}};
+ let _closeWN=closeWhatsNew;
+ closeWhatsNew=function(){S.seen180=1;_closeWN()};
+ addEventListener('resize',()=>applyStripVisuals180());
+})();
+</script>
+
+<script>
 /* 0.13.1 strip mirror: main simulates + writes save/cloud; strip is view-only. */
 let _mirrorT=0,_mirrorSeq=0,_lastActionT=0;
-function emitMirror(){if(IS_STRIP)return;let now=Date.now();if(now-_mirrorT<200)return;_mirrorT=now;
- let snap={seq:++_mirrorSeq,t:now,S:{formation:S.formation,stage:S.stage,kills:S.kills,coins:S.coins,dust:S.dust,shards:S.shards,chests:S.chests,level:S.level,partyHp:S.partyHp,partyMax:S.partyMax,shield:S.shield,ult:S.ult,ultCdUntil:S.ultCdUntil||0,enemyHp:S.enemyHp,enemyMax:S.enemyMax,enemyX:S.enemyX,combo:S.combo,pet:S.pet,petShown:S.petShown,pets:S.pets,title:S.title,restedUntil:S.restedUntil,difficulty:S.difficulty,autoCombat:S.autoCombat,skinChoice:S.skinChoice,skinOwned:S.skinOwned,skins:S.skins,runes:{slot2:S.runes.slot2,slot3:S.runes.slot3},owned:S.owned},attackT:typeof attackT!=='undefined'?attackT:[],hurtT:typeof hurtT!=='undefined'?hurtT:0,enemyT:typeof enemyT!=='undefined'?enemyT:0,projectiles:typeof projectiles!=='undefined'?projectiles.slice(0,24):[],floaters:(typeof floaters!=='undefined'?floaters.slice(-6).map(f=>({x:f.x,y:f.y,text:f.text,color:f.color,life:f.life})):[]),lootToast:window._lootToast||null,pity:S.pity||0};
+function emitMirror(){if(IS_STRIP)return;let now=Date.now();if(now-_mirrorT<200&&!window._mirrorForce180)return;window._mirrorForce180=0;_mirrorT=now;
+ let snap={seq:++_mirrorSeq,t:now,S:{formation:S.formation,stage:S.stage,kills:S.kills,coins:S.coins,dust:S.dust,shards:S.shards,chests:S.chests,level:S.level,partyHp:S.partyHp,partyMax:S.partyMax,shield:S.shield,ult:S.ult,ultCdUntil:S.ultCdUntil||0,enemyHp:S.enemyHp,enemyMax:S.enemyMax,enemyX:S.enemyX,combo:S.combo,pet:S.pet,petShown:S.petShown,pets:S.pets,title:S.title,restedUntil:S.restedUntil,difficulty:S.difficulty,autoCombat:S.autoCombat,skinChoice:S.skinChoice,skinOwned:S.skinOwned,skins:S.skins,runes:{slot2:S.runes.slot2,slot3:S.runes.slot3},owned:S.owned},attackT:typeof attackT!=='undefined'?attackT:[],hurtT:typeof hurtT!=='undefined'?hurtT:0,enemyT:typeof enemyT!=='undefined'?enemyT:0,projectiles:typeof projectiles!=='undefined'?projectiles.slice(0,24):[],floaters:(typeof floaters!=='undefined'?floaters.slice(-6).map(f=>({x:f.x,y:f.y,text:f.text,color:f.color,life:f.life})):[]),lootToast:window._lootToast||null,pity:S.pity||0,paused:!!S.paused,stripCfg:(S.settings&&S.settings.strip180)||null,stripOpacity:(S.settings&&S.settings.opacity)||100,chip:(typeof _chipCur180!='undefined'&&_chipCur180)?{seq:_chipCur180.seq,tier:_chipCur180.tier,text:_chipCur180.text,panel:_chipCur180.panel}:null};
  try{localStorage.setItem('orbit-mirror',JSON.stringify(snap))}catch(e){}
  try{let T=window.__TAURI__;if(T&&T.event&&T.event.emit)T.event.emit('orbit-mirror',snap)}catch(e){}}
 let _lastMirrorT=0,_mirrorSeeded=false;
@@ -3162,12 +3691,21 @@ function applyMirror(snap){if(!IS_STRIP||!snap||!snap.S)return;
   if(typeof enemyT!=='undefined')enemyT=snap.enemyT||0;
   if(snap.projectiles&&typeof projectiles!=='undefined'){projectiles.length=0;projectiles.push(...snap.projectiles)}}
  if(typeof hurtT!=='undefined')hurtT=Math.max(hurtT,snap.hurtT||0);if(snap.floaters&&typeof floaters!=='undefined'){snap.floaters.forEach(f=>{if(!floaters.some(g=>g.text==f.text&&Math.abs(g.x-f.x)<4))floaters.push({x:f.x,y:f.y,text:f.text,color:f.color,life:Math.min(f.life,40)})})}if(snap.lootToast&&snap.lootToast.seq!==(window._stripLootSeq||0)){window._stripLootSeq=snap.lootToast.seq;if(typeof toast=='function')toast(snap.lootToast.text)}
+ if(snap.stripCfg){S.settings=S.settings||{};S.settings.strip180=snap.stripCfg;S.settings.opacity=snap.stripOpacity||100;S.paused=!!snap.paused;window._mirrorChip180=snap.chip||null;if(typeof applyStripVisuals180=='function')applyStripVisuals180();if(typeof renderChip180=='function')renderChip180()}
  if(typeof renderAuto=='function')renderAuto();if(typeof renderUlt=='function')renderUlt();
  let di=document.getElementById('dockInfo');if(di&&typeof stages!=='undefined')di.textContent='Map '+(S.stage+1)+' '+stages[S.stage][0]+' · '+Math.round(S.coins)+' coins · '+S.chests+' chests'}
-function stripAction(a){let msg={a,t:Date.now()};try{localStorage.setItem('orbit-strip-action',JSON.stringify(msg))}catch(e){}
+function stripAction(a,arg){let msg={a,arg:arg||null,t:Date.now()};try{localStorage.setItem('orbit-strip-action',JSON.stringify(msg))}catch(e){}
  try{let T=window.__TAURI__;if(T&&T.event&&T.event.emit)T.event.emit('orbit-strip-action',msg)}catch(e){}}
 function handleStripAction(msg){if(IS_STRIP||!msg||!msg.t||msg.t<=_lastActionT)return;_lastActionT=msg.t;
- if(msg.a=='chest'&&typeof openChest=='function'){openChest();_mirrorT=0;emitMirror()}}
+ if(msg.a=='chest'&&typeof openChest=='function'){openChest();_mirrorT=0;emitMirror()}
+ else if(msg.a=='preset'&&typeof setStripPreset180=='function')setStripPreset180(msg.arg);
+ else if(msg.a=='openPanel'&&typeof openPanel180=='function')openPanel180(msg.arg);
+ else if(msg.a=='pause'&&typeof setPaused180=='function')setPaused180(msg.arg=='1','strip');
+ else if(msg.a=='cfg'&&typeof setStripCfg180=='function'){let i=String(msg.arg||'').indexOf('=');
+  if(i>0){let k=msg.arg.slice(0,i),v=msg.arg.slice(i+1);
+   setStripCfg180(k,/^\d+$/.test(v)?+v:v)}}
+ else if(msg.a=='native'&&typeof stripNativeAction180=='function'){
+  let parts=String(msg.arg||'').split(':');stripNativeAction180(parts[0],parts[1])}}
 if(IS_STRIP){
  window.addEventListener('storage',e=>{if(e.key=='orbit-mirror'&&e.newValue)try{applyMirror(JSON.parse(e.newValue))}catch(x){}});
  setInterval(()=>{try{let m=JSON.parse(localStorage.getItem('orbit-mirror')||'null');if(m)applyMirror(m)}catch(e){}},300);

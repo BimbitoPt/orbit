@@ -61,4 +61,10 @@ for (const needle of ['0.17.0','function tierHp','Torment','function benchHeroes
   if (!html.includes(needle)) throw new Error('0.17.0 missing '+needle);
 if (html.includes('[1,1.8,3.2]')) throw new Error('old 3-tier HP array back (Torment NaN)');
 if (html.includes("'Reach Map 5'")) throw new Error('free Reach Map 5 daily back');
+// 0.18.0 guards: strip companion — presets, chips, pause, a11y, streamer
+for (const needle of ['0.18.0','STRIP COMPANION','function setStripPreset180','function chip180','function setPaused180','stripCfg180','seen180','Ctrl+Alt+O','Click-through ON','function snapX180','RAR_MARK180','recentFeed180','closeChoice180','native_strip_apply','paused:!!S.paused','stripCfg:(S.settings'])
+  if (!html.includes(needle)) throw new Error('0.18.0 missing '+needle);
+if (!/if\(S\.paused\)DT=0/.test(html)) throw new Error('pause combat DT gate missing');
+if (!/preset=='focus'\)return 15/.test(html)) throw new Error('focus 15fps cap missing');
+if (html.includes("min=\"40\" max=\"100\" id=\"setOpacity\"")) throw new Error('opacity slider floor back to 40');
 console.log('frontend OK, assets:',assets.length);

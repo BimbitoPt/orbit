@@ -188,3 +188,12 @@ console.log('\ndailies: 3 chosen x10pts; activity chests 10/20/30 partial-pays; 
 console.log('dungeon: 5 waves/48h, rewards scale +40%/wave, completion +800d/+15sh/+2chests — dust/shard source, not coin fountain.');
 console.log('pets: gremlin/wisp 2,000 signature kills, golem 1,500; at ~400-700 kills/h focused farming ≈ 3-5h each; +10% coins/XP/chest always-on.');
 console.log('boss pity: +2% dmg/wipe cap +20% — a wall boss falls within ~5-10 attempts of learning, then pity clears.');
+
+// 0.18.0 strip companion: no economy/combat numbers changed. Perf budget
+// anchors measured headless (playtest-180): strip frame avg ~2.2ms at
+// 30fps Ambient, Focus capped 15fps, Hidden/document-hidden 0fps,
+// syncFast avg ~1.1ms (target <5ms). Preset opacity Ambient 100 /
+// Focus 55 / Ghost 70, heroes never below 85% opacity.
+console.log('\n=== 0.18.0 STRIP COMPANION ===');
+console.log('presets: Ambient 100%/30fps · Focus 55%/15fps quiet · Ghost 70% click-through · Hidden 0fps farming');
+console.log('perf (headless): strip frame ~2.2ms avg, syncFast ~1.1ms avg; economy unchanged from 0.17.');
