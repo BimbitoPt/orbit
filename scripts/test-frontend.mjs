@@ -126,4 +126,8 @@ for (const needle of ['0.20.0','SAVE_EPOCH=1','function freshState','function pi
 if (html.includes('referral credit goes')||html.includes('they get referral credit')||html.includes('Creators earn referral credit')||html.includes('partnered creators')) throw new Error('dishonest Watch copy back (referral credit / partnered creators)');
 if (!/cloudEpoch<localEpoch/.test(html)) throw new Error('cloud epoch gate missing');
 if (!/AC\.serverResetPending\)return; \/\* gated/.test(html)) throw new Error('itemsPull server-reset gate missing');
+// 0.20.1 guards: bosses once, not 25 kills
+for (const needle of ['0.20.1','seen201','function isBossStage','function bossDown','function bossNodeSmall','function portalNodeTitle','S.maxStage=Math.max(S.maxStage,15)','!isBossStage(S.stage)','if(S.throneDown&&S.maxStage<15)','defeat the Map '])
+  if (!html.includes(needle)) throw new Error('0.20.1 boss missing '+needle);
+if (html.includes("mission: 25 kills here ('+Math.min(25,S.mapKills||0)+'/25) unlocks Map") && !html.includes('portalNodeTitle')) throw new Error('boss /25 portal text back');
 console.log('frontend OK, assets:',assets.length);
