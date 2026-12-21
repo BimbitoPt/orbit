@@ -23,7 +23,8 @@ if (!(setIdx>-1 && upd[0].index>setIdx && upd[0].index<setIdx+6000)) throw new E
 for (const needle of ['IS_STRIP','orbit-mirror','orbit-strip-action','if(!IS_STRIP)draw()','function emitMirror','function applyMirror'])
   if (!html.includes(needle)) throw new Error('strip mirror missing '+needle);
 if (!/function saveGame\(force\)\{if\(IS_STRIP\)return;/.test(html)) throw new Error('orbit-save write not strip-guarded (saveGame)');
-if ((html.match(/localStorage\.setItem\('orbit-save'/g)||[]).length!==3) throw new Error('orbit-save writes must be saveGame + import + cloud-apply only');
+if ((html.match(/localStorage\.setItem\('orbit-save'/g)||[]).length!==2) throw new Error('orbit-save writes must be saveGame + writeSaveNow only (0.20.0)');
+if (!/function writeSaveNow\(t\)\{if\(IS_STRIP\)return;/.test(html)) throw new Error('writeSaveNow not strip-guarded');
 if (!/function scheduleCloudPush\(\)\{if\(IS_STRIP/.test(html)) throw new Error('cloud push not strip-guarded');
 for (const needle of ['_stripT','_lastMirrorT','_mirrorSeeded'])
   if (!html.includes(needle)) throw new Error('strip animation clock missing '+needle+' (strip will freeze)');
@@ -110,4 +111,10 @@ if (html.includes('setTransform(_cw/1920')) throw new Error('non-uniform strip s
 {const strip190=html.slice(html.indexOf('0.19.0 STRIP ANIMATIONS'),html.indexOf('WATCH POINTS'));if(strip190.includes('hurtT>3?3')||strip190.includes('shadowBlur=10')||strip190.includes('ctx.filter')||strip190.includes('c.filter'))throw new Error('strip corpse-flicker/shadowBlur/filter back')}
 if (false&&html.includes('hurtT>3?3')) throw new Error('enemy hurt corpse-flicker row3 back');
 if (false&&html.includes('_estrike')) throw new Error('enemy double-lunge branch back');
+// 0.20.0 guards: epoch reset exactly once, Beatriz test partner, honest Watch
+for (const needle of ['0.20.0','SAVE_EPOCH=1','function freshState','function pickKeep','function hasProgress','orbit-backup-epoch0','orbit-reset-notice','resetModal','manualResetModal','function doManualReset','function restorePreResetBackup','orbit-save-4','save_version:4','function serverReset','orbit_reset_progress','serverResetPending','epoch:S.epoch','testPartner:true',"id:'beatriz'",'TEST PARTNER','BEATRIZ','function matchPartnerUrl','function stopWatching','watch-panel-closed','Europe/Lisbon','LOCAL TEST','SERVER LEDGER','watchLedgerAdd','seen200','kick.com/beatriz'])
+  if (!html.includes(needle)) throw new Error('0.20.0 missing '+needle);
+if (html.includes('referral credit goes')||html.includes('they get referral credit')||html.includes('Creators earn referral credit')||html.includes('partnered creators')) throw new Error('dishonest Watch copy back (referral credit / partnered creators)');
+if (!/cloudEpoch<localEpoch/.test(html)) throw new Error('cloud epoch gate missing');
+if (!/AC\.serverResetPending\)return; \/\* gated/.test(html)) throw new Error('itemsPull server-reset gate missing');
 console.log('frontend OK, assets:',assets.length);

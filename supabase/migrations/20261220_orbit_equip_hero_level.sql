@@ -1,3 +1,4 @@
+-- SUPERSEDED — DO NOT PASTE. Paste supabase/migrations/20261221_orbit_reset_epoch.sql instead (ONE file, includes this). Kept as history.
 -- ORBIT 0.13.4 — gear equip gates on the WEARING HERO's level, not party level
 -- Guilherme / BimbitoPt/orbit · 2026-12-20
 --

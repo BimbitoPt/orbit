@@ -404,7 +404,7 @@ async fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, t
         existing.set_focus().map_err(|e| e.to_string())?;
         return Ok(());
     }
-    WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(parsed))
+    let panel = WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(parsed))
         .title(title)
         .inner_size(760.0, 860.0)
         .min_inner_size(420.0, 520.0)
@@ -414,6 +414,15 @@ async fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, t
         .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0")
         .build()
         .map_err(|e| e.to_string())?;
+    // 0.20.0: closing the Watch panel stops Watch Point earning in the
+    // frontend (it listens for `watch-panel-closed` and calls stopWatching).
+    let app_handle = app.clone();
+    let panel_label = label.clone();
+    panel.on_window_event(move |event| {
+        if matches!(event, WindowEvent::Destroyed) {
+            let _ = app_handle.emit("watch-panel-closed", panel_label.clone());
+        }
+    });
     Ok(())
 }
 

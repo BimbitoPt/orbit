@@ -1,3 +1,4 @@
+-- SUPERSEDED — DO NOT PASTE. Paste supabase/migrations/20261221_orbit_reset_epoch.sql instead (ONE file, includes this). Kept as history.
 -- ORBIT 0.16.0 — item instances: affixes + class/hero-level equip gate (ONE paste, fully current)
 -- Guilherme / BimbitoPt/orbit · 2026-12-21
 --
