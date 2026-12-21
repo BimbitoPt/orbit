@@ -1,0 +1,72 @@
+// ORBIT 0.14.0 balance sim — formula-exact vs dist/index.html combat basics.
+// Assumptions (stated): effective party DPS = sum(heroDps) * skillFactor
+// (auto skills/ult/crits/projectile period 55f). Enemy hits every 80f (1.333s).
+// Regen tick 180f (3s): solo 25, Priest party 55+35 + shield 40 (+heal skills late).
+// Boss phase2 crystal shield: non-crit dmg x0.35 while 40-70% HP (existing code)
+// -> boss TTK multiplied by ~1.35 unless crit-built. Phase3 boss dmg x1.5 (new).
+const HERO={knight:16,priest:12,ranger:24,sorcerer:30,hunter:27,slayer:34};
+
+// ---- OLD (0.13.5) ----
+const oldHP=s=>[90,150,230,340,500,720,1020,1400,1900,2600,3400,4400,5700,7400,9600,12400,16000,20700,26800,35000][s];
+const oldDmg=s=>12+s*5;
+const oldHeroDps=(base,lv,gearPow)=>base*(1+(lv-1)*.18)+gearPow*.35;
+
+// ---- NEW (0.14.0) tuning ----
+export const TUNE={
+  heroDpsPerLv:.07, gearPowMult:.45, // was .18 / .35                 // was .18
+  heroXpNeed:lv=>Math.round(40*Math.pow(lv,1.35)), // was 40*lv
+  enemyHP:s=>Math.round(90*Math.pow(1.32,s)*(s==9?3:s==14?2.8:s==19?2.4:1)),
+  enemyDmg:s=>Math.round(10*Math.pow(1.30,Math.min(s,9))*Math.pow(1.10,Math.max(0,s-9))*(s==9?2:s==14?1.8:s==19?1.5:1)),
+  coinBase:10, coinGrowth:1.14,     // avg drop = coinBase*coinGrowth^stage (was 15*1.22^s)
+  slot2:12000, slot3:120000,        // was 25000/150000 with much higher income
+};
+const newHeroDps=(base,lv,gearPow)=>base*(1+(lv-1)*TUNE.heroDpsPerLv)+gearPow*TUNE.gearPowMult;
+
+function fight({dps,hp,mitig,regen,stage,bossPhase=true}){
+  const ttk=TUNE.enemyHP(stage)/dps*(bossPhase&&(stage==9||stage==14||stage==19)?1.35:1);
+  const taken=TUNE.enemyDmg(stage)/1.333*mitig;
+  const net=taken-regen;
+  const survive=net<=0?Infinity:hp/net;
+  return {ttk:+ttk.toFixed(1),taken:+taken.toFixed(0),net:+net.toFixed(0),
+    survive:survive==Infinity?'inf':+survive.toFixed(0),
+    killsBeforeWipe:net<=0?'inf':Math.floor(hp/(net*ttk)),
+    verdict:ttk<survive?'CLEAR':'WIPE'};
+}
+const solo=(lv,gearPow,gearHp,def,skillF=1.2)=>({
+  dps:newHeroDps(HERO.ranger,lv,gearPow)*skillF,hp:1000+gearHp,
+  mitig:1-Math.min(.5,def/(def+200)),regen:25/3});
+const party=(lv,gearPowEach,gearHp,def,skillF=1.5)=>({
+  dps:(newHeroDps(HERO.knight,lv,gearPowEach)+newHeroDps(HERO.priest,lv,gearPowEach)+newHeroDps(HERO.ranger,lv,gearPowEach))*skillF,
+  hp:1000+gearHp,mitig:.75*.9*(1-Math.min(.5,def/(def+200))),regen:43+Math.max(0,lv-15)*1.2}); // priest heal/shield paths+skills scale
+
+console.log('=== OLD: solo Ranger Lv60 good gear (pow180) vs bosses — party could not die (HP floor 80) ===');
+for(const s of [9,14,19])console.log(`Map${s+1} HP${oldHP(s)} TTK${(oldHP(s)/(oldHeroDps(24,60,180)*1.35)).toFixed(1)}s dmg/hit${oldDmg(s)}`);
+console.log('old hero XP to Lv60 total:',Array.from({length:59},(_,i)=>40*(i+1)).reduce((a,b)=>a+b,0),
+  ' new:',Array.from({length:59},(_,i)=>TUNE.heroXpNeed(i+1)).reduce((a,b)=>a+b,0));
+
+console.log('\n=== NEW: fresh solo Ranger (starter bow pow18, levels from ~25 kills/map XP) ===');
+// cumulative hero XP: gain 10+3*stage per kill, 25 kills per map cleared
+let xp=0,lv=1;
+for(let s=0;s<8;s++){
+  const f=fight({...solo(lv,18,0,8,1.15),stage:s});
+  console.log(`Map${s+1} Lv${lv} HP${TUNE.enemyHP(s)} dmg${TUNE.enemyDmg(s)}`,f);
+  xp+=25*(10+3*s); while(xp>=TUNE.heroXpNeed(lv)){xp-=TUNE.heroXpNeed(lv);lv++;}
+}
+console.log('\n=== NEW: solo Ranger Lv60 + good gear (pow180,hp+400,def40) vs bosses ===');
+for(const s of [9,14,19])console.log(`Map${s+1}`,fight({...solo(60,180,400,40,1.35),stage:s}));
+console.log('\n=== NEW: geared 3-hero party (Knight/Priest/Ranger) at intended levels vs bosses ===');
+for(const [s,lv,gp,hp,def,sf] of [[9,20,90,600,60,1.45],[14,32,140,900,110,1.55],[19,48,220,1400,175,1.75]])
+  console.log(`Map${s+1} Lv${lv}`,fight({...party(lv,gp,hp,def,sf),stage:s}));
+console.log('\n=== NEW: same party undergeared/underlevelled (should wipe) ===');
+for(const [s,lv,gp,hp,def,sf] of [[9,12,40,250,30,1.35],[14,20,70,450,55,1.45],[19,30,110,700,90,1.55]])
+  console.log(`Map${s+1} Lv${lv}`,fight({...party(lv,gp,hp,def,sf),stage:s}));
+
+console.log('\n=== Coins/min (avg drop / TTK) + slot saving time ===');
+for(const [label,s,ttk] of [['Map1 fresh solo',0,2.6],['Map5 solo',4,7.6],['Map10 party trash~',8,4],['Map14 party',13,8.3],['Map18 party',17,10]]){
+  const perMin=TUNE.coinBase*Math.pow(TUNE.coinGrowth,s)*60/ttk;
+  console.log(label,Math.round(perMin),'coins/min');
+}
+console.log('slot2',TUNE.slot2,'~',Math.round(TUNE.slot2/175),'min at early avg 175/min');
+console.log('slot3',TUNE.slot3,'~',(TUNE.slot3/400/60).toFixed(1),'h at midgame 400/min');
+console.log('\nEnemy HP curve:',Array.from({length:20},(_,s)=>TUNE.enemyHP(s)).join(','));
+console.log('Enemy dmg curve:',Array.from({length:20},(_,s)=>TUNE.enemyDmg(s)).join(','));

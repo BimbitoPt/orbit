@@ -27,4 +27,9 @@ if (!/function scheduleCloudPush\(\)\{if\(IS_STRIP/.test(html)) throw new Error(
 for (const needle of ['_stripT','_lastMirrorT','_mirrorSeeded'])
   if (!html.includes(needle)) throw new Error('strip animation clock missing '+needle+' (strip will freeze)');
 if (!html.includes('skinOwned:S.skinOwned')) throw new Error('mirror snapshot missing skinOwned (strip skins dead)');
+// 0.14.0 guards: wipe, class gear, owned loot, distinct final boss
+for (const needle of ['function partyWipe','function enemyDmg','ITEM_CLASS','function grantLoot','function migrateLoot','first_drift_boss','assets-data-18.js','0.14.0'])
+  if (!html.includes(needle)) throw new Error('0.14.0 missing '+needle);
+if (html.includes('Math.max(80,S.partyHp-d)')) throw new Error('party HP floor back (cannot die)');
+if (/stage==19\?heroes\[S\.formation/.test(html)) throw new Error('final boss mirrors hero again');
 console.log('frontend OK, assets:',assets.length);
