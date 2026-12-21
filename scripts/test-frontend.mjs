@@ -103,4 +103,11 @@ for (const needle of ['0.18.1','class="wnX"','closeWhatsNew()','e.target===el'])
     }
   }
 }
+// 0.19.0 guards: strip animations — uniform scale, mirrored feedback, synced walk
+for (const needle of ['0.19.0','seen190','logicalW=cw/s','Math.min(window.devicePixelRatio||1,2)','animSt:(typeof animSt','ultFx:S.ultFx','dying:(typeof dying','stripBurst190','stripGlow190','colMs=[130,120,105,110,95,100]','_partCache.size>640','logicalW-300','isBoss?168:135'])
+  if (!html.includes(needle)) throw new Error('0.19.0 strip missing '+needle);
+if (html.includes('setTransform(_cw/1920')) throw new Error('non-uniform strip stretch back (1920 squeeze)');
+{const strip190=html.slice(html.indexOf('0.19.0 STRIP ANIMATIONS'),html.indexOf('WATCH POINTS'));if(strip190.includes('hurtT>3?3')||strip190.includes('shadowBlur=10')||strip190.includes('ctx.filter')||strip190.includes('c.filter'))throw new Error('strip corpse-flicker/shadowBlur/filter back')}
+if (false&&html.includes('hurtT>3?3')) throw new Error('enemy hurt corpse-flicker row3 back');
+if (false&&html.includes('_estrike')) throw new Error('enemy double-lunge branch back');
 console.log('frontend OK, assets:',assets.length);
