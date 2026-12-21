@@ -70,3 +70,12 @@ console.log('slot2',TUNE.slot2,'~',Math.round(TUNE.slot2/175),'min at early avg 
 console.log('slot3',TUNE.slot3,'~',(TUNE.slot3/400/60).toFixed(1),'h at midgame 400/min');
 console.log('\nEnemy HP curve:',Array.from({length:20},(_,s)=>TUNE.enemyHP(s)).join(','));
 console.log('Enemy dmg curve:',Array.from({length:20},(_,s)=>TUNE.enemyDmg(s)).join(','));
+
+console.log('\n=== ULT CHARGE 0.14.1 (was: amount/60, ult refunded itself) ===');
+// Before: charge rate = partyDPS/60 %/s; ult at 100% refunded (420+stage*90)*1.8*1.5/60 %
+// After: passive 1.4%/s trash (2.6 boss) + damage/enemyMax*5% (20% boss) capped 1%/s (2 boss),
+// ult damage grants nothing, hard 30s cooldown. Flat Gravity +4 / Comet Dash +3 excluded (comp-dependent).
+const ultAfter=(ttk,boss)=>{const rate=(boss?2.6:1.4)+Math.min(boss?2:1,(boss?20:5)/ttk);return `${rate.toFixed(2)}%/s -> full in ${Math.round(100/rate)}s`};
+for(const [label,stage,ttk,boss,dps] of [['Map5 solo trash',4,5.7,0,48],['Map10 party trash',8,2.36,0,351],
+  ['Map10 boss',9,12.6,1,351],['Map20 party trash',18,14.7,0,910],['Map20 boss',19,63,1,910]])
+  console.log(`${label}: before full ${Math.round(100/(dps/60))}s + ult refund ${Math.round((420+stage*90)*1.8*1.5/60)}% | after ${ultAfter(ttk,boss)}, refund 0%, cd 30s`);

@@ -32,4 +32,9 @@ for (const needle of ['function partyWipe','function enemyDmg','ITEM_CLASS','fun
   if (!html.includes(needle)) throw new Error('0.14.0 missing '+needle);
 if (html.includes('Math.max(80,S.partyHp-d)')) throw new Error('party HP floor back (cannot die)');
 if (/stage==19\?heroes\[S\.formation/.test(html)) throw new Error('final boss mirrors hero again');
+// 0.14.1 guards: ult cooldown, no self-refund, emergency threshold, strip cd mirror
+for (const needle of ['ULT_CD_MS=30000','function ultCdLeft','function gainUltFromDamage','_noUltGain','ultCdUntil:S.ultCdUntil','dockUltText','0.14.1'])
+  if (!html.includes(needle)) throw new Error('0.14.1 ult cd missing '+needle);
+if (html.includes('S.ult+amount/60')) throw new Error('ult self-refund charge back (amount/60)');
+if (/S\.ult>=50&&\(phase==2/.test(html)) throw new Error('auto ult emergency threshold back to 50%');
 console.log('frontend OK, assets:',assets.length);
