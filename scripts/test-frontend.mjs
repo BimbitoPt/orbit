@@ -10,8 +10,17 @@ for (const js of scripts) new Function(js.replace(/setStage\(0\);[\s\S]*$/,''));
 if (/onclick="[^"]*\\'/.test(html.slice(0,html.indexOf('<script')))) throw new Error('escaped quote in onclick attribute (dead button)');
 const assets = [];
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);e.isDirectory()?walk(p):assets.push(p)}}
-walk(path.join(root,'dist/assets'));
-if (assets.length < 70) throw new Error('too few assets: '+assets.length);
+// dist/assets only exists in the local tree; a fresh repo checkout (CI)
+// ships the art embedded in dist/assets-data-*.js instead.
+const assetsDir = path.join(root,'dist/assets');
+if (fs.existsSync(assetsDir)) {
+  walk(assetsDir);
+  if (assets.length < 70) throw new Error('too few assets: '+assets.length);
+} else {
+  const dataFiles = fs.readdirSync(path.join(root,'dist')).filter(f=>/^assets-data-\d+\.js$/.test(f));
+  if (dataFiles.length < 10) throw new Error('too few embedded asset files: '+dataFiles.length);
+  assets.push(...dataFiles);
+}
 
 const upd=[...html.matchAll(/id="updateText"/g)];
 if (upd.length!==1) throw new Error('updateText must exist exactly once, found '+upd.length);
