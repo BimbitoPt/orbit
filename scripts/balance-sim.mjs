@@ -79,3 +79,28 @@ const ultAfter=(ttk,boss)=>{const rate=(boss?2.6:1.4)+Math.min(boss?2:1,(boss?20
 for(const [label,stage,ttk,boss,dps] of [['Map5 solo trash',4,5.7,0,48],['Map10 party trash',8,2.36,0,351],
   ['Map10 boss',9,12.6,1,351],['Map20 party trash',18,14.7,0,910],['Map20 boss',19,63,1,910]])
   console.log(`${label}: before full ${Math.round(100/(dps/60))}s + ult refund ${Math.round((420+stage*90)*1.8*1.5/60)}% | after ${ultAfter(ttk,boss)}, refund 0%, cd 30s`);
+
+console.log('\n=== 0.15.0 TRUST PASS ===');
+// Offline: rate (280+stage*90)/h * goldMult * prestigeMult, effH diminishes >12h, stops 7d.
+// Old: away*.5*(2+stage) capped 8h -> Map1 overnight 28,800 (bought slot2 free).
+const offline=(hours,stage,gold=1,prestige=0)=>{
+  const h=Math.min(hours,168);
+  const effH=h<=12?h:12+(Math.min(h,48)-12)*.25+Math.max(0,h-48)*.05;
+  const coins=Math.min(25000,Math.round((280+stage*90)*gold*(1+Math.min(.5,prestige*.1))*effH));
+  return {coins,dust:Math.round(coins*.6),chests:Math.min(2,Math.floor(effH/4)),xp:Math.round(effH*(120+stage*40))};
+};
+for(const [label,h,st] of [['fresh Map1 8h',8,0],['fresh Map3 8h',8,2],['Map6 8h',8,5],['Map10 8h',8,9],['fresh Map1 24h',24,0],['fresh Map1 48h',48,0],['fresh Map1 7d',168,0],['fresh Map1 30d (capped)',720,0],['Map20 8h',8,19]])
+  console.log(label,offline(h,st),'old:',Math.round(Math.min(h,8)*3600*.5*(2+st)));
+console.log('anchor: fresh overnight 2,240-3,680 coins << slot2 12,000 OK; 7d fresh 7,560 still < slot2');
+// Combo coins: +2%/step x1..x9. Combo rises +1 per 3 kills, -1 on 35% of enemy hits
+// (taunt blocks decay) -> sustained solo ~x3-5, party with Knight ~x6-9.
+for(const c of [1,3,5,7,9])console.log(`combo x${c}: +${(c-1)*2}% coins`);
+// Formation: Back +3% crit (crit x1.5) = +1.5% expected DPS for back hero only (~+0.5% party).
+// Front taunt: hurt-anim bias 60/25/15, Knight-front taunt dmg taken x0.45 vs x0.55 (was flat .55).
+console.log('back crit +3% -> +1.5% back-hero DPS; front taunt taken x0.45 (Bulwark x0.40) vs x0.55');
+// Prestige: +10% capped +50% (was +25% uncapped). Existing count grandfathered.
+for(const p of [0,1,2,5,10])console.log(`prestige ${p}: +${Math.min(50,p*10)}% dmg/coins (old +${p*25}%)`);
+// Crit: floor 25% on skills removed; displayed = effective (base10 + build*2 + temper/5 + Deadeye3).
+console.log('crit fresh: displayed 10% = basic 10% = skill 10% (was displayed 10, basic 10, skill floored 25)');
+// Slot pacing online unchanged: combo adds ~+4-10% coins sustained, inside noise of 175/min early avg.
+console.log('slot2 online: ~69min at 175/min, ~63-66min with sustained combo x3-5 — pacing anchor kept');

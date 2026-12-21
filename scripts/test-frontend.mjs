@@ -22,7 +22,8 @@ if (!(setIdx>-1 && upd[0].index>setIdx && upd[0].index<setIdx+6000)) throw new E
 // strip mirror guards: strip must never write orbit-save / cloud / combat
 for (const needle of ['IS_STRIP','orbit-mirror','orbit-strip-action','if(!IS_STRIP)draw()','function emitMirror','function applyMirror'])
   if (!html.includes(needle)) throw new Error('strip mirror missing '+needle);
-if (!/if\(!IS_STRIP\)\{try\{localStorage\.setItem\('orbit-save'/.test(html)) throw new Error('orbit-save write not strip-guarded');
+if (!/function saveGame\(force\)\{if\(IS_STRIP\)return;/.test(html)) throw new Error('orbit-save write not strip-guarded (saveGame)');
+if ((html.match(/localStorage\.setItem\('orbit-save'/g)||[]).length!==3) throw new Error('orbit-save writes must be saveGame + import + cloud-apply only');
 if (!/function scheduleCloudPush\(\)\{if\(IS_STRIP/.test(html)) throw new Error('cloud push not strip-guarded');
 for (const needle of ['_stripT','_lastMirrorT','_mirrorSeeded'])
   if (!html.includes(needle)) throw new Error('strip animation clock missing '+needle+' (strip will freeze)');
@@ -37,4 +38,16 @@ for (const needle of ['ULT_CD_MS=30000','function ultCdLeft','function gainUltFr
   if (!html.includes(needle)) throw new Error('0.14.1 ult cd missing '+needle);
 if (html.includes('S.ult+amount/60')) throw new Error('ult self-refund charge back (amount/60)');
 if (/S\.ult>=50&&\(phase==2/.test(html)) throw new Error('auto ult emergency threshold back to 50%');
+
+// 0.15.0 guards: trust pass — no economy leaks, cube copies, real stats, perf split
+for (const needle of ['0.15.0','function offlineGains','function grantOffline','welcomeBack','function prestigeMult','function critChance','function comboCoinMult','function coinsPerMin','function syncFast','function saveGame','function salvageDuplicates','function coachStep','function renderGoalCard','function diffUnlocked','function watchEarning','pet:S.pet','seen150'])
+  if (!html.includes(needle)) throw new Error('0.15.0 missing '+needle);
+if (html.includes('S.maxStage=Math.max(S.maxStage,st)')) throw new Error('weekly boss maxStage skip back');
+if (html.includes('(S.consumed||[]).includes')) throw new Error('cube consumed type-ban back');
+if (html.includes('away*.5*(2+S.stage)')) throw new Error('offline overpay formula back');
+if (html.includes('(S.prestige||0)*.25')) throw new Error('prestige +25% uncapped back');
+if (html.includes('Math.max(.25,(S.crit')) throw new Error('crit floor display lie back');
+if (html.includes('autochest')) throw new Error('dead auto-chest SOON node back');
+if (!/function goWeeklyBoss\(\)\{let st=weeklyBossStage\(\);if\(st>S\.maxStage\)/.test(html)) throw new Error('weekly boss unlock gate missing');
+if (!/function damage\([^)]*\)\{amount\*=prestigeMult\(\)/.test(html)) throw new Error('damage prestigeMult missing');
 console.log('frontend OK, assets:',assets.length);
