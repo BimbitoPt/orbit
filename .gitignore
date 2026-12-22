@@ -1,0 +1,4 @@
+# generated at build by scripts/materialise-icons.mjs (0.25.0 assets-as-files)
+dist/assets/
+src-tauri/icons/icon.png
+src-tauri/icons/icon.ico

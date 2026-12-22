@@ -39,7 +39,7 @@ for (const needle of ['_stripT','_lastMirrorT','_mirrorSeeded'])
   if (!html.includes(needle)) throw new Error('strip animation clock missing '+needle+' (strip will freeze)');
 if (!html.includes('skinOwned:S.skinOwned')) throw new Error('mirror snapshot missing skinOwned (strip skins dead)');
 // 0.14.0 guards: wipe, class gear, owned loot, distinct final boss
-for (const needle of ['function partyWipe','function enemyDmg','ITEM_CLASS','function grantLoot','function migrateLoot','first_drift_boss','assets-data-18.js','0.14.0'])
+for (const needle of ['function partyWipe','function enemyDmg','ITEM_CLASS','function grantLoot','function migrateLoot','first_drift_boss','0.14.0'])
   if (!html.includes(needle)) throw new Error('0.14.0 missing '+needle);
 if (html.includes('Math.max(80,S.partyHp-d)')) throw new Error('party HP floor back (cannot die)');
 if (/stage==19\?heroes\[S\.formation/.test(html)) throw new Error('final boss mirrors hero again');
@@ -151,3 +151,12 @@ for (const needle of ['0.24.0','seen240','PRESTIGE_LADDER','function prestigeGat
   if (!html.includes(needle)) throw new Error('0.24.0 ascension missing '+needle);
 if (html.includes('1+Math.min(.5,(S.prestige||0)*.10)')) throw new Error('old prestige +10% cap back');
 console.log('frontend OK, assets:',assets.length);
+
+// 0.25.0 guards: CPU/RAM footprint — assets as files, watch panel closes
+if (/<script src="assets-data-\d+\.js"><\/script>/.test(html)) throw new Error('0.25.0 base64 asset chunks loaded again (22.7MB/window)');
+for (const needle of ['0.25.0','seen250','closeWatchPanel250','close_browser_panel','lowPower250','_memText250','_partBytes250','_imgOrder250'])
+  if (!html.includes(needle)) throw new Error('0.25.0 missing '+needle);
+const mat = fs.readFileSync(path.join(root,'scripts/materialise-icons.mjs'),'utf8');
+if (!mat.includes('materialise-assets')) throw new Error('0.25.0 materialise-assets missing (dist/assets never generated)');
+const lib = fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
+if (!lib.includes('fn close_browser_panel')) throw new Error('0.25.0 Rust close_browser_panel missing');

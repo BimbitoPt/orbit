@@ -110,3 +110,43 @@ prewarm shipped instead; revisit only with a measured startup/memory problem.
 - PixiJS ParticleContainer (batching evidence):
   https://pixijs.com/8.x/guides/components/particle-container
 - Canvas sprite benchmarks (debuff): https://github.com/debuff/benchmarks
+
+## 0.25.0 CPU/RAM footprint (Guilherme: "problem is CPU and RAM usage")
+
+Root causes measured headless (seeded rich save, software raster):
+- **22.7MB base64 assets parsed in BOTH windows**, 7.3MB of it dead
+  duplicate entries (227 entries, 168 unique keys, last-wins). JS heap
+  ~47MB/window before a single image decoded.
+- **Watch panel never stopped**: leaving Watch tab / Stop earning / hiding
+  to tray stopped WP earning but the native Kick webview kept streaming
+  (video decode + chat + network). Only its X closed it.
+- Decoded bitmaps never evicted (`imgs{}` forever; all art = ~178MB RGBA),
+  part cache count-capped 640 (~18MB main / ~10MB strip bitmaps), strip
+  decoded 92 main-DOM icons it never displays.
+
+Fixes shipped 0.25.0:
+- **Assets as files**: materialise script writes final deduped art to
+  `dist/assets/*.webp` at build (gitignored, generated); index loads no
+  base64 chunks; `assetSrc`/`img` map `.png`→`.webp`, load on demand.
+- **Watch panel lifecycle**: Rust `close_browser_panel`; frontend closes it
+  on tab switch / Stop earning / window hidden (unless watch-audio ON),
+  blanks fallback iframe.
+- `imgs` LRU cap 18 decoded, part-cache byte cap 12MB main / 6MB strip
+  (strip parts baked at 160px), strip skips main-DOM icon decode,
+  save writes debounced 1s→3s.
+- Settings → Performance: memory readout (JS heap + caches, labelled
+  per-window) + one-tap Low-power preset (particles low, strip Focus
+  15fps, Watch closed).
+
+Before → after (same harness/seed): JS heap main 47.3→3.2MB boot,
+strip 47.2→3.8MB; part bitmaps main 18→12MB, strip 10.2→4MB; strip task
+74→51ms/s; save writes ~0.9→0.3/s. Main combat task ms/s unchanged
+(software-raster bound headless; native GPU raster differs).
+Playtest-250 11/11.
+
+Native check (Guilherme, Task Manager → Details): update to 0.25.0,
+note `orbit.exe` + `msedgewebview2.exe` (several, grouped under ORBIT in
+Processes tab) memory/CPU: main+strip idle, combat, Watch open, then
+leave Watch tab — panel process should disappear. Screenshot the group
+expanded if RAM still looks high; Settings → Performance memory line
+shows JS heap per window (excludes decoded images + Watch webview).

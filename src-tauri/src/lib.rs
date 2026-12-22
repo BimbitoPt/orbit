@@ -426,6 +426,17 @@ async fn open_browser_panel(app: tauri::AppHandle, label: String, url: String, t
     Ok(())
 }
 
+/// 0.25.0: close a browser panel (Watch stream) so its webview process,
+/// video decode and network actually stop. The Destroyed handler installed
+/// in open_browser_panel notifies the frontend (watch-panel-closed).
+#[tauri::command]
+fn close_browser_panel(app: tauri::AppHandle, label: String) -> Result<(), String> {
+    if let Some(panel) = app.get_webview_window(&label) {
+        panel.close().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 /// Open an ORBIT release URL in the system default browser.
 /// Restricted to this repo's GitHub releases (see git history).
 #[tauri::command]
@@ -635,6 +646,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             orbit_state,
             open_browser_panel,
+            close_browser_panel,
             open_external,
             native_state,
             native_strip_apply,
