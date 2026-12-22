@@ -4,7 +4,7 @@
 // if src-tauri/icons/icon.ico is missing ("required for generating a
 // Windows Resource file"). Wired as prebuild/predev in package.json so it
 // runs even when Cargo reuses a cached build script.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -69,4 +69,14 @@ for (const name of ["icon.png", "icon.ico"]) {
     console.error("materialise-assets: suspiciously few assets");
     process.exit(1);
   }
+}
+
+// In CI the chunks are source only: prune them after materialising so the
+// installer does not ship 22.7MB of base64 alongside the .webp files.
+if (process.env.CI) {
+  const distDir = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
+  for (const f of readdirSync(distDir).filter((f) => /^assets-data-\d+\.js$/.test(f))) {
+    unlinkSync(join(distDir, f));
+  }
+  console.log("materialise-assets: pruned asset chunks from bundle (CI)");
 }

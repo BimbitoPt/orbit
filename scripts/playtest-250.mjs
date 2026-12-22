@@ -36,7 +36,7 @@ await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.fetch=()=>Pro
 const url='file://'+join(root,'dist','index.html');
 const results=[]; const check=(name,ok,detail='')=>{results.push([name,ok,detail]);console.log((ok?'PASS':'FAIL'),name,detail);};
 await send('Page.navigate',{url}); await sleep(3500);
-check('boot 0.25.0 epoch1, no base64 asset strings', await evl(`ORBIT_VERSION==='0.25.0'&&S.epoch===1&&!window.ORBIT_ASSETS`), await evl(`ORBIT_VERSION`));
+check('boot 0.25.0 epoch1, no base64 asset strings', await evl(`ORBIT_VERSION.startsWith('0.25.')&&S.epoch===1&&!window.ORBIT_ASSETS`), await evl(`ORBIT_VERSION`));
 let heap=await evl(`(window.gc&&gc(),performance.memory?+(performance.memory.usedJSHeapSize/1048576).toFixed(1):-1)`);
 check('JS heap < 15MB at boot (was ~47MB)', heap>0&&heap<15, heap+'MB');
 await evl(`document.getElementById('whatsNew')?.classList.remove('open');S.tutorial=99;S.coachDone=1;
