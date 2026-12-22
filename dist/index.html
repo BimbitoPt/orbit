@@ -580,7 +580,7 @@ body.streamer180 #refText{filter:blur(4px)}
 .cubeTray .nm{display:block;font-size:9px;line-height:1.1;color:#e2e8f0}
 </style>
 
-<header><div class="logo"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:38px;width:38px;vertical-align:-9px;margin-right:8px;image-rendering:pixelated">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v0.24.0</small></div>
+<header><div class="logo"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:38px;width:38px;vertical-align:-9px;margin-right:8px;image-rendering:pixelated">ORB<span>I</span>T <small style="font-size:12px;letter-spacing:.1em;color:#a5b4fc">v0.26.0</small></div>
 <div class="pill">
 <span class="cur"><img class="curIcon" data-asset="assets/items/gold_ingot.png" alt="Coins"><b id="coins">120</b><small>Coins</small></span>
 <span class="cur"><img class="curIcon" data-asset="assets/items/stardust_pouch.png" alt="Stardust"><b id="dust">240</b><small>Stardust</small></span>
@@ -662,7 +662,7 @@ body.streamer180 #refText{filter:blur(4px)}
 <div class="row" style="margin-top:6px"><button onclick="resolveConflict(true)">Use cloud save</button><button onclick="resolveConflict(false)">Keep this device</button></div>
 </div>
 </div>
-<div class="card" style="margin-top:8px"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:64px;width:64px;image-rendering:pixelated;vertical-align:middle;margin-right:10px"><b>Game</b><div class="row" style="margin-top:6px"><button onclick="checkUpdate()">Check for updates</button><button id="rigBtn" style="display:none" onclick="S.rig=!S.rig;log('Skeletal rig overlay '+(S.rig?'on':'off'))">Rig overlay</button></div><div id="updateText" class="muted" style="margin-top:6px">ORBIT v0.24.0</div></div><div class="card"><b>Strip opacity</b><div class="row"><input type="range" min="30" max="100" id="setOpacity" oninput="setSetting('opacity',+this.value)"><span class="muted" id="setOpacityText"></span></div></div>
+<div class="card" style="margin-top:8px"><img data-asset="assets/orbit-logo.png" alt="ORBIT logo" style="height:64px;width:64px;image-rendering:pixelated;vertical-align:middle;margin-right:10px"><b>Game</b><div class="row" style="margin-top:6px"><button onclick="checkUpdate()">Check for updates</button><button id="rigBtn" style="display:none" onclick="S.rig=!S.rig;log('Skeletal rig overlay '+(S.rig?'on':'off'))">Rig overlay</button></div><div id="updateText" class="muted" style="margin-top:6px">ORBIT v0.26.0</div></div><div class="card"><b>Strip opacity</b><div class="row"><input type="range" min="30" max="100" id="setOpacity" oninput="setSetting('opacity',+this.value)"><span class="muted" id="setOpacityText"></span></div></div>
 <div class="card" style="margin-top:8px"><b>Damage numbers</b><div class="row"><button id="setDmgBtn" onclick="setSetting('dmgNums',!(S.settings&&S.settings.dmgNums))"></button></div></div>
 <div class="card" style="margin-top:8px"><b>Sound</b><div class="muted">UI blips for level-ups, chests and boss banners.</div><div class="row"><button id="setSoundBtn" onclick="setSetting('sound',!(S.settings&&S.settings.sound))"></button></div></div>
 <div class="card" style="margin-top:8px"><b>Save export / import</b><textarea id="saveBox" rows="3" style="width:100%;background:#020617;color:#eef2ff;border:1px solid #38bdf855;border-radius:9px;margin-top:6px" placeholder="Export creates a save code here. Paste a code and Import to restore."></textarea><div class="row" style="margin-top:6px"><button onclick="exportSave()">Export save</button><button onclick="importSave()">Import save</button><button onclick="resetSave()">Reset save…</button></div><div class="muted">Export includes your game save + Watch Points. Import accepts orbit-save-3 and orbit-save-4 codes and replaces current + cloud progress (current save is archived first).</div><div class="row" style="margin-top:6px"><button id="restoreBackupBtn" onclick="restorePreResetBackup()" style="display:none">💾 Restore pre-reset backup</button><span class="muted" id="backupInfo"></span></div></div><div class="card" style="margin-top:8px"><b>Tutorial</b><div class="row"><button onclick="S.tutorial=0;S.coach={};S.coachDone=0;renderTutorial();log('Coach marks restarted');sync()">Restart tutorial</button><button onclick="showWhatsNew()">What's New 0.24.0</button></div></div><div class="muted" style="margin-top:8px">Settings save with your game.</div></div><main class="glass" id="gamePanel"><div class="row between"><h2>Game strip</h2><div class="row"><button onclick="openChest()">Open chest</button><button onclick="S.autoChest=!S.autoChest;this.textContent=S.autoChest?'Auto-open ON':'Auto-open chests';log('Auto-open chests '+(S.autoChest?'on (Rune)':'off'))">Auto-open chests</button><label style="font-size:12px">Strip opacity <input type="range" min="30" max="100" value="100" oninput="document.getElementById('dockStrip').style.opacity=this.value/100"></label><button onclick="toggleAuto()" id="autoBtn" title="Auto-combat: party casts skills alone">🤖 AUTO ON</button><button onclick="ultimate()" id="ultBtn">Ultimate 0%</button></div></div>
@@ -4948,20 +4948,20 @@ if(IS_STRIP){
  if(typeof closeWhatsNew=='function'){const _cwn=closeWhatsNew;
   closeWhatsNew=function(){S.seen250=1;S.seen260=1;_cwn()}}
  setTimeout(function(){
-  if(IS_STRIP||window._resetBoot||window._resetModalOpen){S.seen250=1;return}
-  if(!S.seen250&&(S.kills||0)>0){
+  if(IS_STRIP||window._resetBoot||window._resetModalOpen){S.seen250=1;S.seen260=1;return}
+  if(!S.seen260&&(S.kills||0)>0){
    let wn=document.getElementById('whatsNew');
-   if(wn){wn.setAttribute('aria-label','ORBIT 0.25.0 release notes');
+   if(wn){wn.setAttribute('aria-label','ORBIT 0.26.0 release notes');
     let h1=wn.querySelector('h1');if(h1)h1.textContent='0.26.0 — Art consistency';
-    let kick=wn.querySelector('.muted');if(kick)kick.textContent='ORBIT · CPU / RAM FOOTPRINT';
+    let kick=wn.querySelector('.muted');if(kick)kick.textContent='ORBIT · ART CONSISTENCY';
     let grid=wn.querySelector('.wnGrid');
     if(grid)grid.innerHTML=
-     '<div class="wnItem"><b>🪶 Assets as files</b><div class="muted">22.7MB of base64 art no longer loads into both windows (7.3MB was dead duplicates). Art loads on demand from files; decoded images evict when unused.</div></div>'
-     +'<div class="wnItem"><b>👁 Watch panel closes</b><div class="muted">Leaving the Watch tab, Stop earning, or hiding ORBIT now actually closes the Kick stream window and frees its CPU/RAM (unless Watch-audio-when-hidden is ON).</div></div>'
-     +'<div class="wnItem"><b>🍃 Low-power preset</b><div class="muted">Settings → Performance: one tap = particles low + strip Focus 15fps + Watch closed. Memory readout shows JS heap + caches.</div></div>'
-     +'<div class="wnItem"><b>💾 Fewer writes</b><div class="muted">Save writes debounced to 3s, part-cache byte-capped, strip decodes no main-window icons. Epoch 1, no wipe, progress untouched.</div></div>'}
+     '<div class="wnItem"><b>📺 Throne of Static</b><div class="muted">Map 15 boss has its OWN art now — CRT throne, static-screen head, antenna halo. No longer a tinted Entropy clone.</div></div>'
+     +'<div class="wnItem"><b>🐾 Real pets</b><div class="muted">Companions are painted sprites now (satellite, gremlin pup, wisp, golem), not canvas blobs. Same bonuses, main + strip.</div></div>'
+     +'<div class="wnItem"><b>🎨 Icons + backgrounds</b><div class="muted">28 tall skill/item icons square-padded (no more slot cropping). Act I backgrounds cover-cropped instead of stretched 2.56x — moons are round again.</div></div>'
+     +'<div class="wnItem"><b>🪶 Plus 0.25 CPU/RAM</b><div class="muted">Assets as files, Watch panel auto-close, low-power preset, memory readout. Epoch 1, no wipe, progress untouched.</div></div>'}
    showWhatsNew()}
-  else S.seen250=1},900);
+  else{S.seen250=1;S.seen260=1}},900);
  window._perf250={closeWatchPanel:closeWatchPanel250,memText:memText250};
 })();
 </script>
