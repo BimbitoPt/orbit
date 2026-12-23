@@ -160,3 +160,12 @@ const mat = fs.readFileSync(path.join(root,'scripts/materialise-icons.mjs'),'utf
 if (!mat.includes('materialise-assets')) throw new Error('0.25.0 materialise-assets missing (dist/assets never generated)');
 const lib = fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
 if (!lib.includes('fn close_browser_panel')) throw new Error('0.25.0 Rust close_browser_panel missing');
+
+// 0.26.1 guards: fresh-player onboarding — current whats-new, near goals, starter loot, synced coach
+for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.1",'0.26.1 — First session, fixed','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
+  if (!html.includes(needle)) throw new Error('0.26.1 onboarding missing '+needle);
+for (const stale of ['0.24.0 — Prestige is a ladder now','One-time progress reset</b>','25 kills unlocks the next map','Cube: pick 3 different items',"+'/25).']","mapKillProgress()/25"])
+  if (html.includes(stale)) throw new Error('0.26.1 stale onboarding text back: '+stale);
+if (!/seen261:1/.test(html)) throw new Error('0.26.1 fresh saves must mark seen261');
+if (!/Date\.now\(\)-_coinSessionStart<60000/.test(html)) throw new Error('0.26.1 ETA from <60s coin data back');
+console.log('0.26.1 onboarding guards OK');
