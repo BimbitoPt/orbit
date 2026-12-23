@@ -162,10 +162,23 @@ const lib = fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
 if (!lib.includes('fn close_browser_panel')) throw new Error('0.25.0 Rust close_browser_panel missing');
 
 // 0.26.1 guards: fresh-player onboarding — current whats-new, near goals, starter loot, synced coach
-for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.1",'0.26.1 — First session, fixed','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
+for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.2",'0.26.2 — Lighter on CPU/RAM','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
   if (!html.includes(needle)) throw new Error('0.26.1 onboarding missing '+needle);
 for (const stale of ['0.24.0 — Prestige is a ladder now','One-time progress reset</b>','25 kills unlocks the next map','Cube: pick 3 different items',"+'/25).']","mapKillProgress()/25"])
   if (html.includes(stale)) throw new Error('0.26.1 stale onboarding text back: '+stale);
 if (!/seen261:1/.test(html)) throw new Error('0.26.1 fresh saves must mark seen261');
 if (!/Date\.now\(\)-_coinSessionStart<60000/.test(html)) throw new Error('0.26.1 ETA from <60s coin data back');
 console.log('0.26.1 onboarding guards OK');
+
+// 0.26.2 guards: title/version sync + CPU/RAM caps
+{
+  const conf=JSON.parse(fs.readFileSync(path.join(root,'src-tauri/tauri.conf.json'),'utf8'));
+  const title=(html.match(/<title>ORBIT ([0-9.]+)/)||[])[1];
+  const ver=(html.match(/ORBIT_VERSION='([0-9.]+)'/)||[])[1];
+  if(!title||title!==ver||ver!==conf.version)
+    throw new Error(`0.26.2 version mismatch title=${title} ORBIT_VERSION=${ver} tauri.conf=${conf.version}`);
+  for(const needle of ['seen262','_perf262','cap 30 focused / 15 unfocused','ambient default 20fps'])
+    if(!html.includes(needle)) throw new Error('0.26.2 missing '+needle);
+  if(!/seen262:1/.test(html)) throw new Error('0.26.2 fresh saves must mark seen262');
+  console.log('0.26.2 title/CPU-RAM guards OK, version',conf.version);
+}
