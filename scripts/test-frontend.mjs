@@ -162,7 +162,7 @@ const lib = fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
 if (!lib.includes('fn close_browser_panel')) throw new Error('0.25.0 Rust close_browser_panel missing');
 
 // 0.26.1 guards: fresh-player onboarding — current whats-new, near goals, starter loot, synced coach
-for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.5",'0.26.5 — Rust core foundation','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
+for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.6",'0.26.6 — Rust loot + combat core','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
   if (!html.includes(needle)) throw new Error('0.26.1 onboarding missing '+needle);
 for (const stale of ['0.24.0 — Prestige is a ladder now','One-time progress reset</b>','25 kills unlocks the next map','Cube: pick 3 different items',"+'/25).']","mapKillProgress()/25"])
   if (html.includes(stale)) throw new Error('0.26.1 stale onboarding text back: '+stale);
@@ -208,7 +208,7 @@ console.log('0.26.1 onboarding guards OK');
 
 // 0.26.5 guards: P1 batch 1 — orbit-core foundation + hardened traces
 {
-  for(const needle of ['seen265:1','0.26.5: P1 BATCH 1','0.26.5 — Rust core foundation'])
+  for(const needle of ['seen265:1','0.26.5: P1 BATCH 1'])
     if(!html.includes(needle)) throw new Error('0.26.5 missing '+needle);
   const core=fs.readFileSync(path.join(root,'crates/orbit-core/src/lib.rs'),'utf8');
   if(core.includes('active_projects')) throw new Error('0.26.5 dashboard stub back in orbit-core');
@@ -218,4 +218,16 @@ console.log('0.26.1 onboarding guards OK');
   const parity=fs.readFileSync(path.join(root,'scripts/parity-trace.mjs'),'utf8');
   if(!parity.includes('resetGlobals')) throw new Error('0.26.5 parity global reset missing (cast/ult contamination)');
   console.log('0.26.5 P1 batch1 guards OK');
+}
+
+// 0.26.6 guards: P1 batch 2 — Rust loot + combat core replaying all traces
+{
+  for(const needle of ['seen266:1','0.26.6: P1 BATCH 2','0.26.6 — Rust loot + combat core',"What's New 0.26.6"])
+    if(!html.includes(needle)) throw new Error('0.26.6 missing '+needle);
+  for(const f of ['core.rs','derived.rs','loot.rs','combat.rs','parity.rs'])
+    if(!fs.existsSync(path.join(root,'crates/orbit-core/src',f))) throw new Error('0.26.6 orbit-core missing '+f);
+  const parityRs=fs.readFileSync(path.join(root,'crates/orbit-core/src/parity.rs'),'utf8');
+  for(const name of ['fresh','mid','torment','cube','auto','offline'])
+    if(!parityRs.includes('replay_'+name)) throw new Error('0.26.6 replay test missing '+name);
+  console.log('0.26.6 P1 batch2 guards OK');
 }

@@ -280,6 +280,18 @@ fn orbit_state() -> orbit_core::State {
 }
 
 #[tauri::command]
+fn orbit_core_replay(name: String) -> String {
+    // P1 batch 2: Rust loot+combat core replaying a golden trace; returns
+    // the canonical hash (JS sim still authoritative, flag fallback).
+    match name.as_str() {
+        "fresh" | "mid" | "torment" | "cube" | "auto" | "offline" => {
+            orbit_core::canon::parity_hash(&orbit_core::parity::run_scenario(&name))
+        }
+        _ => String::new(),
+    }
+}
+
+#[tauri::command]
 fn native_state(app: tauri::AppHandle) -> NativeStateDto {
     dto(&app)
 }
@@ -647,6 +659,7 @@ pub fn run() {
         ))
         .invoke_handler(tauri::generate_handler![
             orbit_state,
+            orbit_core_replay,
             open_browser_panel,
             close_browser_panel,
             open_external,
