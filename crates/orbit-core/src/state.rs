@@ -196,6 +196,7 @@ pub struct State {
     #[serde(default, skip_serializing_if = "Option::is_none")] pub seen264: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")] pub seen265: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")] pub seen266: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")] pub seen267: Option<i64>,
     #[serde(default, deserialize_with = "de_map_i64")] pub owned: BTreeMap<String, i64>,
     #[serde(default, deserialize_with = "de_map_i64")] pub hero_lv: BTreeMap<String, i64>,
     #[serde(default, deserialize_with = "de_map_i64")] pub hero_xp: BTreeMap<String, i64>,
@@ -237,7 +238,7 @@ impl State {
         s.seen201 = Some(1); s.seen210 = Some(1); s.seen220 = Some(1);
         s.seen230 = Some(1); s.seen240 = Some(1); s.seen250 = Some(1);
         s.seen260 = Some(1); s.seen261 = Some(1); s.seen262 = Some(1);
-        s.seen263 = Some(1); s.seen264 = Some(1); s.seen265 = Some(1); s.seen266 = Some(1);
+        s.seen263 = Some(1); s.seen264 = Some(1); s.seen265 = Some(1); s.seen266 = Some(1); s.seen267 = Some(1);
         s.hero_gear.insert("2".into(), "nebula_bow".into());
         s.loot.insert("nebula_bow".into(), 1);
         s
@@ -266,6 +267,7 @@ mod tests {
         assert_eq!(s.hero_gear["2"], "nebula_bow");
         assert_eq!(s.seen265, Some(1));
         assert_eq!(s.seen266, Some(1));
+        assert_eq!(s.seen267, Some(1));
         assert!(s.inst.is_none() && s.extras.is_empty());
         let v = roundtrip(serde_json::to_value(&s).unwrap());
         assert_eq!(v["coins"], json!(120.0));
@@ -282,7 +284,7 @@ mod tests {
             "settings": {"sound": 1, "stripCfg": {"preset": "focus"}},
             "futureField266": {"x": [1, 2.5, "y"]}, "forgeBonus": 42
         }));
-        assert!(v.get("seen261").is_none() && v.get("seen265").is_none() && v.get("seen266").is_none());
+        assert!(v.get("seen261").is_none() && v.get("seen265").is_none() && v.get("seen266").is_none() && v.get("seen267").is_none());
         assert!(v.get("inst").is_none());
         assert_eq!(v["coins"], json!(123.45));
         assert_eq!(v["heroLv"]["2"], json!(20));

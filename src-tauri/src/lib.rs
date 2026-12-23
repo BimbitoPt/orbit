@@ -291,6 +291,71 @@ fn orbit_core_replay(name: String) -> String {
     }
 }
 
+
+/// P1 batch 3 bridge (0.26.7): managed orbit-core behind a JS flag
+/// (localStorage orbit-core-bridge=1 or ?core=1). Default off — the JS
+/// sim stays authoritative and these commands are never called. Strip
+/// never inits (JS guard; core act() also refuses when is_strip).
+struct CoreBridge(Mutex<Option<orbit_core::Core>>);
+
+fn bridge_snapshot(core: &mut orbit_core::Core) -> Result<serde_json::Value, String> {
+    Ok(core.snapshot(serde_json::Value::Null))
+}
+
+#[tauri::command]
+fn orbit_core_init(
+    state: tauri::State<'_, CoreBridge>,
+    state_json: String,
+    seed: u32,
+    now_ms: i64,
+) -> Result<serde_json::Value, String> {
+    let parsed: orbit_core::State =
+        serde_json::from_str(&state_json).map_err(|e| format!("bad state json: {e}"))?;
+    if parsed.epoch() != orbit_core::SAVE_EPOCH {
+        return Err(format!("epoch mismatch: {}", parsed.epoch()));
+    }
+    let mut core = orbit_core::Core::new(parsed, seed, now_ms);
+    core.sync_full();
+    let snap = bridge_snapshot(&mut core)?;
+    *state.0.lock().unwrap() = Some(core);
+    Ok(snap)
+}
+
+#[tauri::command]
+fn orbit_core_tick(
+    state: tauri::State<'_, CoreBridge>,
+    dt_ms: i64,
+    now_ms: i64,
+) -> Result<serde_json::Value, String> {
+    let mut guard = state.0.lock().unwrap();
+    let core = guard.as_mut().ok_or("core not initialised")?;
+    core.sync_clock(now_ms);
+    core.tick(dt_ms.clamp(0, 5000));
+    bridge_snapshot(core)
+}
+
+#[tauri::command]
+fn orbit_core_act(
+    state: tauri::State<'_, CoreBridge>,
+    action: String,
+    args_json: String,
+) -> Result<serde_json::Value, String> {
+    let args: serde_json::Value =
+        serde_json::from_str(&args_json).unwrap_or(serde_json::json!({}));
+    let mut guard = state.0.lock().unwrap();
+    let core = guard.as_mut().ok_or("core not initialised")?;
+    core.act(&action, &args)
+}
+
+#[tauri::command]
+fn orbit_core_snapshot(
+    state: tauri::State<'_, CoreBridge>,
+) -> Result<serde_json::Value, String> {
+    let mut guard = state.0.lock().unwrap();
+    let core = guard.as_mut().ok_or("core not initialised")?;
+    bridge_snapshot(core)
+}
+
 #[tauri::command]
 fn native_state(app: tauri::AppHandle) -> NativeStateDto {
     dto(&app)
@@ -624,6 +689,7 @@ fn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
 pub fn run() {
     let strip_only_arg = std::env::args().any(|a| a == "--strip-only");
     tauri::Builder::default()
+        .manage(CoreBridge(Mutex::new(None)))
         .manage(AppState {
             inner: Mutex::new(Inner::default()),
             tray: Mutex::new(None),
@@ -660,6 +726,10 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             orbit_state,
             orbit_core_replay,
+            orbit_core_init,
+            orbit_core_tick,
+            orbit_core_act,
+            orbit_core_snapshot,
             open_browser_panel,
             close_browser_panel,
             open_external,

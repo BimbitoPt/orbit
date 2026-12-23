@@ -168,8 +168,8 @@ impl Core {
         inst
     }
 
-    /// Effective grantInst: 4567 chip over 3680 (codex/legFound) over 1014.
-    /// NOTE: ptree autoequip+ preview/apply is not in core yet (JS fallback).
+    /// Effective grantInst: 4567 chip over 3680 (codex/legFound +
+    /// ptree Auto-Equip+ preview/apply, batch 3) over 1014.
     pub fn grant_inst(&mut self, uid: i64, _source: &str) {
         self.ensure170();
         let Some(idx) = self.inst_idx_by_uid(uid) else { return };
@@ -191,6 +191,7 @@ impl Core {
         self.set_ex("lastDrop", json!(base));
         self.sync_loot_counts();
         self.burst(40);
+        self.auto_equip_plus(); // 3683-3684, after base grant
     }
 
     pub fn roll_rarity160(&mut self, source: &str) -> &'static str {

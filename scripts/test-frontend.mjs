@@ -162,7 +162,7 @@ const lib = fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
 if (!lib.includes('fn close_browser_panel')) throw new Error('0.25.0 Rust close_browser_panel missing');
 
 // 0.26.1 guards: fresh-player onboarding — current whats-new, near goals, starter loot, synced coach
-for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.6",'0.26.6 — Rust loot + combat core','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
+for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.7",'0.26.7 — Rust core bridge (opt-in)','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
   if (!html.includes(needle)) throw new Error('0.26.1 onboarding missing '+needle);
 for (const stale of ['0.24.0 — Prestige is a ladder now','One-time progress reset</b>','25 kills unlocks the next map','Cube: pick 3 different items',"+'/25).']","mapKillProgress()/25"])
   if (html.includes(stale)) throw new Error('0.26.1 stale onboarding text back: '+stale);
@@ -222,7 +222,7 @@ console.log('0.26.1 onboarding guards OK');
 
 // 0.26.6 guards: P1 batch 2 — Rust loot + combat core replaying all traces
 {
-  for(const needle of ['seen266:1','0.26.6: P1 BATCH 2','0.26.6 — Rust loot + combat core',"What's New 0.26.6"])
+  for(const needle of ['seen266:1','0.26.6: P1 BATCH 2 RUST LOOT + COMBAT CORE'])
     if(!html.includes(needle)) throw new Error('0.26.6 missing '+needle);
   for(const f of ['core.rs','derived.rs','loot.rs','combat.rs','parity.rs'])
     if(!fs.existsSync(path.join(root,'crates/orbit-core/src',f))) throw new Error('0.26.6 orbit-core missing '+f);
@@ -230,4 +230,22 @@ console.log('0.26.1 onboarding guards OK');
   for(const name of ['fresh','mid','torment','cube','auto','offline'])
     if(!parityRs.includes('replay_'+name)) throw new Error('0.26.6 replay test missing '+name);
   console.log('0.26.6 P1 batch2 guards OK');
+}
+
+// 0.26.7 guards: P1 batch 3 — host loop + intents + Tauri bridge, flag default OFF
+{
+  for(const needle of ['seen267:1','0.26.7: P1 BATCH 3 BRIDGE','0.26.7 — Rust core bridge (opt-in)',"What's New 0.26.7",
+      'orbit-core-bridge','_coreBridge267','orbit_core_init','orbit_core_tick','orbit_core_act',
+      "if(IS_STRIP||!flag)return","fallback='no-tauri'"])
+    if(!html.includes(needle)) throw new Error('0.26.7 bridge missing '+needle);
+  // flag default off: bridge must be opt-in only, never auto-enabled
+  if(/orbit-core-bridge[^<]{0,40}setItem/.test(html)) throw new Error('0.26.7 bridge flag auto-set (must default off)');
+  if(!/flag=localStorage\.getItem\('orbit-core-bridge'\)=='1'/.test(html))
+    throw new Error('0.26.7 bridge flag check missing (default must be off)');
+  for(const f of ['host.rs','intents.rs'])
+    if(!fs.existsSync(path.join(root,'crates/orbit-core/src',f))) throw new Error('0.26.7 orbit-core missing '+f);
+  const lib267=fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
+  for(const needle of ['struct CoreBridge','Mutex<Option<orbit_core::Core>>','fn orbit_core_init','fn orbit_core_tick','fn orbit_core_act','fn orbit_core_snapshot','orbit_core_init,','orbit_core_tick,','orbit_core_act,','orbit_core_snapshot,'])
+    if(!lib267.includes(needle)) throw new Error('0.26.7 Tauri bridge missing '+needle);
+  console.log('0.26.7 P1 batch3 bridge guards OK');
 }

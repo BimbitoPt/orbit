@@ -70,19 +70,18 @@ gate at i=200; auto includes the 250ms scheduler at 100ms steps (37 casts).
   traces, so no hash impact).
 - Reroll, buy/upgrade intents, watch, cloud/db grants, renderers: JS only.
 
-## itch/butler verification
+## itch/butler verification — CORRECTED 2026-12-23 (batch 3)
 
-Batch 1 note stands: no itch/butler step exists in the repo.
-`.github/workflows/release.yml` (checked 2026-12-23) only builds Windows
-Tauri and publishes a GitHub Release (nsis+msi) on main push/tags;
-`build.yml` is check + non-main Windows. The butler paste
-(`orbit-itch-butler-paste.md`, channel `b1mbito/orbit:windows`) was never
-applied to release.yml, so itch does not auto-update from this repo until
-those steps + the `BUTLER_API_KEY` secret are added by Guilherme.
+The original batch-2 claim here ("no itch/butler step exists, itch does
+not auto-update") was **false**. The remote release workflow does have a
+butler step (verified against the remote 2026-12-23); the local checkout
+this audit read was behind the remote, so its `.github/workflows/` copy
+lagged reality. Lesson: verify release behaviour against the remote
+workflow, not a stale local tree.
 
 ## Remaining P1
 
-Tauri tick/act/snapshot commands behind flag with JS fallback per slice;
-host loop (enemy attack tick, regen/shield intervals, ult trickle);
-Auto-Equip+/reroll/buy intents; strip mirror from core state;
-suspend-main RAM win + native Windows check.
+Done in batch 3 (0.26.7, docs/parity-p1-batch3.md): Tauri
+tick/act/snapshot bridge behind flag, host loop, Auto-Equip+/reroll/buy
+intents. Remaining: strip mirror from core state, gating JS host timers
+while bridge active, suspend-main RAM win + native Windows check.
