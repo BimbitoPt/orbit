@@ -53,7 +53,7 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
-          Invoke-WebRequest -Uri https://broth.itch.ovh/butler/windows-amd64/LATEST/archive/default -OutFile butler.zip
+          Invoke-WebRequest -Uri https://broth.itch.zone/butler/windows-amd64/LATEST/archive/default -OutFile butler.zip
           Expand-Archive butler.zip -DestinationPath butler -Force
           $v = (Get-Content src-tauri/tauri.conf.json | ConvertFrom-Json).version
           .\butler\butler.exe push orbit-windows.zip b1mbito/orbit:windows --userversion $v
