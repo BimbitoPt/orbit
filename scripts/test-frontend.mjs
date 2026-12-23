@@ -162,7 +162,7 @@ const lib = fs.readFileSync(path.join(root,'src-tauri/src/lib.rs'),'utf8');
 if (!lib.includes('fn close_browser_panel')) throw new Error('0.25.0 Rust close_browser_panel missing');
 
 // 0.26.1 guards: fresh-player onboarding — current whats-new, near goals, starter loot, synced coach
-for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.2",'0.26.2 — Lighter on CPU/RAM','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
+for (const needle of ['0.26.1','seen261','function nextGoal261','function starterBase261',"What's New 0.26.3",'0.26.3 — Skins stand tall','Equip 2 items on Nebula Ranger','200 kills on your highest Act I map','Fuse 3 same slot+class+rarity'])
   if (!html.includes(needle)) throw new Error('0.26.1 onboarding missing '+needle);
 for (const stale of ['0.24.0 — Prestige is a ladder now','One-time progress reset</b>','25 kills unlocks the next map','Cube: pick 3 different items',"+'/25).']","mapKillProgress()/25"])
   if (html.includes(stale)) throw new Error('0.26.1 stale onboarding text back: '+stale);
@@ -181,4 +181,12 @@ console.log('0.26.1 onboarding guards OK');
     if(!html.includes(needle)) throw new Error('0.26.2 missing '+needle);
   if(!/seen262:1/.test(html)) throw new Error('0.26.2 fresh saves must mark seen262');
   console.log('0.26.2 title/CPU-RAM guards OK, version',conf.version);
+}
+
+// 0.26.3 guards: art pass 2 scale/tint tables wired main+strip
+{
+  for(const needle of ['SKIN_SCALE263','ENEMY_SCALE263','ENEMY_TINT263','skinScale263(_skinSheet)','enemyScale263(enemy)','enemyScale263(en2)','seen263:1'])
+    if(!html.includes(needle)) throw new Error('0.26.3 missing '+needle);
+  if(html.includes('h.h*1.04')) throw new Error('0.26.3 fixed skin x1.04 back (skins shrink again)');
+  console.log('0.26.3 art pass 2 guards OK');
 }
