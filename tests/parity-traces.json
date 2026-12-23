@@ -1,0 +1,435 @@
+{
+ "version": "0.26.4",
+ "rng": "mulberry32 simRng/visRng",
+ "traces": {
+  "fresh": {
+   "hash": "d1768123a4ce2525ea7d2d740d9b8e0a8970fc63ca3ca1689e5519057fb58d7e",
+   "state": {
+    "scenario": "fresh",
+    "rngState": 3587380971,
+    "kills": 75,
+    "coins": 495,
+    "shards": 4,
+    "dust": 565,
+    "chests": 5,
+    "stage": 0,
+    "maxStage": 0,
+    "mapKills": 75,
+    "level": 6,
+    "xp": 484,
+    "partyHp": 913.46,
+    "enemyHp": 65,
+    "combo": 9,
+    "ult": 35,
+    "prestige": 0,
+    "difficulty": 0,
+    "heroLv": {
+     "2": 4
+    },
+    "loot": {
+     "nebula_bow": 2,
+     "ranger_hood": 1,
+     "amulet": 1,
+     "nebula_cloak": 2,
+     "bracelet": 2,
+     "satellite_egg": 1,
+     "ring": 1
+    },
+    "inst": [
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "sharp",
+       1
+      ],
+      [
+       "guarding",
+       1
+      ],
+      2
+     ],
+     [
+      "ranger_hood",
+      "Uncommon",
+      null,
+      [
+       "warded",
+       1
+      ],
+      null
+     ],
+     [
+      "amulet",
+      "Uncommon",
+      null,
+      [
+       "wise",
+       1
+      ],
+      null
+     ],
+     [
+      "nebula_cloak",
+      "Rare",
+      [
+       "bossbane",
+       2
+      ],
+      [
+       "warded",
+       1
+      ],
+      null
+     ],
+     [
+      "bracelet",
+      "Rare",
+      [
+       "deadly",
+       1
+      ],
+      [
+       "lucky",
+       1
+      ],
+      null
+     ],
+     [
+      "satellite_egg",
+      "Rare",
+      [
+       "bossbane",
+       1
+      ],
+      [
+       "sturdy",
+       2
+      ],
+      null
+     ],
+     [
+      "ring",
+      "Uncommon",
+      [
+       "deadly",
+       1
+      ],
+      null,
+      null
+     ],
+     [
+      "bracelet",
+      "Uncommon",
+      null,
+      [
+       "mending",
+       1
+      ],
+      null
+     ],
+     [
+      "nebula_cloak",
+      "Common",
+      null,
+      null,
+      null
+     ],
+     [
+      "nebula_bow",
+      "Epic",
+      [
+       "swift",
+       2
+      ],
+      [
+       "guarding",
+       2
+      ],
+      null
+     ]
+    ]
+   }
+  },
+  "mid": {
+   "hash": "27978b3ea7355fe97ab8cbe88662fbd0f3d33545fbef5fc469d30a7c30d95ffe",
+   "state": {
+    "scenario": "mid",
+    "rngState": 3523428206,
+    "kills": 9007,
+    "coins": 50303,
+    "shards": 7,
+    "dust": 729,
+    "chests": 10,
+    "stage": 9,
+    "maxStage": 12,
+    "mapKills": 0,
+    "level": 35,
+    "xp": 207,
+    "partyHp": 423.08,
+    "enemyHp": 15943.5,
+    "combo": 3,
+    "ult": 36,
+    "prestige": 0,
+    "difficulty": 0,
+    "heroLv": {
+     "0": 18,
+     "1": 16,
+     "2": 20,
+     "3": 12,
+     "4": 12,
+     "5": 12
+    },
+    "loot": {
+     "nebula_bow": 1,
+     "priest_headdress": 1,
+     "sun_staff": 2,
+     "crystal_gem": 1,
+     "black_hole_core": 1
+    },
+    "inst": [
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "sharp",
+       1
+      ],
+      [
+       "guarding",
+       1
+      ],
+      2
+     ],
+     [
+      "priest_headdress",
+      "Rare",
+      [
+       "fierce",
+       2
+      ],
+      [
+       "mending",
+       1
+      ],
+      null
+     ],
+     [
+      "sun_staff",
+      "Uncommon",
+      [
+       "deadly",
+       1
+      ],
+      null,
+      null
+     ],
+     [
+      "crystal_gem",
+      "Common",
+      null,
+      null,
+      null
+     ],
+     [
+      "sun_staff",
+      "Uncommon",
+      [
+       "bossbane",
+       1
+      ],
+      null,
+      null
+     ],
+     [
+      "black_hole_core",
+      "Uncommon",
+      [
+       "deadly",
+       1
+      ],
+      null,
+      null
+     ]
+    ]
+   }
+  },
+  "torment": {
+   "hash": "7fa36c6a305798c6fa397f5031c88db4aed0eb8c78a824871ab69ea2753b8544",
+   "state": {
+    "scenario": "torment",
+    "rngState": 2572310016,
+    "kills": 60003,
+    "coins": 1109,
+    "shards": 163,
+    "dust": 9691,
+    "chests": 26,
+    "stage": 14,
+    "maxStage": 15,
+    "mapKills": 0,
+    "level": 6,
+    "xp": 98,
+    "partyHp": 819.71,
+    "enemyHp": 284375.15,
+    "combo": 2,
+    "ult": 36,
+    "prestige": 3,
+    "difficulty": 3,
+    "heroLv": {
+     "0": 42,
+     "1": 40,
+     "2": 44,
+     "3": 30,
+     "4": 30,
+     "5": 30
+    },
+    "loot": {
+     "nebula_bow": 1,
+     "knight_helmet": 1,
+     "ring": 1,
+     "solar_robe": 3,
+     "shadow_mantle": 1,
+     "sun_staff": 2,
+     "rune_stone": 1,
+     "void_sword": 1
+    },
+    "inst": [
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "sharp",
+       1
+      ],
+      [
+       "guarding",
+       2
+      ],
+      2
+     ],
+     [
+      "knight_helmet",
+      "Epic",
+      [
+       "swift",
+       3
+      ],
+      [
+       "guarding",
+       3
+      ],
+      null
+     ],
+     [
+      "ring",
+      "Uncommon",
+      null,
+      [
+       "guarding",
+       1
+      ],
+      null
+     ],
+     [
+      "solar_robe",
+      "Epic",
+      [
+       "fierce",
+       3
+      ],
+      [
+       "warded",
+       3
+      ],
+      null
+     ],
+     [
+      "solar_robe",
+      "Epic",
+      [
+       "deadly",
+       3
+      ],
+      [
+       "sturdy",
+       3
+      ],
+      null
+     ],
+     [
+      "shadow_mantle",
+      "Rare",
+      [
+       "executioner",
+       2
+      ],
+      [
+       "wise",
+       1
+      ],
+      null
+     ],
+     [
+      "sun_staff",
+      "Legendary",
+      [
+       "executioner",
+       3
+      ],
+      [
+       "lucky",
+       3
+      ],
+      null
+     ],
+     [
+      "solar_robe",
+      "Epic",
+      [
+       "bossbane",
+       3
+      ],
+      [
+       "mending",
+       3
+      ],
+      null
+     ],
+     [
+      "sun_staff",
+      "Epic",
+      [
+       "deadly",
+       3
+      ],
+      [
+       "wise",
+       3
+      ],
+      null
+     ],
+     [
+      "rune_stone",
+      "Legendary",
+      [
+       "deadly",
+       3
+      ],
+      [
+       "mending",
+       3
+      ],
+      null
+     ],
+     [
+      "void_sword",
+      "Common",
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ }
+}
