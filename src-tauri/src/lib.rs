@@ -273,8 +273,10 @@ fn show_main(app: &tauri::AppHandle) {
 }
 
 #[tauri::command]
-fn orbit_state() -> orbit_core::OrbitState {
-    orbit_core::OrbitState::default()
+fn orbit_state() -> orbit_core::State {
+    // P1 batch 1: fresh epoch-1 state from orbit-core (JS sim still
+    // authoritative; no JS caller yet). Dashboard stub removed.
+    orbit_core::State::fresh()
 }
 
 #[tauri::command]

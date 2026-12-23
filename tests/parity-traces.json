@@ -1,9 +1,10 @@
 {
- "version": "0.26.4",
+ "version": "0.26.5",
  "rng": "mulberry32 simRng/visRng",
+ "note": "P1 batch1 harness hardening: sim globals reset (0.26.4 cast/ult contamination), cube/auto/offline scenarios added; see docs/parity-p1-batch1.md",
  "traces": {
   "fresh": {
-   "hash": "d1768123a4ce2525ea7d2d740d9b8e0a8970fc63ca3ca1689e5519057fb58d7e",
+   "hash": "bb90e3169f603ea66717104e619421700fa85712a6b11ac8dcd775e76c008d73",
    "state": {
     "scenario": "fresh",
     "rngState": 3587380971,
@@ -20,9 +21,13 @@
     "partyHp": 913.46,
     "enemyHp": 65,
     "combo": 9,
-    "ult": 35,
+    "ult": 65,
     "prestige": 0,
     "difficulty": 0,
+    "casts": 0,
+    "autoCasts": 0,
+    "cubeLv": 1,
+    "forgeBonus": 0,
     "heroLv": {
      "2": 4
     },
@@ -152,14 +157,14 @@
    }
   },
   "mid": {
-   "hash": "27978b3ea7355fe97ab8cbe88662fbd0f3d33545fbef5fc469d30a7c30d95ffe",
+   "hash": "66121890130554a6ee017be6eea82ba94ab04ec37cbe28281838ba990a0747b3",
    "state": {
     "scenario": "mid",
-    "rngState": 3523428206,
+    "rngState": 1436097605,
     "kills": 9007,
-    "coins": 50303,
-    "shards": 7,
-    "dust": 729,
+    "coins": 50297,
+    "shards": 9,
+    "dust": 723,
     "chests": 10,
     "stage": 9,
     "maxStage": 12,
@@ -167,11 +172,15 @@
     "level": 35,
     "xp": 207,
     "partyHp": 423.08,
-    "enemyHp": 15943.5,
+    "enemyHp": 14739.75,
     "combo": 3,
-    "ult": 36,
+    "ult": 94.92,
     "prestige": 0,
     "difficulty": 0,
+    "casts": 6,
+    "autoCasts": 6,
+    "cubeLv": 1,
+    "forgeBonus": 0,
     "heroLv": {
      "0": 18,
      "1": 16,
@@ -182,10 +191,12 @@
     },
     "loot": {
      "nebula_bow": 1,
+     "starfall_bow": 1,
+     "earring": 1,
+     "sun_staff": 1,
+     "solar_robe": 2,
      "priest_headdress": 1,
-     "sun_staff": 2,
-     "crystal_gem": 1,
-     "black_hole_core": 1
+     "knight_helmet": 1
     },
     "inst": [
      [
@@ -202,30 +213,20 @@
       2
      ],
      [
-      "priest_headdress",
+      "starfall_bow",
       "Rare",
       [
-       "fierce",
+       "sharp",
        2
       ],
       [
-       "mending",
-       1
+       "lucky",
+       2
       ],
       null
      ],
      [
-      "sun_staff",
-      "Uncommon",
-      [
-       "deadly",
-       1
-      ],
-      null,
-      null
-     ],
-     [
-      "crystal_gem",
+      "earring",
       "Common",
       null,
       null,
@@ -233,29 +234,71 @@
      ],
      [
       "sun_staff",
-      "Uncommon",
+      "Rare",
       [
-       "bossbane",
+       "swift",
+       2
+      ],
+      [
+       "warded",
        1
       ],
-      null,
       null
      ],
      [
-      "black_hole_core",
-      "Uncommon",
+      "solar_robe",
+      "Epic",
       [
-       "deadly",
+       "fierce",
+       2
+      ],
+      [
+       "warded",
+       2
+      ],
+      null
+     ],
+     [
+      "priest_headdress",
+      "Uncommon",
+      null,
+      [
+       "sturdy",
        1
       ],
-      null,
+      null
+     ],
+     [
+      "knight_helmet",
+      "Rare",
+      [
+       "fierce",
+       2
+      ],
+      [
+       "sturdy",
+       2
+      ],
+      null
+     ],
+     [
+      "solar_robe",
+      "Rare",
+      [
+       "sharp",
+       1
+      ],
+      [
+       "warded",
+       1
+      ],
       null
      ]
     ]
    }
   },
   "torment": {
-   "hash": "7fa36c6a305798c6fa397f5031c88db4aed0eb8c78a824871ab69ea2753b8544",
+   "hash": "6708f023d4e522664a292fefaa8b6fd1bcdcadf86b71a1ebab9eaca49a62af01",
    "state": {
     "scenario": "torment",
     "rngState": 2572310016,
@@ -272,9 +315,13 @@
     "partyHp": 819.71,
     "enemyHp": 284375.15,
     "combo": 2,
-    "ult": 36,
+    "ult": 81.58,
     "prestige": 3,
     "difficulty": 3,
+    "casts": 0,
+    "autoCasts": 0,
+    "cubeLv": 1,
+    "forgeBonus": 0,
     "heroLv": {
      "0": 42,
      "1": 40,
@@ -426,6 +473,302 @@
       "Common",
       null,
       null,
+      null
+     ]
+    ]
+   }
+  },
+  "cube": {
+   "hash": "df94411cba9c0985e0678c8af0bb99edc9814ceb45eeaad2d7587b4b1d01f90d",
+   "state": {
+    "scenario": "cube",
+    "rngState": 1177032580,
+    "kills": 5031,
+    "coins": 99354,
+    "shards": 18,
+    "dust": 4505,
+    "chests": 9,
+    "stage": 5,
+    "maxStage": 9,
+    "mapKills": 0,
+    "level": 36,
+    "xp": 86,
+    "partyHp": 1000,
+    "enemyHp": 361,
+    "combo": 9,
+    "ult": 41,
+    "prestige": 0,
+    "difficulty": 0,
+    "casts": 0,
+    "autoCasts": 0,
+    "cubeLv": 2,
+    "forgeBonus": 7,
+    "heroLv": {
+     "0": 20,
+     "1": 20,
+     "2": 20
+    },
+    "loot": {
+     "nebula_bow": 3,
+     "starfall_bow": 1
+    },
+    "inst": [
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "fierce",
+       2
+      ],
+      [
+       "warded",
+       1
+      ],
+      2
+     ],
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "swift",
+       2
+      ],
+      [
+       "guarding",
+       1
+      ],
+      null
+     ],
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "executioner",
+       1
+      ],
+      [
+       "wise",
+       1
+      ],
+      null
+     ],
+     [
+      "starfall_bow",
+      "Epic",
+      [
+       "swift",
+       3
+      ],
+      [
+       "lucky",
+       2
+      ],
+      null
+     ]
+    ]
+   }
+  },
+  "auto": {
+   "hash": "98784b227d0f46812524f32ea2c95460a60282bdc12cda0df69eb0a9763fbcdc",
+   "state": {
+    "scenario": "auto",
+    "rngState": 3764040172,
+    "kills": 9009,
+    "coins": 50353,
+    "shards": 9,
+    "dust": 739,
+    "chests": 9,
+    "stage": 9,
+    "maxStage": 12,
+    "mapKills": 0,
+    "level": 36,
+    "xp": 128,
+    "partyHp": 982.69,
+    "enemyHp": 10421.18,
+    "combo": 4,
+    "ult": 56.09,
+    "prestige": 0,
+    "difficulty": 0,
+    "casts": 0,
+    "autoCasts": 37,
+    "cubeLv": 1,
+    "forgeBonus": 0,
+    "heroLv": {
+     "0": 18,
+     "1": 16,
+     "2": 20,
+     "3": 12,
+     "4": 12,
+     "5": 12
+    },
+    "loot": {
+     "nebula_bow": 1,
+     "knight_helmet": 1,
+     "sun_staff": 1,
+     "priest_headdress": 1,
+     "ring": 1,
+     "leather_armor": 1,
+     "nebula_cloak": 1,
+     "orbit_shield": 1
+    },
+    "inst": [
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "sharp",
+       1
+      ],
+      [
+       "guarding",
+       1
+      ],
+      2
+     ],
+     [
+      "knight_helmet",
+      "Rare",
+      [
+       "executioner",
+       1
+      ],
+      [
+       "warded",
+       2
+      ],
+      null
+     ],
+     [
+      "sun_staff",
+      "Rare",
+      [
+       "bossbane",
+       2
+      ],
+      [
+       "wise",
+       2
+      ],
+      null
+     ],
+     [
+      "priest_headdress",
+      "Common",
+      null,
+      null,
+      null
+     ],
+     [
+      "ring",
+      "Rare",
+      [
+       "deadly",
+       1
+      ],
+      [
+       "warded",
+       1
+      ],
+      null
+     ],
+     [
+      "leather_armor",
+      "Epic",
+      [
+       "bossbane",
+       2
+      ],
+      [
+       "wise",
+       2
+      ],
+      null
+     ],
+     [
+      "nebula_cloak",
+      "Epic",
+      [
+       "deadly",
+       2
+      ],
+      [
+       "wise",
+       2
+      ],
+      null
+     ],
+     [
+      "orbit_shield",
+      "Uncommon",
+      null,
+      [
+       "warded",
+       1
+      ],
+      null
+     ]
+    ]
+   }
+  },
+  "offline": {
+   "hash": "7ea1e0256f380cd1f4153a98bd907ea6446d6fb1e10d34029b030245330aa1d7",
+   "state": {
+    "scenario": "offline",
+    "rngState": 1192154842,
+    "kills": 8001,
+    "coins": 30189,
+    "shards": 6,
+    "dust": 12641,
+    "chests": 14,
+    "stage": 9,
+    "maxStage": 12,
+    "mapKills": 0,
+    "level": 41,
+    "xp": 2373,
+    "partyHp": 1000,
+    "enemyHp": 17361,
+    "combo": 2,
+    "ult": 47,
+    "prestige": 1,
+    "difficulty": 0,
+    "casts": 0,
+    "autoCasts": 0,
+    "cubeLv": 1,
+    "forgeBonus": 0,
+    "heroLv": {
+     "0": 21,
+     "1": 21,
+     "2": 21
+    },
+    "loot": {
+     "nebula_bow": 1,
+     "priest_headdress": 1
+    },
+    "inst": [
+     [
+      "nebula_bow",
+      "Rare",
+      [
+       "sharp",
+       1
+      ],
+      [
+       "guarding",
+       1
+      ],
+      2
+     ],
+     [
+      "priest_headdress",
+      "Rare",
+      [
+       "sharp",
+       2
+      ],
+      [
+       "warded",
+       2
+      ],
       null
      ]
     ]
